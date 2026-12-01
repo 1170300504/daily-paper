@@ -1,7 +1,296 @@
 {
-  "generatedAt": "2026-11-30T11:01:01.719770+08:00",
+  "generatedAt": "2026-12-01T18:16:42.258824+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-01",
+      "generatedAt": "2026-12-01T18:16:42.258824+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2611.41862",
+          "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+          "authors": [
+            "Milad Aghajohari",
+            "Kamran Chitsaz",
+            "Sarath Chandar",
+            "Alessandro Sordoni",
+            "Michael Noukhovitch",
+            "Aaron Courville"
+          ],
+          "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer's gradient due to the sampler's off-policy rollouts. In this paper, we reframe the problem: we argue that RLVR should strive to \\emph{train the sampler}, since it is the sampler's performance at test time that we ultimately care about. Therefore, we view the trainer merely as a mechanism to get an approximation of the sampler's true gradient. We propose \\emph{Sampler Replay}, an algorithm that replays the sampler's hidden states, logits, and routing decisions in the trainer's forward pass to better approximate the sampler's gradient. Across tasks and model scales, we show that Sampler Replay stabilizes training under severe train-inference mismatch induced by quantization (weights, activations, KV cache), weight perturbation, and staleness, outperforming strong baselines. Furthermore, we show that Sampler Replay is a generalization of techniques that have been widely used in the literature to address TIM but that, so far, have been treated independently. Notably, we mathematically prove that Score Centering is a special case of Sampler Replay, where only the logits are replayed.",
+          "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance....",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "kv-cache",
+            "quantization"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-11-30T18:45:22Z",
+          "url": "https://arxiv.org/abs/2611.41862",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41862v1"
+        },
+        {
+          "id": "arxiv-2611.41819",
+          "title": "Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference",
+          "authors": [
+            "Riccardo Zaccone",
+            "Avi Trost",
+            "Martín Bravo",
+            "Xinyang Xu",
+            "Alexander Yun",
+            "Frederic Sala",
+            "Carlo Masone",
+            "Stefanos Laskaridis",
+            "Samuel Horváth"
+          ],
+          "summary": "LLMs require a significant amount of resources during autoregressive generation, but not all tokens are equal. Token prediction is a task of varying difficulty, but monolithic architectures allocate the same compute regardless of the difficulty of prediction. Progressive inference, where representations are incrementally computed and refined as needed, can address this challenge. This has traditionally been achieved through early-exiting methods that operate along the depth dimension of the network. Elastic networks that operate along the width dimension can select a different computational budget per input, but the resulting outputs cannot be progressively refined. We identify the missing property as prefix invariance: the intermediate representations of smaller submodels are prefixes of larger ones. To this end, we propose Prefix-LM: an architectural design that achieves prefix invariance by enforcing block-triangular maps, enabling KV cache sharing and full reuse of intermediate computations. We apply Prefix-LM at the 1B scale, demonstrating practical speedups and establishing prefix invariance as a useful foundation for adaptive computation.",
+          "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。LLMs require a significant amount of resources during autoregressive generation, but not all tokens are equal. Token prediction is...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "kv-cache",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-11-30T18:26:55Z",
+          "url": "https://arxiv.org/abs/2611.41819",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41819v1"
+        },
+        {
+          "id": "arxiv-2611.41720",
+          "title": "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models",
+          "authors": [
+            "Shuxiao Xie",
+            "Shuyang Xie",
+            "Dezhi Ran",
+            "Wei Yang",
+            "Tao Xie"
+          ],
+          "summary": "Prefix caching rarely hits when prompts share text chunks in varying orders. Position-independent caching (PIC) instead prefills each chunk separately offline, reuses these compiled KV caches at any position, and recomputes a small share of tokens online to restore cross-chunk attention. PIC cuts first-token latency on short answers, but with long reasoning chains, that latency no longer reflects the time saved. We therefore revisit eight PIC methods in a unified reimplementation on four reasoning models and three QA benchmarks. At 20% recompute or less, the published methods lose accuracy against full prefill and generate more tokens in most of the 12 model-benchmark cells. In serving, two of them can even finish requests later than full prefill. To trace how a PIC cache damages reasoning, we replay full prefill's output over the cache. The damage begins with standalone compilation, whose displacement is largely shared across prompts. Compiling behind one fixed text therefore offsets much of it offline, leaving the rest to online recomputation. Since the recomputed tokens reveal their chunk's shift, propagating their mean change reduces the damage further. We assemble these three steps into a training-free recipe that outscores each published method at the same 20% recompute in 10-12 of the 12 cells and generates fewer tokens in 9-11. In serving on an H20 GPU, the recipe reaches 1.6-2.5x full prefill's peak completion rate over the loads tested.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, latency。Prefix caching rarely hits when prompts share text chunks in varying orders. Position-independent caching (PIC) instead prefills e...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "latency",
+            "prefill",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-11-30T17:42:25Z",
+          "url": "https://arxiv.org/abs/2611.41720",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41720v1"
+        },
+        {
+          "id": "arxiv-2611.41446",
+          "title": "ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression",
+          "authors": [
+            "Daehyeon Choi",
+            "Sangwoo Youn",
+            "Chanho Park",
+            "Jaihoon Kim",
+            "Phillip Y. Lee",
+            "Byung-Kwan Lee",
+            "Minhyuk Sung"
+          ],
+          "summary": "Streaming video understanding requires multimodal large language models (MLLMs) to compress growing KV caches before future questions are known, risking the loss of relevant information. We introduce ReSQue (Representative Surrogate Query), which directly learns reusable queries to preserve information needed by future questions. We define oracle attention as the attention averaged over possible future questions, whose highest-scoring tokens maximize expected attention retention for a fixed cache. Since this oracle is unavailable, ReSQue constructs target attention by averaging question attention for each calibration video and directly optimizes head-level query vectors to match its distribution. Once learned, these queries are reused across videos and compression rounds, scoring cached keys without additional model or scorer-network forward passes. We evaluate ReSQue on three MLLM backbones and four video QA benchmarks. ReSQue achieves the best or tied-best accuracy in 25 of 27 long-video settings. Further analyses demonstrate closer alignment with future-question attention and efficient streaming compression with low recurring computational overhead.",
+          "reason": "近 30 天；关键词：cs.CV, alignment, efficient。Streaming video understanding requires multimodal large language models (MLLMs) to compress growing KV caches before future questi...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CV",
+            "alignment",
+            "efficient",
+            "kv-cache",
+            "llm",
+            "multimodal"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-11-30T15:48:18Z",
+          "url": "https://arxiv.org/abs/2611.41446",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41446v1"
+        },
+        {
+          "id": "arxiv-2611.41409",
+          "title": "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+          "authors": [
+            "Yixuan Xu",
+            "Yuheng Chen",
+            "Fan Zhang",
+            "Hailin Liu",
+            "Zhixi Xiong",
+            "Chao Yang",
+            "Yang Xiang",
+            "Chenji Pan",
+            "Can Yang"
+          ],
+          "summary": "Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tension among index resolution, decoding efficiency, and multi-intent expressiveness. Autoregressive decoders serialize long codes across multiple backbone passes and risk pruning valid targets via beam search. Parallel decoders score flat codes in one pass, but predicting a single set of position-wise marginals breaks intra-item codeword coupling and can tie unsupported \"ghost\" tuples with plausible purchases. We introduce LAMP (Language-Aligned Multi-Intent Parallel Decoding), a single-pass generative recommender that preserves codeword coupling by scoring each candidate's complete ID under multiple learned intent slots before pooling via LogSumExp. During training, a soft winner-take-all mixture loss concentrates gradients on slots that better explain the observed target, while two training-only bidirectional language objectives -- next-title prediction and item-text-to-SID alignment through the shared code head -- anchor slot specialization in discrete code space at zero inference cost. Across three Amazon domains and three seeds, LAMP improves NDCG@10 by 25.0-29.9% over RPG; on the same Qwen3-0.6B backbone, it outperforms MiniOneRec-SFT-AR by 89.2-127.9% while cutting single-request p95 latency by 4.7x-11.9x and raising batched throughput by 13.4x-78.3x. Controlled ablations confirm that bidirectional grounding significantly widens the four-slot advantage over single-readout baselines across all three domains, while item-text alignment yields its largest lifts on low-frequency targets (+37.5-71.8%). LAMP further transfers to training-free SimHash IDs, improves on Toys from 0.6B to 4B parameters, and ranks a resampled one-million-item catalog in 24.0 ms at p95.",
+          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, alignment。Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tensio...",
+          "area": "推荐算法",
+          "tags": [
+            "amazon",
+            "cs.IR",
+            "alignment",
+            "generative-recommendation",
+            "inference",
+            "latency",
+            "recommendation"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-11-30T15:32:56Z",
+          "url": "https://arxiv.org/abs/2611.41409",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41409v1"
+        },
+        {
+          "id": "arxiv-2611.41127",
+          "title": "IndexServe: Disaggregating the Indexer as a Service for Efficient Sparse-Attention LLM Serving",
+          "authors": [
+            "Yuzheng Wang",
+            "Yilong Luo",
+            "Junhao Hu",
+            "Tiancheng Hu",
+            "Wenbo Wu",
+            "Wenpin Jiao",
+            "Zhongzhe Hu",
+            "Tao Xie"
+          ],
+          "summary": "Sparse attention reduces attention computation by attending to only a small subset of historical tokens. However, the indexer introduced to score all historical tokens still requires HBM storage that grows linearly with sequence length. In long-context serving scenarios, we find that the index state's growing memory demand exhausts HBM at low request concurrency, limiting the batch sizes and leading to low serving throughput. We present IndexServe, an indexer-as-a-service system that disaggregates the indexer's HBM storage and selection computation from its original serving engine. Our key insight is that index selection requires no model weights, allowing a separate index service to pool index memory and computation across multiple inference instances. Disaggregating the indexer is challenging because remote selection lies on the critical path of every sparse-attention layer, while the shared service must handle dynamically growing indexes of varying lengths. To tackle these challenges, IndexServe leverages direct device-to-device communication and builds a graph-compatible runtime to minimize remote selection overhead, while introducing PagedIndex and length-aware dynamic scheduling to enable efficient index allocation and scheduling across the shared service. As a result, IndexServe removes the last context-growing state from the serving engine's HBM, enabling larger batches and higher throughput. Evaluated on Ascend A3 with DeepSeek-V3.2 and GLM-5.1, IndexServe's peak output throughput is 2.46-10.35 times that of vLLM, SGLang, and ECHO.",
+          "reason": "近 30 天；公司信号：Huawei；关键词：huawei, cs.DC, efficient。Sparse attention reduces attention computation by attending to only a small subset of historical tokens. However, the indexer intr...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "huawei",
+            "cs.DC",
+            "efficient",
+            "inference",
+            "llm",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "Huawei/arXiv",
+          "publishedAt": "2026-11-30T13:04:56Z",
+          "url": "https://arxiv.org/abs/2611.41127",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41127v1"
+        },
+        {
+          "id": "arxiv-2611.41091",
+          "title": "Online Learning for LLMs: A Systems Study",
+          "authors": [
+            "Jesper Derehag"
+          ],
+          "summary": "Online learning can eliminate a second forward pass when a language model trains on a response it has just served. In a matched comparison on NVIDIA A10G GPUs, this reduced end-to-end processing time by 33.2% for 16-token responses and 32.5% for 64-token responses. We measured the resources required to serve six recorded SQuAD interactions and update a Qwen2.5-1.5B adapter. The offline trainer read the raw interaction text, repeated the sequential forward computation, checkpointed the update and returned the adapter. The online inference server retained activations through decoding and applied the same update in memory. Across six 64-token responses, retention added 2.24 seconds of serving work and eliminated 34.07 seconds of replay, with bit-identical adapter updates. The principal tradeoff was GPU memory during inference: peak allocation on the serving host increased from 3.04 to 16.06 GiB.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, inference。Online learning can eliminate a second forward pass when a language model trains on a response it has just served. In a matched co...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.LG",
+            "inference",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-11-30T12:50:23Z",
+          "url": "https://arxiv.org/abs/2611.41091",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41091v1"
+        },
+        {
+          "id": "arxiv-2611.41084",
+          "title": "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+          "authors": [
+            "Jingyu Li",
+            "Chenhao He",
+            "Qiuyi Xin",
+            "Pengcheng Zhang"
+          ],
+          "summary": "Large language models (LLMs) have spurred interest in generative recommenders that use item descriptions alongside interaction histories to predict what a user will choose next. Generative recommenders retrieve items by predicting semantic identifiers (SIDs) one symbol at a time. Users who reach the same SID prefix face the same catalog-valid continuations, yet their histories can favor different subtrees. An observed item's path supplies a ranking signal only at prefixes with competing continuations. We propose Jev-GR, which encodes a user's historical SIDs, their corresponding item descriptions, and the current prefix with a Qwen backbone and an OpenJev-initialized adapter. A depth-specific projection scores the valid next symbols from one shared prefix state. Supervised fine-tuning averages each target's loss over its branching positions, and beam search ranks unseen items by the cumulative log probabilities of their paths. On the Amazon Industrial and Scientific and Tools and Home Improvement (5-core) datasets, Jev-GR achieves Recall@20 of 0.0893 and 0.0453, respectively, compared with 0.0721 and 0.0349 for the strongest baseline on each dataset. Ablation study shows that Recall and NDCG fall on both datasets when the adapter is frozen or the loss is normalized by the full SID length.",
+          "reason": "近 30 天；公司信号：Alibaba, Amazon；推荐/排序/广告方向；关键词：alibaba, amazon, cs.IR。Large language models (LLMs) have spurred interest in generative recommenders that use item descriptions alongside interaction his...",
+          "area": "推荐算法",
+          "tags": [
+            "alibaba",
+            "amazon",
+            "cs.IR",
+            "dataset",
+            "generative-recommendation",
+            "industrial",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "Alibaba/Amazon/arXiv",
+          "publishedAt": "2026-11-30T12:48:11Z",
+          "url": "https://arxiv.org/abs/2611.41084",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41084v1"
+        },
+        {
+          "id": "arxiv-2611.41045",
+          "title": "AdaptShift: Reducing GPU Energy in LLM Serving under Changing Loads and Variable Clock Transition Delays",
+          "authors": [
+            "Yunfan Cui",
+            "Kaixuan Zhang",
+            "Shuhao Zhang",
+            "Jiaqi Shi",
+            "Shiyou Qian",
+            "Luping Wang",
+            "Jian Cao",
+            "Guangtao Xue",
+            "Cheng Huang",
+            "Guodong Yang",
+            "Liping Zhang"
+          ],
+          "summary": "Growing demand for LLM inference increases GPU energy consumption and serving costs. The most energy-efficient GPU frequency varies with the serving load, and a frequency change can take effect after the workload has shifted again. We present Adaptshift, an iteration-level GPU frequency controller that selects energy-efficient operating points under latency service-level objectives (SLOs) and accounts for the time needed to reach them. The Iteration Latency Predictor composes reusable kernel performance models to predict latency across frequencies. The Dual-objective Frequency Selector uses these predictions and GPU power models to choose the lowest-energy frequency within the iteration's latency budget. The Adjustment Decision Maker combines the expected workload duration with a measured distribution of downshift effective times to estimate whether a downshift will take effect early enough to save energy. We implement Adaptshift in SGLang and evaluate it on three GPU types using two production traces, covering dense models, mixture-of-experts models, colocated serving, and prefill--decode disaggregation. Adaptshift saves up to 40.2% GPU energy and achieves up to 1.67$\\times$ output tokens per joule (TPJ) relative to NVIDIA's default frequency management. Compared with throttLL'eM and GreenLLM, it achieves up to 1.41$\\times$ TPJ while reducing time-to-first-token (TTFT) and time-per-output-token (TPOT) SLO violation rates by up to 2.67$\\times$ and 22.5$\\times$, respectively.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, efficient。Growing demand for LLM inference increases GPU energy consumption and serving costs. The most energy-efficient GPU frequency varie...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "efficient",
+            "energy",
+            "inference",
+            "latency",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-11-30T12:32:27Z",
+          "url": "https://arxiv.org/abs/2611.41045",
+          "pdfUrl": "https://arxiv.org/pdf/2611.41045v1"
+        },
+        {
+          "id": "arxiv-2611.40555",
+          "title": "Context2Agent Bench: Can an AI Agent Learn and Adapt to Changing Business Context?",
+          "authors": [
+            "Rishikesh Devanathan",
+            "Muhammad Owais Warsi",
+            "Abhishek E",
+            "Aashraya Sachdeva"
+          ],
+          "summary": "Most agent benchmarks assume organizational knowledge is static, cleanly documented, and handed directly to a runtime agent. In real customer-support operations, someone must first turn thousands of scattered documents and chats into a working agent and keep it accurate as business policies change. We introduce Context2Agent (C2A) Bench, a benchmark of 668 support tickets and 14 simulated customer behaviors. In it, a builder agent turns noisy company records into a support agent, then updates it in place across six policy stages. Deterministic checks score each ticket's outcome, and every failure is attributed to the builder or the support agent. Across 15,571 multi-turn conversations, most failures occur at runtime even when the built agent already holds the required rule. Read-only shell exploration consistently outperforms retrieval indexes, while compiled wikis halve serving cost and handle rule changes far better than raw documents. Finally, undocumented policy gaps and customer self-corrections cause severe failures across every model. We release our benchmark, built agents, and interaction traces to advance research on continuous context adaptation. Website: https://c2abench.com/ Code: https://github.com/c2a-bench/c2a-bench Data: https://huggingface.co/datasets/observeai/c2a-bench",
+          "reason": "近 30 天；关键词：cs.CL, dataset, lora。Most agent benchmarks assume organizational knowledge is static, cleanly documented, and handed directly to a runtime agent. In re...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "dataset",
+            "lora",
+            "retrieval",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-11-30T06:34:02Z",
+          "url": "https://arxiv.org/abs/2611.40555",
+          "pdfUrl": "https://arxiv.org/pdf/2611.40555v1"
+        }
+      ]
+    },
     {
       "date": "2026-11-30",
       "generatedAt": "2026-11-30T11:01:01.719770+08:00",
@@ -20998,300 +21287,6 @@
           "publishedAt": "2026-08-12T06:26:53Z",
           "url": "https://arxiv.org/abs/2608.11701",
           "pdfUrl": "https://arxiv.org/pdf/2608.11701v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-13",
-      "generatedAt": "2026-08-13T06:28:56.876405+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.11152",
-          "title": "Scheduling Mixed RL Rollouts Beyond Prefix Locality",
-          "authors": [
-            "Zetao Hong",
-            "Song Yuan",
-            "Yuanhao Ding",
-            "Yibo Zhu",
-            "Daxin Jiang",
-            "Zhibin Wang",
-            "Chen Tian"
-          ],
-          "summary": "Modern reinforcement learning (RL) post-training pipelines for large language models (LLMs) increasingly combine rollout workloads across multiple domains and feedback paradigms. Prefix-aware routing improves inference efficiency through cache reuse and load balancing, but it does not control how heterogeneous rollout sessions compete for KV-cache capacity. When reinforcement learning with verifiable rewards (RLVR), reinforcement learning from human feedback (RLHF), and agentic rollouts share an asynchronous inference service, their distinct sequence structures, interaction patterns, and KV-residency times create substantially different serving demands. Rollout scheduling must account for this heterogeneity without distorting the workload mixture specified by the trainer. We present MISA-T, a routing-layer admission policy for mixed rollout serving. MISA-T combines adaptive session admission, workload-aware KV-capacity allocation, and residency-time-aware KV accounting. In rollout-only ablations on Step3.7 and Qwen3.6-35B-A3B, MISA-T improves rollout throughput over a sweep-tuned cache-aware vLLM Router by 53.3% and 43.6%, respectively, while maintaining high prefix-cache hit rates. In a matched 50-iteration Step3.7 experiment, it increases rollout throughput by 35.6% and reduces mean iteration time by 22.8%, while keeping the consumed workload mixture close to the trainer target and achieving comparable task scores.",
-          "reason": "近 30 天；关键词：cs.DC, inference, llm。Modern reinforcement learning (RL) post-training pipelines for large language models (LLMs) increasingly combine rollout workloads...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.DC",
-            "inference",
-            "llm",
-            "serving",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-11T17:10:50Z",
-          "url": "https://arxiv.org/abs/2608.11152",
-          "pdfUrl": "https://arxiv.org/pdf/2608.11152v1"
-        },
-        {
-          "id": "arxiv-2608.10929",
-          "title": "FedCGR: Federated Cross-Domain Generative Recommendation",
-          "authors": [
-            "Zhuodong Liu",
-            "Hugen Lv",
-            "Xiangyu Li",
-            "Bohan Guo",
-            "Peiyu Hu"
-          ],
-          "summary": "Cross-domain recommendation (CDR) transfers preference knowledge across related domains, but federated deployment makes cross-domain alignment difficult because the behavioral anchors that align item spaces, such as overlapping users and shared interaction signals, are often sparse, unavailable, or privacy-sensitive across clients. To address this tension, we revisit federated CDR as generation over a stable semantic item language. By representing items as discrete semantic ID (SID) sequences derived from public item-side metadata, cross-domain item alignment is induced by a shared vocabulary rather than by exchanging private interactions or aligning domain-specific embeddings. Directly federating SID-based generators, however, introduces two design constraints: the SID tokenizer must remain fixed to preserve cross-client token consistency, which creates a semantic-only bottleneck because local collaborative filtering (CF) signals cannot be globally shared or aligned; meanwhile, standard federated averaging can cause negative transfer under domain heterogeneity. To overcome these constraints, we propose FedCGR, a federated generative CDR framework that keeps the item language stable and makes adaptation explicit. FedCGR injects local CF evidence through a reliability-aware semantic interface and trains a prototype-personalized generator that selectively aggregates shared parameters according to domain relatedness while keeping domain-specific quantities local. Experiments on six Amazon cross-domain scenarios show that FedCGR consistently outperforms federated generative baselines and achieves competitive performance against strong sequential and federated CDR methods under both full-ranking and sampled evaluation protocols.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.AI, alignment。Cross-domain recommendation (CDR) transfers preference knowledge across related domains, but federated deployment makes cross-doma...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.AI",
-            "alignment",
-            "generative-recommendation",
-            "ranking",
-            "recommendation",
-            "semantic-id"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-11T13:58:55Z",
-          "url": "https://arxiv.org/abs/2608.10929",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10929v1"
-        },
-        {
-          "id": "arxiv-2608.10823",
-          "title": "MoE Proxy Models for Low-Cost Failure Reproduction and Diagnosis in LLM RL Post-Training",
-          "authors": [
-            "Yikai Wang",
-            "Chuansai Zhou",
-            "Yuhang Zhou",
-            "Weiqiang Wu",
-            "Cong Wu",
-            "Yue Deng",
-            "Ben Feng",
-            "Mingming Zhu",
-            "Beirong Zhou",
-            "Zhibin Wang",
-            "Sheng Zhong",
-            "Chen Tian",
-            "Wangze Zhang"
-          ],
-          "summary": "Reinforcement learning (RL) post-training of large language models (LLMs) is computationally intensive and involves complex system pipelines with substantial debugging overhead. In practice, factors such as framework adaptation, numerical precision, and operator implementation can cause failures, including gradient overflow and loss divergence. Reproducing such failures directly on large models requires considerable time and computational resources. This paper systematically analyzes failures encountered during large-scale RL training on the Huawei Ascend platform, summarizes representative failure types, and identifies three model-side factors relevant to fault reproduction. Based on these factors, we propose a proxy-model construction method for low-cost fault investigation and auxiliary diagnosis. It employs structure-preserving, clustering-based expert pruning to select representative experts while retaining the model's backbone architecture, routing mechanism, and basic task capabilities. Our experimental results show that the proxy models reduce accelerator requirements by 50%-87.5% and achieve up to a 33.3x reduction in per-step NPU-hour cost, while preserving major training dynamics and reproducing fault responses consistent with the original models. Overall, the proxy models can serve as low-cost surrogates for fault reproduction, targeted validation, and auxiliary diagnosis in RL post-training.",
-          "reason": "近 30 天；公司信号：Huawei；关键词：huawei, cs.LG, llm。Reinforcement learning (RL) post-training of large language models (LLMs) is computationally intensive and involves complex system...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "huawei",
-            "cs.LG",
-            "llm",
-            "production",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "Huawei/arXiv",
-          "publishedAt": "2026-08-11T11:50:48Z",
-          "url": "https://arxiv.org/abs/2608.10823",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10823v1"
-        },
-        {
-          "id": "arxiv-2608.10545",
-          "title": "ImpactHO: Importance-Aware KV Cache Transfer for Multi-User Edge LLM Handover",
-          "authors": [
-            "Minwoo Kim",
-            "Soochang Song",
-            "Namyoon Lee",
-            "Bang Chul Jung",
-            "Yongjune Kim"
-          ],
-          "summary": "Edge LLMs must preserve inference continuity when a user hands over between edge nodes, requiring key-value (KV) cache transfer to the target node. However, simultaneous handovers saturate the backhaul, preventing full cache delivery within the mobility-imposed transfer window. Rather than allocating bandwidth as if all cache entries were equally valuable, we order each user's KV cache by importance and transmit only its most informative fraction, turning token-level sparsity into communication savings. We cast the transfer as a multi-user backhaul allocation problem that maximizes average accuracy across users. Each user's partial-cache accuracy serves as its utility: a sigmoid that fits measurements on the RULER benchmark with $R^2>0.99$ across models and context lengths. Because importance ordering front-loads the high-value entries, the concave region of the accuracy curve spans nearly the entire cache. Our proposed allocator keeps served users within this region, making each per-slot allocation problem convex. The optimum is derived via a closed-form weighted water-filling solution that generalizes information-theoretic water-filling and enables online scheduling. The proposed allocator attains over 93.7% average accuracy in a 500ms transfer window, within 0.5pp of the full-cache ceiling, and reaches 98.2-99.5% of a clairvoyant upper bound.",
-          "reason": "近 30 天；关键词：cs.NI, inference, kv-cache。Edge LLMs must preserve inference continuity when a user hands over between edge nodes, requiring key-value (KV) cache transfer to...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.NI",
-            "inference",
-            "kv-cache",
-            "llm",
-            "slo"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-11T06:37:10Z",
-          "url": "https://arxiv.org/abs/2608.10545",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10545v1"
-        },
-        {
-          "id": "arxiv-2608.10430",
-          "title": "Actionable Hallucination Detection: Translating Latent Uncertainty into Agentic Critique",
-          "authors": [
-            "Sanidhya Vijayvargiya",
-            "Rahul Lokesh"
-          ],
-          "summary": "Large Language Models (LLMs) deployed as AI agents frequently exhibit user specification-grounding failures, executing hallucinated, undesired actions to force a resolution rather than expressing uncertainty. Existing detection methods fail to provide actionable, real-time correction as they either do not localize the hallucinations, or incur prohibitive inference latency. We introduce the Latent Critic, a lightweight low-rank adapter (LoRA) that operates concurrently with a frozen base LLM's generation to actively restructure the transformer's residual stream---amplifying latent grounding signals and translating them into localized, natural language feedback within a single sequence. By refining the base model's native uncertainty signals, this manipulation of the latent space enables reliable, granular detection without the overhead of secondary inference loops. Mechanistic analysis via activation patching and layer-wise probing shows that this rank-invariant behavior restructures pre-existing uncertainty geometry into a linearly separable representation that transfers more reliably than base model representations alone. Using tool-calling as an instantiation of granular hallucinations, we validate the detection and downstream improvements enabled by the Latent Critic architecture across Qwen and Llama-based models. Demonstrating superior real-time efficacy, our approach significantly outperforms equivalent-scale fine-tuned external detectors, semantic entropy baselines, and passive internal probes in isolating hallucinations, achieving 0.966 AUROC and >80% accuracy in localization (e.g., ungrounded: date). When deployed in a closed-loop ReAct environment, the Critic acts as a negligible latency guardrail, intercepting hallucinations before execution to prevent undesired actions while simultaneously leveraging this specific localized feedback to enable efficient agent self-correction.",
-          "reason": "近 30 天；公司信号：Alibaba, Meta；关键词：alibaba, meta, cs.LG。Large Language Models (LLMs) deployed as AI agents frequently exhibit user specification-grounding failures, executing hallucinate...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "alibaba",
-            "meta",
-            "cs.LG",
-            "deployed",
-            "efficient",
-            "inference",
-            "latency"
-          ],
-          "signal": 99,
-          "source": "Alibaba/Meta/arXiv",
-          "publishedAt": "2026-08-11T03:26:16Z",
-          "url": "https://arxiv.org/abs/2608.10430",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10430v1"
-        },
-        {
-          "id": "arxiv-2608.10402",
-          "title": "TideRL: Boosting Agentic RL Goodput with Readiness-Aware Scheduling",
-          "authors": [
-            "Yanyu Ren",
-            "Xizheng Wang",
-            "Xiao Liu",
-            "Bowen Lv",
-            "Hanchen Zhang",
-            "Shudan Zhang",
-            "Hanyu Lai",
-            "Shuai Wang",
-            "Li Chen",
-            "Dan Li",
-            "Jie Tang"
-          ],
-          "summary": "Reinforcement learning (RL) for large language models is moving toward multi-turn agentic workloads, where rollout tasks repeatedly pause for external environments, resume with growing contexts, and finish at highly variable times. In this setting, RL training goodput, measured by training throughput, matters more than raw GPU occupancy: GPU waiting and repeated prefill recomputation are pure overhead. We present TideRL, a readiness-aware elastic RL system with Continuous Task Batching, Resource-Aware Ref-Actor Pipelining, and Elastic Resource Scaling. CTB preserves useful rollout state, $\\textrm{RA}^2\\textrm{P}$ selects between decoupled streaming and colocated aggregation from the ready backlog and arrival interval, and ERS moves ranks between rollout and training using the same readiness signals. Across text-only and multi-modal agentic workloads, TideRL improves RL training goodput by up to 5.6$\\times$ over synchronous baselines and over 33% over asynchronous baselines, while reaching similar task performance. It also improves KV cache hit rate by 1.58$\\times$, reduces per-step training time by up to 44.3%, and cuts total waiting time by up to 77.6%.",
-          "reason": "近 30 天；关键词：cs.LG, batching, kv-cache。Reinforcement learning (RL) for large language models is moving toward multi-turn agentic workloads, where rollout tasks repeatedl...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "batching",
-            "kv-cache",
-            "prefill",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-11T02:49:33Z",
-          "url": "https://arxiv.org/abs/2608.10402",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10402v1"
-        },
-        {
-          "id": "arxiv-2608.10257",
-          "title": "GenRec: An LLM-Backed Recommendation Ranker at Netflix",
-          "authors": [
-            "Ying Li",
-            "Shradha Sehgal",
-            "Arjun Rao",
-            "Rein Houthooft",
-            "Yaochen Zhu",
-            "Ashish Rastogi"
-          ],
-          "summary": "Large language models (LLMs) are reshaping recommender systems by enabling richer modeling of users, content, and context directly in natural language. At Netflix, we are exploring this direction through GenRec, an LLM-backed recommendation ranker built on top of an in-house foundational LLM. GenRec follows a two-phase framework: Phase 1 adapts an open-source LLM to Netflix data, developing deep understanding of the catalog and member behavior while balancing capabilities such as content understanding and instruction following. Phase 2 post-trains this foundation model with recommendation-ranking specific data, labels, and reward signals, aiming to align the ranker with business requirements and long-term member satisfaction. This paper focuses on Phase 2 and the transition from a traditional discriminative ranker with thousands of engineered features to an LLM-backed ranker driven by verbalized user histories and context. We describe our design for input verbalization and context engineering, post-training data construction, reward integration, model architecture, and a cost-constrained serving design based on a prefill-only inference approach. We report results from a large-scale A/B test comparing GenRec against the current production ranker model, where we show that a GenRec model trained with substantially fewer Phase-2 labeled training examples and input signals can achieve statistically significant gains in offline and online metrics. We discuss how LLM-backed recommenders could shift the recommendation paradigm: from feature engineering to context engineering, and from bespoke architectures to shared foundation backbones. We also outline practical lessons for serving such systems under real-world resource constraints.",
-          "reason": "近 30 天；公司信号：Netflix；推荐/排序/广告方向；关键词：netflix, cs.IR, inference。Large language models (LLMs) are reshaping recommender systems by enabling richer modeling of users, content, and context directly...",
-          "area": "推荐算法",
-          "tags": [
-            "netflix",
-            "cs.IR",
-            "inference",
-            "llm",
-            "prefill",
-            "production",
-            "ranking"
-          ],
-          "signal": 99,
-          "source": "Netflix/arXiv",
-          "publishedAt": "2026-08-10T21:43:14Z",
-          "url": "https://arxiv.org/abs/2608.10257",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10257v1"
-        },
-        {
-          "id": "arxiv-2608.10240",
-          "title": "Sequential Modality Dropout for Robust Multi-Modal Sequential Recommendation",
-          "authors": [
-            "Guanqun Yang",
-            "Wenlong Zhang"
-          ],
-          "summary": "Multi-modal sequential recommenders assume every item carries every modality, but real product catalogs often miss images or text, and a model trained on complete data loses much of its recommendation accuracy when a modality is unavailable at serving time. We propose Sequential Modality Dropout (SMD): during training, each modality stream (image and text) is independently erased with probability p for an entire user interaction history, so the model learns to predict the next item without relying on any single modality. We measure robustness by retention, the fraction of a model's full-modality accuracy (HR@10) that survives when a modality is removed at test time. Across four backbones (MM-SASRec, IISAN, MISSRec, and fMRLRec) on four Amazon domains, SMD raises text retention by 1.0 to 3.2x at essentially no cost to full-modality accuracy; under an extreme 95% per-item missing rate, it retains 61% of HR@10 versus 22% without (a 2.8x improvement). An optional cross-modal reconstruction loss further lifts retention from 90% to 98% on a simple additive backbone under severe text missingness. SMD is a four-line, architecture-agnostic change that makes multi-modal sequential recommenders robust to the missing modalities they actually encounter in deployment.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, recommendation。Multi-modal sequential recommenders assume every item carries every modality, but real product catalogs often miss images or text,...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.IR",
-            "recommendation",
-            "recommender",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-10T21:18:25Z",
-          "url": "https://arxiv.org/abs/2608.10240",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10240v1"
-        },
-        {
-          "id": "arxiv-2608.10045",
-          "title": "Finding the Signal in the Spam: Jointly Learning Rewards and Worker Reliability from Pairwise Comparisons",
-          "authors": [
-            "Kaustubh Shivshankar Shejole",
-            "Tanish Agarwal",
-            "Arpit Agarwal",
-            "Avishek Ghosh"
-          ],
-          "summary": "The problem of learning from pairwise comparisons has been widely studied across many domains such as recommendation systems, social choice, and more recently, fine-tuning large language models. In this problem, the goal is to learn item rewards based on pairwise comparisons between them. In many scenarios, these comparisons are elicited from crowdworkers using platforms such as Amazon Mechanical Turk, Scale AI, etc. However, crowdworkers are often unreliable due to limited domain knowledge or revenue-maximizing (spamming) behavior. In this work, our goal is to understand whether worker reliability (competency) can be learned jointly with item rewards. To this end, we adopt the Boltzmann-rational model for pairwise comparisons, which extends the Bradley-Terry-Luce model by incorporating worker competencies. We derive an EM-based algorithm for learning under this model by introducing Polya-Gamma latent variables to transform the logistic likelihood into a conditionally Gaussian form, enabling tractable optimization and leading to a simplified $Q$ function in the E-step of the algorithm. This technique allows us to reduce our formulation to a matrix sensing problem, using which we establish theoretical convergence guarantees for our algorithm. We conduct extensive experiments on real-world and synthetic datasets. These experiments demonstrate the advantages of using our algorithm over several baselines and confirm its strong robustness to both spammers and adversarial workers, highlighting its practical effectiveness in realistic crowdsourcing and reward learning settings. The code and data is publicly available at https://github.com/KaustubhShejole/BoRa_EM.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.LG, dataset。The problem of learning from pairwise comparisons has been widely studied across many domains such as recommendation systems, soci...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.LG",
-            "dataset",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-10T13:01:48Z",
-          "url": "https://arxiv.org/abs/2608.10045",
-          "pdfUrl": "https://arxiv.org/pdf/2608.10045v1"
-        },
-        {
-          "id": "arxiv-2608.09440",
-          "title": "MetaStrategy: Generative Ranking with Executable LLM Strategies",
-          "authors": [
-            "Chengyu Lai",
-            "Jiuning Lin",
-            "Zhibo Xiao",
-            "Xiaodong Zhu",
-            "Ruiquan Lan",
-            "Bin Zhang",
-            "Zihong Huang",
-            "Wendong Zhang",
-            "Chuxin Chen",
-            "Yinjiang Cai",
-            "Shuai Zhong",
-            "Lingqing Zhang",
-            "Dimin Wang",
-            "Jialin Zhu",
-            "Han Zhu"
-          ],
-          "summary": "Industrial recommender systems rank heterogeneous content under coupled user, business, commercial, and experience objectives. Existing generative ranking methods typically construct item sequences directly, making them difficult to integrate with mature predictive models, operational rules, and field-level guardrails. We present MetaStrategy, a framework that instead generates a structured, executable ranking strategy. Conditioned on request context, a large language model (LLM) policy emits a typed JSON bundle controlling objective weights, content and category preferences, experience constraints, and position policies. A deterministic validator and compiler instantiate an isolated Generator that competes atomically with incumbents under the list-level Evaluator of the Generator-Evaluator (GE) architecture. We train the policy in a production-path replay environment that re-executes logged requests through the current re-ranking stack without user exposure. The method combines selection, relative-rank, and baseline-lift rewards, a self-competitive curriculum that feeds frequent strategies back as competitors, and Evaluator-routed reward-augmented on-policy distillation that transfers complementary 4B-parameter Teachers into a compact 0.8B-parameter Student. We deploy MetaStrategy in Taobao Homepage Guess You Like through diff-triggered nearline generation; LLM inference remains outside synchronous ranking, with no observable increase in response time (RT). In a seven-day user-randomized online A/B test, MetaStrategy wins 27.93% of treatment-side GE calls and significantly improves click page views (click PV) by 2.11%, item-detail page views (IPV) by 3.12%, and transaction amount by 2.83%.",
-          "reason": "近 30 天；公司信号：Alibaba；推荐/排序/广告方向；关键词：alibaba, cs.IR, inference。Industrial recommender systems rank heterogeneous content under coupled user, business, commercial, and experience objectives. Exi...",
-          "area": "推荐算法",
-          "tags": [
-            "alibaba",
-            "cs.IR",
-            "inference",
-            "industrial",
-            "llm",
-            "online-a/b",
-            "production"
-          ],
-          "signal": 99,
-          "source": "Alibaba/arXiv",
-          "publishedAt": "2026-08-10T11:16:09Z",
-          "url": "https://arxiv.org/abs/2608.09440",
-          "pdfUrl": "https://arxiv.org/pdf/2608.09440v1"
         }
       ]
     }
