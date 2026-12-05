@@ -1,196 +1,128 @@
 {
-  "generatedAt": "2026-12-04T18:51:27.063727+08:00",
+  "generatedAt": "2026-12-05T11:12:19.363250+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.06141",
-      "title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+      "id": "arxiv-2612.05507",
+      "title": "VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training",
       "authors": [
-        "Nathan Elger",
-        "Jun Zhou",
-        "Ben Torkian",
-        "Adam Frederiksen",
-        "Myk Milligan",
-        "Bob Doran",
-        "David Reddy",
-        "Beth Woods",
-        "Harry Jenkins",
-        "Chris Drake",
-        "Austin Blackwell",
-        "Paul Sagona"
+        "Manh Quy Nguyen",
+        "Ngoc Dung Nguyen",
+        "Dinh Hoan Trinh",
+        "Manh Quan Tran",
+        "Hoang Hung Nguyen",
+        "Xuan Duy Ta",
+        "Quang Huy Phung",
+        "Hoang Hiep Lai",
+        "Minh Duc Truong",
+        "Ngoc Mai Thieu",
+        "Ha Dinh",
+        "Duy Tung Doan",
+        "Xuan Tuyen Dinh",
+        "Tien Dung Vu",
+        "Evan Acharya",
+        "Van Le",
+        "Rakesh Paul",
+        "Quan Tran Minh",
+        "Que Nguyen",
+        "Vu Tong",
+        "Thanh Do",
+        "Utkarsh Vaidya",
+        "Ha Nguyen",
+        "Raunak Kalani",
+        "Thuc Vu",
+        "Ngoc Hoang Nguyen",
+        "Viet Hoang Nguyen",
+        "Huyen Do",
+        "Shyamala Prayaga",
+        "Khac-Hoai Nam Bui"
       ],
-      "summary": "Universities face growing demand for generative AI while managing constraints in GPU capacity, service governance, and model integration. We present USC AIHub, a university-hosted generative AI service integrating Open WebUI, LiteLLM, Ollama, and vLLM on a server equipped with four NVIDIA H100 GPUs. We characterize the platform through four representative workload families: academic question answering, agentic programming, retrieval-augmented generation (RAG), and multimodal image understanding, complemented by a concurrent inference benchmark. On 1,500 MMLU requests across five models, Nemotron achieves 92.7\\% end-to-end task success, while GPT-OSS-20B achieves 91.3% with a median latency of 0.62 seconds. Direct GPT-OSS-20B generation passes 92.1% of HumanEval tasks, outperforming the evaluated Codex configurations while requiring substantially less runtime and fewer reported tokens in the first Codex run. RAG improves task success from 93.9% to 99.0% on knowledge-covered SciQ questions and from 14.6% to 53.1% on recent institutional-document questions under provisional AI-assisted grading. Both evaluated multimodal models correctly answer all 360 controlled synthetic visual questions and appropriately abstain when visual evidence is unavailable and abstention is permitted. A local vLLM benchmark demonstrates a 16.8-fold increase in output-token throughput across concurrency limits of 1--64, accompanied by increased first-token latency. This backend-only test excludes gateway overhead. These results characterize the capabilities and limitations of shared university AI infrastructure and highlight workload-dependent trade-offs among correctness, response coverage, retrieval effectiveness, and inference efficiency. The study provides an empirical foundation for institutional AI service deployment and future capacity planning.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, inference。Universities face growing demand for generative AI while managing constraints in GPU capacity, service governance, and model integ...",
+      "summary": "Developing sovereign large language models for low-resource languages requires strengthening language-specific knowledge without eroding the reasoning, coding, multilingual, and agentic abilities of frontier-scale pretrained models. We present VAI-1.3, a sovereign Vietnamese LLM built from the pretrained Nemotron 3 Super 120B-A12B Base model. Rather than adapting an already aligned model, VAI-1.3 rebuilds an end-to-end adaptation and post-training pipeline: continual pretraining (CPT), two-stage supervised fine-tuning (SFT-8K and SFT-128K), multi-environment reinforcement learning with verifiable rewards (RLVR), and on-policy distillation (OPD) with GRPO-based alignment, drawing on a Vietnamese data ecosystem providing more than 80B Vietnamese token exposures across the training stages. CPT builds Vietnamese knowledge while limiting catastrophic forgetting; SFT develops instruction following, long-context, and tool-use skills; RLVR improves reasoning and task completion; and OPD transfers behaviors from stronger teachers while aligning the model to Vietnamese deployment. We subsequently recalibrate the multi-token prediction head to speed up speculative decoding. Compared with the Nemotron 3 Super instruction-tuned model, VAI-1.3 improves VMLU from 76.56 to 85.47 and Vi-Safety from 81.54 to 97.99 while retaining strong general performance, including 93.33 on AIME and 78.00 on Tau2-Airline. On our Vietnamese Legal Harness Benchmark, the final checkpoint reaches 88.78 document recall, beating the larger DeepSeek-V4-Flash (87.19) and the RLVR checkpoint (80.15), while the RLVR checkpoint achieves the best Combined F1 (66.25). These results show a practical path to frontier-scale sovereign LLMs through capability-preserving language adaptation.",
+      "reason": "近 30 天；关键词：cs.CL, alignment, llm。Developing sovereign large language models for low-resource languages requires strengthening language-specific knowledge without e...",
       "area": "LLM 推理优化",
       "tags": [
-        "nvidia",
-        "cs.AI",
-        "inference",
-        "latency",
+        "cs.CL",
+        "alignment",
         "llm",
-        "multimodal",
-        "retrieval"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-03T17:39:34Z",
-      "url": "https://arxiv.org/abs/2612.06141",
-      "pdfUrl": "https://arxiv.org/pdf/2612.06141v1"
-    },
-    {
-      "id": "arxiv-2612.05921",
-      "title": "XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving",
-      "authors": [
-        "DongHua Jiang",
-        "YuQing Yang",
-        "YangJia Hu",
-        "Wei Liu",
-        "Kai Liu",
-        "JianChen Zhu"
-      ],
-      "summary": "Native sparse attention reduces per-step computation and KV reads, yet still retains the full KV history, exhausting GPU HBM before long-context decoding saturates compute. Existing offloaders adopt a host-backed multi-tier KV cache (GPU-as-Cache) in which GPU-cached entries duplicate host DRAM copies. As modern GPU HBM approaches host DRAM capacity, this paradigm cannot convert growing HBM into runtime KV capacity, lacks HBM hardware scalability, and lets offloading overhead erode or degrade throughput. We present XPool, a zero-redundancy, near-zero-overhead multi-tier KV pool (GPU-as-Capacity) for prefill-decode (PD) disaggregated sparse-attention serving. By storing each main KV entry in one tier at steady state, XPool expands distinct main KV capacity from C to C + G with linear HBM scalability. To keep the resulting bidirectional writeback-recall chain off the critical path, XPool pairs an in-graph Token-Level KV Manager (prefill-heat placement, bucket-based eviction, MoE-window exchange on index-sharing layers, and local resolution-attention fusion on index-computing layers) with a PCIe Manager (pause-gated, chunked, dual-stream ingestion isolating urgent writebacks while RDMA continues). On an eight-GPU server node with HY4 and DeepSeek-V3.2, XPool delivers up to 3.44x active decode batch size and 62.6% higher throughput over same-engine GPU-only serving, up to 1.46x concurrency and 2.51x throughput over SGLang + HiSparse, and 14% higher throughput from PCIe Manager.",
-      "reason": "近 30 天；关键词：cs.DC, kv-cache, llm。Native sparse attention reduces per-step computation and KV reads, yet still retains the full KV history, exhausting GPU HBM befor...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.DC",
-        "kv-cache",
-        "llm",
-        "prefill",
         "serving",
-        "throughput"
+        "speculative"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-03T15:31:39Z",
-      "url": "https://arxiv.org/abs/2612.05921",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05921v1"
+      "publishedAt": "2026-12-03T11:28:02Z",
+      "url": "https://arxiv.org/abs/2612.05507",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05507v1"
     },
     {
-      "id": "arxiv-2612.05834",
-      "title": "HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems",
+      "id": "arxiv-2612.05370",
+      "title": "Layer-first Prefix KV Cache Loading for Low-latency Inference on Huawei CloudMatrix",
       "authors": [
-        "Faisal Baber",
-        "Dmitry I. Ignatov",
-        "Majid Sohrabi"
+        "Ruozhuo Gan",
+        "Yuedong Xu"
       ],
-      "summary": "Large language models (LLMs) are increasingly used to generate synthetic user profiles that become training edges for recommender systems, yet the preference claims in these profiles are rarely checked against the user's own behaviour. We propose HAFAR (Hallucination-Aware Filtering and Augmentation Refinement), a pre-training filter that audits each LLM-generated claim against the user's own interaction history before any synthetic edge enters the training graph. HAFAR combines a four-category claim taxonomy (Supported, Contradicted, Unverifiable, Label-Unstable) built on an explicit evidence function, a per-user H-score, and a three-gate filter on user reliability, claim support, and cross-seed stability. On MovieLens-1M, naive augmentation raises Average Recommendation Popularity (ARP) by 62.1 units and lowers Long-Tail Coverage (LTC) by 0.025 (p < 0.001 for ARP), while normalised discounted cumulative gain (NDCG@10) rises by 0.009, so an accuracy-only comparison would select the harmful configuration. HAFAR removes 91.3% of the ARP increase, restores LTC to the no-augmentation level, and leaves NDCG@10 not significantly different from it (p = 0.45). On Amazon-Books, naive augmentation raises ARP by 17.7 units and lowers NDCG@10; the filtered condition reduces ARP below the baseline, but it also changes the item-selection rule and the training length, so we do not attribute that gain to filtering alone. In a three-period retraining simulation, the ARP excess of naive augmentation persists in every period on Amazon-Books and is confined to the first period on MovieLens-1M. The filter acts on the training data and needs no change to the recommender, although we evaluate LightGCN only.",
-      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, llm。Large language models (LLMs) are increasingly used to generate synthetic user profiles that become training edges for recommender...",
-      "area": "推荐算法",
-      "tags": [
-        "amazon",
-        "cs.IR",
-        "llm",
-        "recommendation",
-        "recommender"
-      ],
-      "signal": 99,
-      "source": "Amazon/arXiv",
-      "publishedAt": "2026-12-03T14:45:56Z",
-      "url": "https://arxiv.org/abs/2612.05834",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05834v1"
-    },
-    {
-      "id": "arxiv-2612.05815",
-      "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
-      "authors": [
-        "Tianyuan Wu",
-        "Wei Gao",
-        "Ruibo Fan",
-        "Chaokun Chang",
-        "Hanfeng Lu",
-        "Yuechen Tao",
-        "Yinghao Yu",
-        "Wei Wang"
-      ],
-      "summary": "In agent-driven Recursive Self-Improvement (RSI), coding agents iteratively probe, rewrite, and benchmark schedulers, caches, and GPU kernels on a live LLM serving engine every few minutes. Existing engines (vLLM, SGLang, DeepInfer) bind mutable code to context-bound GPU weights, memory pools, communicators, and CUDA graphs, forcing 1-15.5 min restarts across 1-4 GPUs, while in-place patching and host dynamic updaters silently replay stale graphs, deadlock lockstep collectives, or mask bugs behind residual warm state. We present RSInfer, an LLM serving engine re-architected for fast, safe, and accountable RSI. RSInfer keeps early GPU binding on the data plane while turning state ownership, bindings, and identity into statically checked control-plane contracts. A stable, domain-agnostic microkernel decouples resident state units from stateless logic units so all serving code reloads in place in seconds (fast); typed GPU bindings (live, by-address, by-value) drive minimal rebuilds under a TLA+-checked epoch-aligned multi-rank transaction (safe); and canonical state identities pair residue-free reverts with asynchronous cold-start verification (accountable). RSInfer commits 1-GPU code and configuration edits in 1.00-2.22 s (32x-99x faster than warm vLLM/SGLang restarts) and 4-GPU graph reloads in a 5.18 s median. Across 4-12 h autonomous campaigns on three 27B-1.0T models (1-4 GPUs), it blocks 12 silent-corrupting kernels, reverts regressions with zero HBM residue, and catches a warm-masked cold-start bug. All three evolved engines outperform SGLang and prefix-cached DeepInfer, reaching 19.0%-31.8% higher output throughput on unseen 256K AgentX traces and 1.74x higher peak throughput on colocated 1.0T MoE traffic.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, llm。In agent-driven Recursive Self-Improvement (RSI), coding agents iteratively probe, rewrite, and benchmark schedulers, caches, and...",
+      "summary": "KV cache management is critical for efficient LLM serving, enabling computational reduction and request-level reuse in autoregressive decoding. However, as context lengths and model sizes increase, host-to-device KV cache transfer has emerged as a latency-critical bottleneck. Conventional systems adopt token-first layout optimized for bulk RDMA transfers in scale-out networks, requiring all layers to arrive before inference can begin, substantially increasing time-to-first-token (TTFT). We address this limitation by exploiting the high-bandwidth UnifiedBus (UB) interconnects available in scale-up architectures like Huawei CloudMatrix384. We propose two key methods: redesigning KV cache into a layer-first layout to enable independent fetching of each layer, and replacing bulk SDMA transfers with fine-grained AIV load/store operations, which provide significantly lower latency for small transfers. This design enables efficient prefetching of early-layer KV data while overlapping subsequent layer transfers with computation. Evaluated on an 8-NPU CloudMatrix instance serving Qwen3-32B with a 6,912-token prefix, our approach reduces P50 warm-start TTFT by 11.4\\% compared to conventional bulk SDMA, demonstrating the effectiveness of co-designing cache layouts and transfer mechanisms for scale-up LLM serving architectures.",
+      "reason": "近 30 天；公司信号：Huawei；关键词：huawei, cs.DC, efficient。KV cache management is critical for efficient LLM serving, enabling computational reduction and request-level reuse in autoregress...",
       "area": "LLM 推理优化",
       "tags": [
-        "nvidia",
+        "huawei",
         "cs.DC",
-        "llm",
-        "serving",
-        "throughput"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-03T14:33:49Z",
-      "url": "https://arxiv.org/abs/2612.05815",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05815v1"
-    },
-    {
-      "id": "arxiv-2612.05716",
-      "title": "SiblingAttention: Efficient Prefill-Decode Attention Parallelism via Tensor-Vector Specialization",
-      "authors": [
-        "Jianxing Xu",
-        "Yuanbo Wen",
-        "Yihan Wang",
-        "Jun Bi",
-        "Jianuo Xin",
-        "Xiyue Yu",
-        "Zidong Du",
-        "Qi Guo"
-      ],
-      "summary": "To improve GPU utilization, modern large language model (LLM) serving systems leverage hybrid batching and chunked prefill techniques to process prefill and decode requests together. While such batching naturally enables joint processing of prefill and decode tokens in the model's token-wise layers, attention requires dedicated techniques to exploit prefill-decode parallelism. POD-Attention enables concurrent prefill-decode attention execution within the same GPU streaming multiprocessor (SM), but contention between prefill and decode attention for tensor units (Tensor Cores) causes serialization while leaving vector units (CUDA Cores) underutilized. In this paper, we propose SiblingAttention, an attention kernel that enables effective intra-SM prefill-decode parallelism via tensor-vector specialization. SiblingAttention specializes warpgroups within each persistent CTA to execute either prefill or decode attention, mapping their major computations to the tensor and vector units, respectively, thus mitigating compute unit contention. Building on this, we introduce on-chip storage optimizations that reduce the memory footprints of individual warpgroups and asymmetrically allocate the register and shared memory resources, ensuring prefill-decode attention co-residency under hardware constraints. Furthermore, we develop adaptive work-tile scheduling that allows prefill warpgroups to switch roles and atomically acquire remaining decode work tiles, alleviating workload imbalance under decode-heavy scenarios. Evaluations on Hopper GPUs show that SiblingAttention achieves up to 2.07x mean speedup in prefill-decode attention over POD-Attention across diverse hybrid batch configurations, with near-optimal parallelism efficiency. When integrated into vLLM, SiblingAttention further improves end-to-end serving throughput by up to 15.4% and reduces P95 TTFT by up to 27.7% over POD-Attention.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AR, batching。To improve GPU utilization, modern large language model (LLM) serving systems leverage hybrid batching and chunked prefill techniq...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.AR",
-        "batching",
         "efficient",
-        "llm",
-        "prefill",
-        "serving"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-03T13:54:55Z",
-      "url": "https://arxiv.org/abs/2612.05716",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05716v1"
-    },
-    {
-      "id": "arxiv-2612.05711",
-      "title": "Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs",
-      "authors": [
-        "Jose I. Mestre",
-        "Alberto Fernández-Hernández",
-        "Cristian Pérez-Corral",
-        "Vicent Navarro Arroyo",
-        "Manuel F. Dolz",
-        "Enrique S. Quintana-Ortí"
-      ],
-      "summary": "Pruning feed-forward neurons yields smaller dense LLMs, but published results confound methods with models, budgets, calibration and recovery. We classify methods by neuron operation and benchmark 28 with public code, plus four controls, on six models, with authors' recipes and shared defaults. At equal feed-forward width, a least-squares refit of most selectors' kept neurons halves their mean zero-shot spread (15.1 to 7.8) and raises magnitude selection from below random to above refitted random, which still trails the best by 2.7-8.3 points on 7-8B models. For the best methods, MMLU degrades faster than zero-shot accuracy. Width pruning reduces batch-1 decode latency only with CUDA graphs.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, latency。Pruning feed-forward neurons yields smaller dense LLMs, but published results confound methods with models, budgets, calibration a...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.LG",
+        "inference",
+        "kv-cache",
         "latency",
         "llm"
       ],
       "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-03T13:52:20Z",
-      "url": "https://arxiv.org/abs/2612.05711",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05711v1"
+      "source": "Huawei/arXiv",
+      "publishedAt": "2026-12-03T09:52:22Z",
+      "url": "https://arxiv.org/abs/2612.05370",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05370v1"
     },
     {
-      "id": "arxiv-2612.05672",
-      "title": "Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets",
+      "id": "arxiv-2612.05322",
+      "title": "Look Again, Then Trust: Question-Conditioned Zooming for Low-Resolution VLM Inference",
       "authors": [
-        "Xinxin Zhang",
-        "Pu Zhao",
-        "Cheng Ji",
-        "Chao Wu"
+        "Tan N. Do",
+        "Tu A. Nguyen",
+        "Lan V. Truong"
       ],
-      "summary": "With the widespread deployment of large language models (LLMs) in long-sequence generation, the core optimization objective is shifting from solely improving model quality to balancing generation performance with autoregressive decoding efficiency. Existing self-speculative decoding methods address this challenge by reusing the target model as its own drafter; however, most designs rely on coarse-grained depth or module shortcuts, leaving substantial fine-grained computational redundancy on the draft side underutilized. To this end, we propose training-free bi-grained self-speculative decoding(Bi-SSD), a framework that achieves fine-grained optimization of draft-side computation by searching for verifier-aligned draft subnets within the unchanged target model. Specifically, we first perform analysis at both the block level and the MLP channel level to evaluate their impact on verifier acceptance rate and actual inference latency, based on which we construct draft subnets. Bi-SSD then jointly searches and materializes candidate draft subnets, determines whether to enable compensation based on validation set performance, and selects effective subnets according to the actual acceptance rate and inference speed observed during draft-verification processes. Finally, we introduce probe aware dynamic routing (PADR), which adaptively selects among candidate dynamic draft subnets, and integrates it with exact batched verification to improve inference throughput while preserving the output distribution of the target model. Experimental results demonstrate that Bi-SSD effectively reduces redundant computation on the draft side and improves practical inference throughput, achieving exact verification with the full target model without requiring additional training or introducing an independent draft model.",
-      "reason": "近 30 天；关键词：cs.CL, inference, latency。With the widespread deployment of large language models (LLMs) in long-sequence generation, the core optimization objective is shi...",
+      "summary": "Vision-language models (VLMs) spend most of their inference cost on visual tokens, so a natural strategy is to answer from a low-resolution view and look again only when needed. We study a training-free second look, question-conditioned visual zooming: the question-to-image attention already computed in the low-resolution pass selects a region, and the full-resolution tokens of that region are appended to the same KV cache, at about 0.45x the full-image time. At matched measured time it is on par with a ViCrop-style crop that re-encodes the region, while prefilling about half as many visual tokens; the crop is more accurate only when given more time. Our main finding concerns what the second look reveals: second-look stability, whether the answer survives the zoom, predicts agreement with full-image inference better than confidence (pre-registered on six models of four families, with exceptions), and better than random zoom, re-prompting, sampling consistency, P(True) and semantic entropy where tested; erasing the region's pixels removes the advantage. As an action, the zoom pays on images far above the full-image cap: on V* and HR-Bench 4K/8K it beats uniformly raising the resolution at matched time on Qwen2.5-VL-3B and -7B, and with a gate beats a confidence cascade on one of the two models; the gate itself adds little. We report where looking again does not pay and list every registered test, failures included.",
+      "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Vision-language models (VLMs) spend most of their inference cost on visual tokens, so a natural strategy is to answer from a low-r...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "inference",
+        "kv-cache",
+        "prefill"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T09:22:31Z",
+      "url": "https://arxiv.org/abs/2612.05322",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05322v1"
+    },
+    {
+      "id": "arxiv-2612.05252",
+      "title": "CurveK: Throughput-Curve Estimation for Batched Speculative Decoding",
+      "authors": [
+        "Guanghui Wang",
+        "Ting Ma",
+        "Zhiyong Yang",
+        "Zitai Wang",
+        "Meizhen Liu",
+        "Jinfeng Li",
+        "Longtao Huang",
+        "Hui Xue",
+        "Haiwen Hong",
+        "Qianqian Xu",
+        "Qingming Huang"
+      ],
+      "summary": "Speculative decoding accelerates large language model inference by drafting multiple tokens and verifying them simultaneously, but its efficiency critically depends on selecting an appropriate draft length $k$. This choice is particularly challenging in batched serving environments, where diverse requests share a common draft length but exhibit different acceptance patterns. Existing methods dynamically adjust $k$ using arm-level rewards, draft-side statistics, or acceptance estimates. However, we theoretically show that these signals remain coarse: they do not directly represent how acceptance changes across draft positions in the current batch. This position-specific view defines a throughput curve over candidate draft lengths, whose maximum gives the draft length selected by our objective. Motivated by this insight, we formulate dynamic draft-length selection as estimating the batch throughput curve and choosing its peak. We propose CurveK, a lightweight and easy-to-implement method that estimates this curve from accepted-token depths already returned by the verifier. Importantly, CurveK requires neither additional training nor changes to the verification process. Experiments with 8B and 70B models in vLLM show throughput improvements over baselines across diverse workloads, including mixed-workload settings. Ablation studies validate the design of CurveK, and further analysis shows that its curve estimates consistently select high-throughput draft lengths.",
+      "reason": "近 30 天；关键词：cs.CL, inference, llm。Speculative decoding accelerates large language model inference by drafting multiple tokens and verifying them simultaneously, but...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.CL",
         "inference",
-        "latency",
         "llm",
         "serving",
         "speculative",
@@ -198,99 +130,167 @@
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-03T13:23:02Z",
-      "url": "https://arxiv.org/abs/2612.05672",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05672v1"
+      "publishedAt": "2026-12-03T08:39:25Z",
+      "url": "https://arxiv.org/abs/2612.05252",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05252v1"
     },
     {
-      "id": "arxiv-2612.04884",
-      "title": "Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation",
+      "id": "arxiv-2612.05231",
+      "title": "When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks",
       "authors": [
-        "Ji Dai",
-        "Zhuang Zhuang",
-        "Rongfeng Guo",
-        "Jie Chen",
-        "Quan Fang",
-        "Fei Pan"
+        "Urs Spiegelhalter",
+        "Jörg K. H. Franke",
+        "Frank Hutter"
       ],
-      "summary": "Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifier (SID) prediction, yet standard inference generates modality-specific candidates and fuses completed lists without critiquing individual decisions. On SynGR, nearly half of native Top-10 misses lie outside the union of four width-20 direct and reciprocal beams, beyond fixed-set reranking. We introduce RECAP (Reciprocal Evidence Critique with Actionable Prefix Repair), a 6.1M-parameter supervised correction plug-in for frozen backbones with compatible reciprocal interfaces. It localizes the first likely divergence, abstains without a credible legal alternative, and otherwise revokes and repairs the dependent suffix under refreshed evidence. Repaired proposals are rescored by the native model and compete for inclusion in the original fixed-width beam before unchanged fusion. Across MQL4GRec, MACRec, and SynGR on three Amazon categories, reciprocal critique improves localization over self critique in all nine settings. RECAP yields 4.4%-5.7% relative NDCG@10 gains while retaining over 98.9% of native Top-10 hits. On SynGR, measured-cost comparisons favor it over wider native search within its latency budget, process-guided search, and a more expensive train-matched reranker.",
-      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, generative-recommendation。Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifie...",
-      "area": "推荐算法",
+      "summary": "When small language models (SLMs) are deployed for narrow tasks, adapting them with a small number of labeled samples can substantially improve performance. Three adaptation families compete in this regime: in-context learning (ICL), parameter-efficient fine-tuning, and automatic prompt optimization (APO), yet no prior study compares all three at matched conditions. We compare three ICL selection strategies, fine-tuning using LoRA with per-task hyperparameter optimization, and the APO method GEPA across 17 narrow tasks, three Qwen3 model sizes, and data budgets up to 200 labeled samples. ICL sample efficiency largely saturates by 25-50 examples regardless of selection strategy, while fine-tuning keeps improving across the full budget range. Averaged over our task suite, approximately 50~labeled samples suffice for fine-tuning to overtake all ICL strategies, with the crossover occurring earlier on 0.6B and 1.7B than on 4B, although task category can shift or reverse this ordering. GEPA, in our configuration, is not competitive. A throughput-calibrated two-component cost analysis shows that, under single-task serving with merged adapters, data availability rather than deployment volume is the main driver of the cost-optimal method.",
+      "reason": "近 30 天；关键词：cs.LG, deployed, efficient。When small language models (SLMs) are deployed for narrow tasks, adapting them with a small number of labeled samples can substant...",
+      "area": "LLM 推理优化",
       "tags": [
-        "amazon",
-        "cs.IR",
-        "generative-recommendation",
+        "cs.LG",
+        "deployed",
+        "efficient",
+        "lora",
+        "serving",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T08:27:07Z",
+      "url": "https://arxiv.org/abs/2612.05231",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05231v1"
+    },
+    {
+      "id": "arxiv-2612.05210",
+      "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+      "authors": [
+        "Yuye Li",
+        "Liulei Li",
+        "Ruoyu Qi",
+        "Guanghui Ren",
+        "Wei-Shi Zheng",
+        "Wenguan Wang"
+      ],
+      "summary": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decoding reduces this cost by letting a cheap draft propose the chunk and the original model, i.e., the teacher, verify it. However, it treats the draft and the teacher as alternatives, ignoring that an accepted draft can still be improved and that a rejected one still carries useful information. To tackle this, we present SpecWAM, a draft-and-correct framework in which the draft and the frozen teacher produce every executed chunk together. A cache-aware draft student reads the teacher's cache and drafts the whole chunk in one pass. An in-batch check-and-redraw then noises the draft to a low and a high level and takes one teacher step on each in a single batched call: the low-noise copy corrects an accepted draft, and the high-noise copy redraws a rejected one. Only 3.3M LoRA parameters are trained, and training takes less than one GPU-hour, over 180$\\times$ less than reported for one-step students. With the same draft, SpecWAM outperforms speculative decoding by 18.84\\% on RoboTwin 2.0, while using one teacher call instead of 2.70. Built upon two cached-video WAMs, it performs on par with its ten-step teachers on RoboTwin 2.0 and LIBERO, and zero-shot on LIBERO-Plus. With a bit-invariant execution engine, it further runs up to 23.7$\\times$ faster than the official teacher.",
+      "reason": "近 30 天；关键词：cs.LG, inference, lora。In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential d...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "inference",
+        "lora",
+        "speculative"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T08:16:41Z",
+      "url": "https://arxiv.org/abs/2612.05210",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05210v1"
+    },
+    {
+      "id": "arxiv-2612.05145",
+      "title": "xInfer: Elastic Parallelism and Load Balancing for Long-Tail Offline LLM Inference",
+      "authors": [
+        "Ao Sun",
+        "Yinghao Chen",
+        "Shiju Wang",
+        "Weilin Zhao",
+        "Yuxiang Huang",
+        "Chaojun Xiao",
+        "Xu Han",
+        "Zhiyuan Liu"
+      ],
+      "summary": "Offline LLM inference issues a fixed batch of requests at once and optimizes whole-batch completion time rather than the latency of any single request. It underpins many LLM applications, e.g., data curation, model evaluation, and reinforcement-learning rollout. Their highly skewed, long-tail output lengths expose two weaknesses in inference engines whose TP/DP layout is fixed at launch: (I) low arithmetic intensity: the growing KV-Cache shrinks the runnable batch, pushing it below the hardware ridge point and leaving decode memory-bound. (II) load imbalance: a few long requests keep running after their peers finish, and since generation lengths are unpredictable, no static schedule can avoid it. We present xInfer, an inference system that adapts both its parallel layout and its request placement at runtime. To raise arithmetic intensity, Flexible Parallelism Switching consolidates data-parallel replicas into larger tensor-parallel groups at the price of extra intra-node all-reduce communication. Whether this trade pays off depends on the evolving workload, so a performance model fitted ahead of time (five-fold cross-validated R^2 >= 0.96) lets the runtime coordinator predict candidate-layout makespans and switch only when the expected gain outweighs the reconfiguration cost. Dedicated re-sharding optimizations further shrink this cost by 2.6x. Layout adaptation alone cannot fix load imbalance across instances, so a two-level Distributed Overflow Queue redistributes requests within and across nodes off the critical decode path. To our knowledge, xInfer is the first inference system to drive runtime parallelism switching with a performance model grounded in arithmetic intensity. Across three long-tail offline workloads with Qwen3-8B/14B/32B on up to 32 H100 GPUs, xInfer achieves end-to-end speedups of up to 1.46x over vLLM and 1.49x over SGLang.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Offline LLM inference issues a fixed batch of requests at once and optimizes whole-batch completion time rather than the latency o...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "nvidia",
+        "cs.DC",
         "inference",
         "latency",
-        "multimodal",
-        "ranking"
+        "llm"
       ],
       "signal": 99,
-      "source": "Amazon/arXiv",
-      "publishedAt": "2026-12-03T03:06:18Z",
-      "url": "https://arxiv.org/abs/2612.04884",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04884v1"
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-03T07:24:16Z",
+      "url": "https://arxiv.org/abs/2612.05145",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05145v1"
     },
     {
-      "id": "arxiv-2612.04785",
-      "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+      "id": "arxiv-2612.05070",
+      "title": "System Prompt Extraction against Vision-Language Models",
       "authors": [
-        "Hyeongjun Yun",
-        "Taesan Kim",
-        "Dongjoon Hong",
-        "Junui Hong",
-        "Jihoon Oh",
-        "Kijung Park",
-        "MinCheol Cho",
-        "Kihyuk Song",
-        "Jaegul Choo",
-        "Chung Park"
+        "Khanh Nguyen",
+        "Raouf Kerkouche",
+        "Mario Fritz",
+        "Dimosthenis Karatzas"
       ],
-      "summary": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
-      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, click-through。Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and str...",
-      "area": "推荐算法",
+      "summary": "System prompts are a foundational component of deployed vision-language large models (VLLMs), enabling service providers to shape model behavior, enforce usage policies, and embed proprietary business logic through confidential instructions prepended to user inputs at inference time. As these instructions frequently encode competitive advantages and sensitive operational details, they are treated as protected assets by deploying organizations. Prior work has demonstrated that system prompts are susceptible to extraction attacks, wherein adversaries construct malicious queries to coerce a model into disclosing its hidden context. However, existing attacks operate exclusively in the textual modality, leaving the visual channel entirely unexplored as an attack vector. This is a significant oversight: visual tokens are projected into the text embedding space, making the image a co-equal input to the decoder that processes the system prompt, and an attack surface that text-only defenses miss. In this paper, we present the first system prompt extraction attack against VLLMs that operates entirely through the image modality. We introduce DISPEL, a DIffusion-guided System Prompt Extraction via reinforcement Learning that formulates adversarial image generation as a learned policy problem and fine-tunes a pretrained diffusion model with LoRA, encoding the adversarial signal in image semantics rather than an additive perturbation, so that generated images reliably elicit system prompt leakage while resisting purification-based defenses. Extensive evaluation across multiple VLLMs and datasets demonstrates that DISPEL successfully extracts hidden system prompts and significantly outperforms state-of-the-art text-based baselines on exact-match metrics, exposing a critical and previously uncharacterized attack surface in deployed multi-modal systems.",
+      "reason": "近 30 天；关键词：cs.LG, dataset, deployed。System prompts are a foundational component of deployed vision-language large models (VLLMs), enabling service providers to shape...",
+      "area": "LLM 推理优化",
       "tags": [
-        "amazon",
-        "cs.IR",
-        "click-through",
+        "cs.LG",
         "dataset",
+        "deployed",
+        "inference",
         "llm",
-        "online-a/b",
-        "recommendation"
+        "lora"
       ],
       "signal": 99,
-      "source": "Amazon/arXiv",
-      "publishedAt": "2026-12-03T01:08:22Z",
-      "url": "https://arxiv.org/abs/2612.04785",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04785v1"
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T06:18:07Z",
+      "url": "https://arxiv.org/abs/2612.05070",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05070v1"
     },
     {
-      "id": "arxiv-2612.03806",
-      "title": "REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance",
+      "id": "arxiv-2612.05048",
+      "title": "Native Draft Architectures for Speculative Decoding in the Coding Era",
       "authors": [
-        "Yuansu Hao",
-        "Yi Lu",
-        "Li Wang",
-        "Xialong Liu",
-        "Peng Jiang"
+        "Haoyang Su",
+        "Weiran Huang"
       ],
-      "summary": "High-quality annotations are essential for training relevance models in industrial search advertising, but large-scale manual annotation is costly and subject to inter-annotator disagreement. Although large language models (LLMs) show promise for relevance annotation, existing methods focus on individual stages, lacking holistic modeling and coordinated optimization of the human annotation workflow. We propose REAL, a Rubric- and Evidence-driven Agentic Labeling framework that integrates evidence gathering, judgment, review, and rubric updating into a collaborative system. For evidence gathering and judgment, Judge Agent uses augmented knowledge obtained from Analyzers to make relevance judgments. For low-confidence samples, Review Agent examines alternative labels through selective counterfactual verification to reassess the initial judgment. For rubric updating, Feedback Agent diagnoses annotation errors to identify error patterns and gaps in the rubric. Rubric Agent proposes revisions, and REAL incorporates those that pass evaluation into the rubric for subsequent batches. Experiments on four datasets show consistent improvements over baselines, with accuracy gains of up to 10.7 percentage points over the strongest baseline. An online A/B test on Kuaishou's search advertising platform achieves a 1.11% revenue increase and a 3 percentage-point reduction in the human-assessed top-8 bad-case rate.",
-      "reason": "近 30 天；公司信号：Kuaishou；推荐/排序/广告方向；关键词：kuaishou, cs.IR, advertising。High-quality annotations are essential for training relevance models in industrial search advertising, but large-scale manual anno...",
-      "area": "推荐算法",
+      "summary": "Modern AI increasingly relies on language model agents that solve tasks by iteratively generating and editing code. Repeatedly producing long code blocks makes token-by-token decoding a major latency bottleneck. Speculative decoding accelerates generation while preserving model outputs by combining a fast draft model with parallel target verification. Unlike natural language, executable code consists largely of predictable syntax and repeated identifiers broken by occasional branching points. However, existing speculative decoding methods fail to exploit the distinct structure of code. Learned drafters rely on stateless Transformer blocks designed for single-step text prediction, while retrieval methods stop at exact substring copies. We introduce Spancast, a native non-Transformer draft architecture with Masked Parallel Tree Decoding. Spancast replaces Transformer layers with Grouped State Channel for stateful recurrence across tokens and Null-Key Attention to skip the prefix via a zero-value key. Masked Parallel Tree Decoding drafts spans in parallel and expands likely branches in constant steps. Spancast surpasses existing learned and retrieval baselines in average acceptance length, lowers inter-token latency across target models, and transfers zero-shot to unseen target models.",
+      "reason": "近 30 天；关键词：cs.LG, latency, retrieval。Modern AI increasingly relies on language model agents that solve tasks by iteratively generating and editing code. Repeatedly pro...",
+      "area": "LLM 推理优化",
       "tags": [
-        "kuaishou",
-        "cs.IR",
-        "advertising",
-        "dataset",
-        "industrial",
-        "llm",
-        "online-a/b"
+        "cs.LG",
+        "latency",
+        "retrieval",
+        "serving",
+        "speculative"
       ],
       "signal": 99,
-      "source": "Kuaishou/arXiv",
-      "publishedAt": "2026-12-02T13:17:15Z",
-      "url": "https://arxiv.org/abs/2612.03806",
-      "pdfUrl": "https://arxiv.org/pdf/2612.03806v1"
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T05:53:41Z",
+      "url": "https://arxiv.org/abs/2612.05048",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05048v1"
+    },
+    {
+      "id": "arxiv-2612.04985",
+      "title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+      "authors": [
+        "Haotian Gao",
+        "Feng Zhang",
+        "Changya Li",
+        "Guanghua Yu",
+        "Yutong Tian",
+        "Xiaotong Zhang",
+        "Hong Yu",
+        "Han Liu"
+      ],
+      "summary": "Large language models (LLMs) exhibit increasingly complex reasoning and agentic capabilities, broadening their applicability to diverse real-world tasks. Their increasing model sizes and computational demands of inference make efficient deployment more challenging. Quantization enables efficient deployment by representing model weights and activations at lower numerical precision, but may degrade model quality. Effective quantization therefore requires balancing model quality and resource efficiency for the target hardware and workload. In this survey, we introduce a unified, design-oriented framework that characterizes the LLM quantization design space from three complementary perspectives: representation, optimization, and system. The representation perspective examines what is quantized and how tensors are transformed, partitioned, and encoded into low-bit formats. The optimization perspective investigates how quantization designs are selected or learned, encompassing calibration data, optimization objectives, adjustable variables and solution strategies. The system perspective examines how low-bit representations achieve practical execution efficiency through deployment integration, operator optimization, kernel implementation, and hardware support. By describing each method across all three perspectives, the framework provides a common design law for comparing design choices and assessing their implications for model quality and deployment efficiency. We then review evaluation metrics and benchmarks, discuss practical applications, and highlight challenges and future directions. We hope this survey serves as both a reference for existing quantization methods and a foundation for developing capable, efficient and deployable low-bit LLMs through joint algorithm and system design. The survey repository is available at https://github.com/DUT-General-AI-Lab/Awesome-LLM-Quantization.",
+      "reason": "近 30 天；关键词：stat.ML, efficient, inference。Large language models (LLMs) exhibit increasingly complex reasoning and agentic capabilities, broadening their applicability to di...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "stat.ML",
+        "efficient",
+        "inference",
+        "llm",
+        "quantization"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T04:55:47Z",
+      "url": "https://arxiv.org/abs/2612.04985",
+      "pdfUrl": "https://arxiv.org/pdf/2612.04985v1"
     }
   ]
 }
