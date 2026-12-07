@@ -1,255 +1,251 @@
 {
-  "generatedAt": "2026-12-06T10:51:21.058905+08:00",
+  "generatedAt": "2026-12-07T10:56:05.695839+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.04869",
-      "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding",
+      "id": "arxiv-2612.06802",
+      "title": "GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models",
       "authors": [
-        "Taiheng Pan"
+        "Zhuolun Zhong",
+        "Yaolin Wang",
+        "Fengyuan Zuo",
+        "Minquan Zhang",
+        "Runchen Lin",
+        "Qixiang Jiang",
+        "Hao Li"
       ],
-      "summary": "Speculative decoding lets a small drafter propose tokens that a large target model verifies without changing its output distribution. Serving systems run one drafter at budgets from three-token chains to trees of hundreds of nodes, yet drafters are trained and compared with a single number. We show that the right number depends on the budget. A single draft token is accepted with a probability set by total variation, whereas a tree of $B$ draft nodes holding the drafter's most likely prefixes accepts about $\\log B/C_T(q)$ tokens, with $C_T(q)$ the drafter's cross-entropy on the target's text. We prove this rate for dependent text. The budget also picks the protocol, with sampled chains at small budgets and trees at large ones, and the protocol sets how sharp the drafter should be. We set a drafter's sharpness by raising its probabilities to a power. Across thirteen drafters in three families, the best sharpness is higher for eight-token chains than for 256-node trees. With every choice fixed before testing, a sharpness calibrated for a 256-node tree costs under 1% more target calls on an eight-node tree than recalibrating, but 3% to 7% more on an eight-token sampled chain. On three larger Qwen3 and Gemma drafters, sharpness chosen from ten calibration responses cuts the tree's target calls on held-out responses by 10% to 14% over the untempered drafter. In vLLM with a Llama-3.2-1B draft model at temperature 1.5, sampled drafting runs 1.94 times faster than autoregressive decoding and default greedy drafting runs slower. Drafters should therefore be evaluated at their serving budget and tuned for its protocol.",
-      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, llm。Speculative decoding lets a small drafter propose tokens that a large target model verifies without changing its output distributi...",
+      "summary": "Flow-matching Vision-Language-Action (VLA) models largely address 3D grounding, fast denoising, and execution cadence in isolation: external 3D modules add latency and complicate short post-training, while few-step denoising hits a Vision-Language Model (VLM) prefill bottleneck under fixed horizons. We propose GRACE-VLA, a unified geometric guidance framework in which a single observation-only 20-step forward-kinematics anchor--learned in 3,000 frozen-VLM steps without depth encoders or flow distillation--jointly guides high-precision contact manipulation, few-step flow generation, and adaptive execution. Injected via a zero-initialized additive residual, this 3D anchor sharpens contact precision and guides few-step denoising from the first Euler step; at inference, a lightweight CPU HorizonRouterMLP reuses the same anchor with the step-1 Euler draft to shorten horizons near contact and lengthen them in free space. Across SmolVLA and $π_{0.5}$, GRACE-VLA ranks first in overall success among five baselines on $π_{0.5}$ RoboMimic with negligible head overhead and improves four-seed Square success by +5.25 pp. On ToolHang's 1.25 mm per-side clearance, zero-shot LIBERO-calibrated HorizonRouterMLP sustains +13.50 pp over fixed $h=10$ across four SmolVLA seeds while cutting VLM calls by over a third, and on default-seed Clean LIBERO $π_{0.5}$ reaches 5.52x speedup and 211.1 Hz amortized throughput at 98.25% success rate (100% on LIBERO-Long) on a single RTX 4090.",
+      "reason": "近 30 天；关键词：cs.RO, inference, latency。Flow-matching Vision-Language-Action (VLA) models largely address 3D grounding, fast denoising, and execution cadence in isolation...",
       "area": "LLM 推理优化",
       "tags": [
-        "meta",
-        "cs.LG",
-        "llm",
-        "serving",
-        "slo",
-        "speculative"
-      ],
-      "signal": 99,
-      "source": "Meta/arXiv",
-      "publishedAt": "2026-12-03T02:55:16Z",
-      "url": "https://arxiv.org/abs/2612.04869",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04869v1"
-    },
-    {
-      "id": "arxiv-2612.04835",
-      "title": "TS-Edit: A Model Editing Framework for Adversarial Defense in Time-Series Foundation Models",
-      "authors": [
-        "Vaibhav Achar",
-        "Jathin Shettigar Nagabhushan",
-        "Abhishek Bhardwaj",
-        "Saptarshi Sengupta"
-      ],
-      "summary": "Time-series foundation models (TSFMs) report strong zero-shot forecasting performance, but where they store factual associations internally that drive a particular forecast, and whether the association can be corrected after a malicious attack are open questions. While these models are increasingly deployed in industrial settings such as power grids, traffic and finance, they remain vulnerable to careful backdoor injections inducing catastrophic operational hazards. To address this, we introduce TS-Edit, a novel model editing framework for adversarial defense in TSFMs. We extend model interpretability approaches built for language models such as causal tracing, ROME, sequential ROME and MEMIT on TimesFM 2.5, a decoder-only transformer model and evaluate the framework on popular time-series benchmarks. We use masked white-box attacks (FGSM, BIM and PGD) to corrupt a single segment of the context window; causal tracing then localizes the damage across various MLP layers and a closed-form rank-one update to the identified feed-forward weight then repairs the corrupted forecast. For instance, a single ROME edit after PGD on UCI Electricity reduces the corrupted-forecast NRMSE by 38.5x, with clean-input specificity drift on the order of 10^-4. Reusing the same PGD-localized layer for BIM and FGSM (cross-attack transfer) repairs those attacks by 12.2x and 1.2x respectively, and consistent results across datasets. Subsequent iterative editing exposes a restoration-versus-specificity trade-off. Sequential ROME gives the most consistent restoration across attacks, whereas MEMIT attains both the lowest error and the lowest specificity under the strongest attack, PGD. In every case the clean-input drift remains negligible. Together, these results demonstrate that both the key-value memory interpretation of feed-forward layers and their localized editability can extend beyond language models.",
-      "reason": "近 30 天；关键词：cs.LG, dataset, deployed。Time-series foundation models (TSFMs) report strong zero-shot forecasting performance, but where they store factual associations i...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.LG",
-        "dataset",
-        "deployed",
-        "industrial"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-03T02:14:26Z",
-      "url": "https://arxiv.org/abs/2612.04835",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04835v1"
-    },
-    {
-      "id": "arxiv-2612.04814",
-      "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
-      "authors": [
-        "Nikhil Bhendawade",
-        "Chris Bartels",
-        "Lokesh Boominathan",
-        "Seyed Mohsen Moosavi Dezfooli",
-        "Moin Nabi",
-        "Irina Belousova"
-      ],
-      "summary": "Long-form generation is increasingly the dominant cost in high-throughput LLM serving and online reinforcement learning with verifiable rewards (RLVR). Speculative decoding increases token progress per target-model invocation by verifying multiple proposals in parallel, but at throughput-oriented batch sizes its effectiveness depends on keeping proposal and state overhead low as concurrency and context grow. Online RLVR adds a distinct challenge: as the target policy changes during training, a drafter calibrated once can become progressively stale. We introduce DStreamer, a lossless speculative decoding framework with a single-pass diffusion-based in-model adapter that reuses the target model's cached KV state and requires no separate draft KV cache. DStreamer warm-starts the adapter with consistency distillation, then optimizes proposal paths with an acceptance-aligned reinforcement-learning objective under autoregressive verification, directly targeting the prefix-sensitive criterion that determines speculative utility. We evaluate DStreamer in the throughput-oriented regimes where speculative decoding is most constrained by proposal and state overhead: continuous-batched serving, long-form generation, and synchronous online RLVR. Across Qwen and GPT-OSS models, DStreamer expands the serving frontier under concurrencies 64-1024, outperforming DFlash and EAGLE-3 throughout the evaluated range and reaching up to 3.8x higher aggregate throughput than autoregressive decoding at matched per-request rate, while requiring no separate draft KV cache. DStreamer++ extends acceptance-oriented training to evolving policies while preserving exact on-policy rollouts, achieving 1.93-2.15x end-to-end RLVR speedup across Qwen3-4B, 8B, and 14B under synchronous 8xH100 training, while preserving final policy quality.",
-      "reason": "近 30 天；公司信号：Alibaba；关键词：alibaba, cs.CL, kv-cache。Long-form generation is increasingly the dominant cost in high-throughput LLM serving and online reinforcement learning with verif...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "alibaba",
-        "cs.CL",
-        "kv-cache",
-        "llm",
-        "serving",
-        "speculative",
+        "cs.RO",
+        "inference",
+        "latency",
+        "prefill",
         "throughput"
       ],
       "signal": 99,
-      "source": "Alibaba/arXiv",
-      "publishedAt": "2026-12-03T01:50:53Z",
-      "url": "https://arxiv.org/abs/2612.04814",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04814v1"
-    },
-    {
-      "id": "arxiv-2612.04608",
-      "title": "When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and Engines",
-      "authors": [
-        "Prashant Kumar Pathak"
-      ],
-      "summary": "LLM serving benchmarks often flatten multi-call applications into independent requests. We distinguish score fidelity from deployment-selection quality, measuring tie-aware excess selection loss over a live-calibration baseline across latency deadlines. After exploratory analysis, we froze a confirmation protocol and evaluated fresh GSM8K test questions across eight configurations, two 7B models, and vLLM and SGLang on an RTX A6000. In all three model-engine blocks, dependency-preserving replay incurred no positive excess loss at any deadline; bootstrap upper bounds were at most 3.7 percentage points (pp). This is relative to live calibration, whose own loss reached 6.7 pp. Under worst-member tie loss, agreement with replay inherits this result by set containment, rather than providing independent evidence. Flattening's tie sets admitted Qwen deployments with excess losses up to 23.8 pp on vLLM and 30.8 pp on SGLang, both at 45.4 s. However, the preregistered hypothesis that mean harm over disagreement deadlines exceeds 5 pp failed on both engines, and Mistral showed no positive excess. The exploratory mean shrank from 11.9 to 4.2 pp. Post hoc analyses locate harm where latency compression saturates a slow configuration's benchmark score, creating false ties. Under uniform random or default-preferring tie-breaking, Qwen's peak excess was 6.1-11.0 pp and mean excess over disagreement deadlines was 1.9-2.4 pp. Replay required 5% more GPU wall time than flattening. The evidence is limited to one task family, one GPU type, and two repetitions; task-bootstrap bounds are conditional on measured runs. The study motivates evaluating serving benchmarks by selection loss across deadlines and confirming exploratory effects on fresh tasks.",
-      "reason": "近 30 天；公司信号：Alibaba；关键词：alibaba, cs.PF, deadline。LLM serving benchmarks often flatten multi-call applications into independent requests. We distinguish score fidelity from deploym...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "alibaba",
-        "cs.PF",
-        "deadline",
-        "latency",
-        "llm",
-        "lora",
-        "serving"
-      ],
-      "signal": 99,
-      "source": "Alibaba/arXiv",
-      "publishedAt": "2026-12-02T20:38:31Z",
-      "url": "https://arxiv.org/abs/2612.04608",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04608v1"
-    },
-    {
-      "id": "arxiv-2612.04363",
-      "title": "Lightning Context Parallel",
-      "authors": [
-        "Aryan V S",
-        "Guande He",
-        "Tianpei Gu",
-        "Nan Liu",
-        "Chris Rockwell",
-        "Yanke Song",
-        "Xun Huang"
-      ],
-      "summary": "Context parallelism (CP) scales attention to long sequences by sharding the sequence across GPUs and exchanging queries, keys, values, or partial outputs between them. Existing implementations keep the attention kernel unchanged and exchange data through separate collectives and layout copies, which leaves the kernel waiting on transfers or competing with collectives for streaming multiprocessors when overlapped on another stream. We present Lightning Context Parallel (LCP), which fuses this communication into a single FlashAttention-4 kernel supporting Ulysses, K/V all-gather, pass-Q, and unified CP algorithms. In each thread block, a warp unused by FlashAttention-4 copies Q, K, and V over NVLink into peer GPUs in the layout attention expects, while the compute warps attend to blocks as they arrive. In algorithms where a GPU computes attention for another GPU's tokens, the kernel writes finished output tiles back to that peer's memory and merges partial outputs in-kernel. This eliminates separate collectives and intermediate layout copies while keeping all streaming multiprocessors dedicated to attention. Across bidirectional, streaming, causal prefill, and chunked prefill workloads on 2, 4, and 8 NVIDIA B200 GPUs, LCP achieves 1.12x, 1.23x, and 1.39x geometric-mean kernel speedups over the fastest of 13 open-source CP libraries. In vLLM-Omni, SGLang, and FastFrames, LCP reduces transformer forward-pass latency by up to 15% on bidirectional video, 28% on streaming video, 35% on image diffusion, and 4-17% on LLM prefill. Project Page: https://a-r-r-o-w.github.io/lightning-context-parallel/",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, latency。Context parallelism (CP) scales attention to long sequences by sharding the sequence across GPUs and exchanging queries, keys, val...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.DC",
-        "latency",
-        "llm",
-        "prefill"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-02T18:59:56Z",
-      "url": "https://arxiv.org/abs/2612.04363",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04363v1"
-    },
-    {
-      "id": "arxiv-2612.04294",
-      "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
-      "authors": [
-        "Swapnil Gandhi",
-        "Christos Kozyrakis"
-      ],
-      "summary": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted draft tokens regress, running slower than under AR decoding. In one step with 112 requests, SGLang's default SD (SGL-SD) raises throughput 13% over AR decoding while 26% of requests regress. We introduce Cadence, a per-step controller that caps each request's delay, the time it loses compared with AR steps. Every step generates at least one token per request, so the most a step can add to any request's delay is its latency beyond one AR step, known before drafting. The caps therefore reduce to one allowed step latency, set by the request closest to its cap. Within this limit, an all-or-none floor makes every speculative step verify each request's first draft token whenever there is headroom for one per request. Cadence then fills the rest of each possible step within this limit with the draft tokens expected to add the most utility, using one offline acceptance curve, the same for every request, and runs the one that an operator's utility scores highest. On Qwen3-32B under high load (33.8 requests/s on average), Cadence raises throughput 1.30x over AR decoding and 1.26x over SGL-SD while cutting the regression rate, the share of requests that regress, from SGL-SD's 31.4% to 0.53%.",
-      "reason": "近 30 天；关键词：cs.DC, inference, latency。Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pas...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.DC",
-        "inference",
-        "latency",
-        "llm",
-        "serving",
-        "slo",
-        "speculative"
-      ],
-      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-02T18:31:39Z",
-      "url": "https://arxiv.org/abs/2612.04294",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04294v1"
+      "publishedAt": "2026-12-04T03:42:44Z",
+      "url": "https://arxiv.org/abs/2612.06802",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06802v1"
     },
     {
-      "id": "arxiv-2612.04220",
-      "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
+      "id": "arxiv-2612.06559",
+      "title": "Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments",
       "authors": [
-        "Qihong Lin",
-        "Xinyu Xie",
-        "Huabing Yan"
+        "Yuan Gao",
+        "Junnan Li",
+        "Yongzhe Kindred Yi",
+        "TianMing Sha",
+        "Yanchuan Tang",
+        "Anhao Li",
+        "Ziqi Liu",
+        "Zhaoting Sun",
+        "Zeren Yang"
       ],
-      "summary": "Long chain-of-thought reasoning models suffer from severe overthinking, which inflates latency and causes repeated self-doubt that triggers looping truncations and self-overturns. Existing decoding truncation and early-exit probes fail to reshape the underlying reasoning rhythm, while online length-penalized reinforcement learning (RL) requires costly verifiers and unstable training. We introduce StratEdit, an RL-free, answer-free static weight editing method with zero inference overhead. By extracting length-coupled Fisher directions from easy-stratified rollouts and applying a single calibrated update to under 0.3% of weights, StratEdit reshapes when the model stops thinking. Across dense (Qwen3-8B) and sparse MoE (Qwen3.5-35B-A3B) blind benchmarks, it cuts thinking length by 57%, slashes easy-problem post-answer backtracks from 14-20 to ~4, and spontaneously separates easy from hard reasoning (widening the hardest-to-easiest length ratio from ~3.0x to 4.2x-4.3x). Though extracted solely from math prompts, this edit transfers to logic and non-math tasks -- preserving accuracy on dense 8B while lifting every held-out benchmark on 35B sparse MoE (+10.1 pp on blind MATH) with virtually unchanged general perplexity (+0.05%).",
-      "reason": "近 30 天；关键词：cs.LG, inference, latency。Long chain-of-thought reasoning models suffer from severe overthinking, which inflates latency and causes repeated self-doubt that...",
+      "summary": "Open-source infrastructure for model serving (vLLM, SGLang) and distributed reinforcement learning (verl, OpenRLHF, AReaL, slime) has matured rapidly, yet the layer that executes interactive agent environments at scale - scheduling trials across heterogeneous compute and sandboxes, separating infrastructure faults from model failures, versioning tasks, preventing credential leaks, and converting raw trajectories into queryable training data - remains ad hoc. We present Nacra, a lightweight, open-source (Apache 2.0) control plane that decouples large-scale agent evaluation and RL rollout generation from GPU inference and training. A single deterministic control-plane service backed by an append-only, hash-chained event log owns all run state, serving human operators (CLI/HTTP) and AI coding agents (MCP) under uniform server-enforced permissions and human-only approval gates. Nacra delegates placement, qualification, and reward-hacking audit rules to user-written CEL policies and MCP-connected LLM judges, guarantees that infrastructure faults, voided exploits, and stale runs never carry numeric rewards, tracks task edits at the subtree level to invalidate only affected evidence, and packs secret-scrubbed rollouts into seekable compressed archives with content-addressed deduplication and a rebuildable Parquet/DuckDB catalog. In sustained stress tests and security audits, Nacra sustains 344 trials/min on a single control-plane process, passes a 2,144-call authorization audit with zero mismatches, cuts rollout storage by 5.6x (and per-token logprobs by 16.4x), reaches a first passing trial in 15.4 s for new users, and ships native built-in adapters for Harbor, OpenEnv, and NeMo Gym.",
+      "reason": "近 30 天；关键词：cs.LG, inference, llm。Open-source infrastructure for model serving (vLLM, SGLang) and distributed reinforcement learning (verl, OpenRLHF, AReaL, slime)...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.LG",
-        "inference",
-        "latency",
-        "serving"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-02T17:39:59Z",
-      "url": "https://arxiv.org/abs/2612.04220",
-      "pdfUrl": "https://arxiv.org/pdf/2612.04220v1"
-    },
-    {
-      "id": "arxiv-2612.05420",
-      "title": "Toward an Adaptive Optimizer for Generative Inference with Large Language Models",
-      "authors": [
-        "Ruben Mayer",
-        "Nikita Agrawal",
-        "Alisa Pogodaeva"
-      ],
-      "summary": "LLM inference systems expose a growing set of optimizations for memory, compute, scheduling, and execution, making it increasingly difficult to hand-tune the systems for evolving generative workloads. We argue for introducing a logical--physical separation for generative execution. Our vision is to represent inference through logical state, operators, and constraints, and to map admissible logical plans to cost-optimized physical realizations. Because inference state and resource conditions evolve during generation, planning must be state-dependent and adaptive, with support for both physical and logical replanning. This abstraction aims to provide a common foundation for composing existing LLM serving optimizations and for building more autonomous and cost-aware inference systems.",
-      "reason": "近 30 天；关键词：cs.DC, inference, llm。LLM inference systems expose a growing set of optimizations for memory, compute, scheduling, and execution, making it increasingly...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.DC",
         "inference",
         "llm",
         "serving"
       ],
       "signal": 98,
       "source": "arXiv",
-      "publishedAt": "2026-12-03T10:24:43Z",
-      "url": "https://arxiv.org/abs/2612.05420",
-      "pdfUrl": "https://arxiv.org/pdf/2612.05420v1"
+      "publishedAt": "2026-12-03T21:39:02Z",
+      "url": "https://arxiv.org/abs/2612.06559",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06559v1"
     },
     {
-      "id": "arxiv-2211.17192",
-      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "id": "arxiv-1911.02150",
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
       "authors": [
-        "Yaniv Leviathan",
-        "Matan Kalman",
-        "Yossi Matias"
+        "Noam Shazeer"
       ],
-      "summary": "Uses a small draft model to propose tokens and a larger model to verify them, reducing autoregressive decoding latency while preserving the target model distribution under the algorithm assumptions.",
-      "reason": "LLM 推理经典轮换：speculative decoding 是解码加速的核心路线，适合和 Medusa、EAGLE、lookahead decoding 对照。",
+      "summary": "Introduces multi-query attention, sharing keys and values across attention heads to reduce memory bandwidth during incremental transformer decoding.",
+      "reason": "LLM 推理经典轮换：MQA 是后续 GQA、KV cache 压缩和高吞吐 decoder 设计的早期关键论文。",
       "area": "LLM 推理优化",
       "tags": [
         "classic",
-        "speculative-decoding",
-        "draft-model",
-        "latency",
-        "serving"
-      ],
-      "signal": 96,
-      "source": "Google/arXiv",
-      "publishedAt": "2022-11-30T17:15:06Z",
-      "url": "https://arxiv.org/abs/2211.17192",
-      "pdfUrl": "https://arxiv.org/pdf/2211.17192"
-    },
-    {
-      "id": "arxiv-2305.13245",
-      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
-      "authors": [
-        "Joshua Ainslie",
-        "James Lee-Thorp",
-        "Michiel de Jong",
-        "Yury Zemlyanskiy",
-        "Federico Lebron"
-      ],
-      "summary": "Studies grouped-query attention as a practical middle ground between multi-head attention quality and multi-query attention inference efficiency, reducing KV cache pressure in decoder-only models.",
-      "reason": "LLM 推理经典轮换：GQA/MQA 是理解现代 decoder KV cache 和吞吐取舍的结构入口。",
-      "area": "LLM 推理优化",
-      "tags": [
-        "classic",
-        "gqa",
         "mqa",
         "kv-cache",
-        "attention"
+        "decode",
+        "memory-bandwidth"
       ],
-      "signal": 95,
+      "signal": 94,
       "source": "Google/arXiv",
-      "publishedAt": "2023-05-22T19:00:42Z",
-      "url": "https://arxiv.org/abs/2305.13245",
-      "pdfUrl": "https://arxiv.org/pdf/2305.13245"
+      "publishedAt": "2019-11-06T18:57:21Z",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "pdfUrl": "https://arxiv.org/pdf/1911.02150"
+    },
+    {
+      "id": "arxiv-2612.05132",
+      "title": "Training-Free Improvement with Translation-Instruction Soft-Token Injection for Indonesian Retrieval Augmented Generation",
+      "authors": [
+        "Tjeng Wawan Cenggoro",
+        "Ganjar Widiatmansyah",
+        "Evan Purnama"
+      ],
+      "summary": "Off-the-shelf multilingual text-embedding models often underperform on Indonesian relative to high-resource languages such as English, and the usual remedy, fine-tuning, is costly and must be repeated whenever the base model changes. We study whether embedding quality on Indonesian can be improved without any parameter updates, using only interventions on the model input. We first show that prepending or appending a short natural-language translation-instruction to each text can shift its embedding toward the representation space of a higher-resource language, where the model is stronger; our hypothesis is that this shift yields a higher-quality embedding vector, one that produces better pairwise similarity and retrieval performance, and we tested this directly on downstream benchmarks. We then propose a training-free method that compresses such an instruction into a single dense vector, a soft token, and injects it directly in embedding space at inference time. The soft token is computed once from an unlabeled corpus by pooling the instruction's token embeddings using the attention each instruction token receives, and is reused across all inputs. Because the injection acts only on the input embedding sequence, it is compatible with standard inference engines such as vLLM. On three Indonesian benchmarks covering semantic relatedness and retrieval, and across five recent open-weight embedding models, a training-free input-side intervention improves over the untuned baseline in most model and task settings (11 of 15).",
+      "reason": "近 30 天；关键词：cs.CL, inference, llm。Off-the-shelf multilingual text-embedding models often underperform on Indonesian relative to high-resource languages such as Engl...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.CL",
+        "inference",
+        "llm",
+        "retrieval"
+      ],
+      "signal": 93,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T07:15:18Z",
+      "url": "https://arxiv.org/abs/2612.05132",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05132v1"
+    },
+    {
+      "id": "arxiv-2208.07339",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "authors": [
+        "Tim Dettmers",
+        "Mike Lewis",
+        "Younes Belkada",
+        "Luke Zettlemoyer"
+      ],
+      "summary": "Introduces a mixed-precision int8 inference procedure that handles emergent outlier features and enables large transformer inference with substantially lower memory use.",
+      "reason": "LLM 推理经典轮换：低比特推理的基础论文之一，适合和 SmoothQuant、AWQ、GPTQ 放在一起比较。",
+      "area": "LLM 推理优化",
+      "tags": [
+        "classic",
+        "quantization",
+        "int8",
+        "memory",
+        "inference"
+      ],
+      "signal": 93,
+      "source": "Meta/Hugging Face/arXiv",
+      "publishedAt": "2022-08-15T17:59:08Z",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "pdfUrl": "https://arxiv.org/pdf/2208.07339"
+    },
+    {
+      "id": "arxiv-2612.06276",
+      "title": "Not Every Token Deserves Softmax",
+      "authors": [
+        "Aviv Bick",
+        "Arshia Afzal",
+        "Roger Waleffe",
+        "Aakash Lahoti",
+        "Mostofa Patwary",
+        "Mohammad Shoeybi",
+        "Bryan Catanzaro",
+        "Eric P. Xing",
+        "Albert Gu"
+      ],
+      "summary": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
+      "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The for...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "inference",
+        "kv-cache"
+      ],
+      "signal": 92,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T18:52:12Z",
+      "url": "https://arxiv.org/abs/2612.06276",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06276v1"
+    },
+    {
+      "id": "arxiv-2612.05670",
+      "title": "Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training",
+      "authors": [
+        "Hsiao-Ying Huang",
+        "Abdelrahman Mohamed",
+        "Hung-yi Lee"
+      ],
+      "summary": "Spoken language models (SLMs) struggle to produce paralinguistically appropriate responses in speech-to-speech interaction, but the source of these failures remains unclear. We examine three functional requirements in response generation --- perception, decision, and realization --- and find that paralinguistic attributes are linearly decodable from hidden states, but do not consistently guide appropriate response decisions. The Behavior-Warning prompting improves response content more than delivery, while attribute-related separation regarding speech realization diminishes toward the final speech-generation layers and is not reliably strengthened by prompting. We therefore propose Warning-Elicited Direct Preference Optimization, which uses the SLM's own guideline-elicited responses as preference supervision, enabling paralinguistic-aware single-pass generation without extra guidance. Our best variant improves overall win-rates against a fixed reference from 37.0% to 58.1% on SpeechParaling-Bench and from 33.2% to 53.6% on EchoMind, also surpassing its source two-pass prompting condition. Training further improves paralinguistic alignment and late-layer speech-channel separation while preserving general capability on VoiceBench.",
+      "reason": "近 30 天；关键词：cs.CL, alignment, serving。Spoken language models (SLMs) struggle to produce paralinguistically appropriate responses in speech-to-speech interaction, but th...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.CL",
+        "alignment",
+        "serving"
+      ],
+      "signal": 90,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T13:21:46Z",
+      "url": "https://arxiv.org/abs/2612.05670",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05670v1"
+    },
+    {
+      "id": "arxiv-2612.06003",
+      "title": "Towards Training Your Language Flow Model from Scratch",
+      "authors": [
+        "Adnen Abdessaied",
+        "Ravichandra Addanki",
+        "Axel Sauer",
+        "Dustin Podell",
+        "Robin Rombach"
+      ],
+      "summary": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+      "reason": "近 30 天；关键词：cs.CL, serving。We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.CL",
+        "serving"
+      ],
+      "signal": 82,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T16:17:19Z",
+      "url": "https://arxiv.org/abs/2612.06003",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06003v1"
+    },
+    {
+      "id": "arxiv-2612.05083",
+      "title": "Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers",
+      "authors": [
+        "Peng Yin",
+        "Xiao-Shan Gao"
+      ],
+      "summary": "Language models typically produce a chain of thought by generating one token at a time. Chain of Continuous Thought (Coconut) is a latent reasoning architecture that carries out intermediate reasoning steps in a continuous hidden space. It feeds the entire final-layer hidden vector at each step directly into the next step, allowing the model to store and update intermediate results in continuous vectors before generating an answer. On logical reasoning tasks that require searching for a proof, Coconut achieved higher accuracy than the explicit chain of thought. Theoretical work has also studied how continuous feedback can solve problems such as graph reachability. In this paper, we investigate the reasoning expressive power of Coconut: Can an ordinary causal softmax decoder only transformer (abbr. transformer) with continuous feedback simulate any Turing machine? Which languages can such transformers recognize with polynomially many feedback steps? We study transformers of fixed width and depth, with fixed rational parameters, to handle binary inputs of arbitrary length. The precision of the hidden vectors grows polynomially with input length and sequence position. Two configurations are evaluated: one uses geometric common-mode positional encoding, and the other omits positional encoding. In both settings, for every deterministic Turing machine, we construct a fixed transformer that simulates it on every binary input. Given a fixed acceptance gap, the class of languages recognized in either setting is exactly P with a polynomial feedback deadline and exactly RE with no deadline.",
+      "reason": "近 30 天；关键词：cs.LG, deadline。Language models typically produce a chain of thought by generating one token at a time. Chain of Continuous Thought (Coconut) is a...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "deadline"
+      ],
+      "signal": 79,
+      "source": "arXiv",
+      "publishedAt": "2026-12-03T06:35:56Z",
+      "url": "https://arxiv.org/abs/2612.05083",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05083v1"
+    },
+    {
+      "id": "arxiv-2612.06721",
+      "title": "Rethinking Text-First Pretraining for Audio Language Models",
+      "authors": [
+        "Joosung Lee",
+        "Shukjae Choi",
+        "Cheonbok Park",
+        "Shinyoung Joo",
+        "Hwiyeol Jo",
+        "Soyoon Kim",
+        "Joonsuk Park",
+        "Jeonghoon Kim"
+      ],
+      "summary": "How should a fixed pretraining budget be allocated when extending a language model from text to audio? Large Audio Language Models (LALMs) are often built by starting from a pretrained text-only language model and then adding audio tokens through continued pretraining. This text-first strategy reuses an already capable linguistic backbone, but it also commits part of the total training budget to a text-only objective before the model begins joint text--audio learning. Determining whether this sequential allocation is more effective than learning both modalities from the beginning requires a controlled comparison. We therefore compare text-first continued pretraining (CPT) with joint text--audio pretraining from scratch (SPT) under matched end-to-end training budgets. We conduct a controlled sweep over training budgets, text--audio mixture ratios, and model scales while holding the decoder-only architecture and data sources fixed across CPT and SPT. Across the evaluated settings, SPT generally achieves a better balance between text and audio performance than CPT. Because cumulative text--audio allocations are matched, the observed gap cannot be explained by the budget consumed by text replay alone. Instead, the results highlight the importance of when the text-only and audio-side objectives are introduced during training. SPT's advantage, however, does not appear to arise from simple positive cross-modal transfer, as the two objectives can still interfere. Together, these findings are consistent with the view that allowing both objectives to shape the model throughout training supports a better balance between text and audio capabilities. This trend extends to a Mixture-of-Experts architecture and a speech-generation objective, and persists after supervised fine-tuning on speech question answering.",
+      "reason": "近 30 天；关键词：cs.SD。How should a fixed pretraining budget be allocated when extending a language model from text to audio? Large Audio Language Models...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.SD"
+      ],
+      "signal": 70,
+      "source": "arXiv",
+      "publishedAt": "2026-12-04T02:24:37Z",
+      "url": "https://arxiv.org/abs/2612.06721",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06721v1"
     }
   ]
 }

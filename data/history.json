@@ -1,7 +1,259 @@
 {
-  "generatedAt": "2026-12-06T10:51:21.058905+08:00",
+  "generatedAt": "2026-12-07T10:56:05.695839+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-07",
+      "generatedAt": "2026-12-07T10:56:05.695839+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.06802",
+          "title": "GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models",
+          "authors": [
+            "Zhuolun Zhong",
+            "Yaolin Wang",
+            "Fengyuan Zuo",
+            "Minquan Zhang",
+            "Runchen Lin",
+            "Qixiang Jiang",
+            "Hao Li"
+          ],
+          "summary": "Flow-matching Vision-Language-Action (VLA) models largely address 3D grounding, fast denoising, and execution cadence in isolation: external 3D modules add latency and complicate short post-training, while few-step denoising hits a Vision-Language Model (VLM) prefill bottleneck under fixed horizons. We propose GRACE-VLA, a unified geometric guidance framework in which a single observation-only 20-step forward-kinematics anchor--learned in 3,000 frozen-VLM steps without depth encoders or flow distillation--jointly guides high-precision contact manipulation, few-step flow generation, and adaptive execution. Injected via a zero-initialized additive residual, this 3D anchor sharpens contact precision and guides few-step denoising from the first Euler step; at inference, a lightweight CPU HorizonRouterMLP reuses the same anchor with the step-1 Euler draft to shorten horizons near contact and lengthen them in free space. Across SmolVLA and $π_{0.5}$, GRACE-VLA ranks first in overall success among five baselines on $π_{0.5}$ RoboMimic with negligible head overhead and improves four-seed Square success by +5.25 pp. On ToolHang's 1.25 mm per-side clearance, zero-shot LIBERO-calibrated HorizonRouterMLP sustains +13.50 pp over fixed $h=10$ across four SmolVLA seeds while cutting VLM calls by over a third, and on default-seed Clean LIBERO $π_{0.5}$ reaches 5.52x speedup and 211.1 Hz amortized throughput at 98.25% success rate (100% on LIBERO-Long) on a single RTX 4090.",
+          "reason": "近 30 天；关键词：cs.RO, inference, latency。Flow-matching Vision-Language-Action (VLA) models largely address 3D grounding, fast denoising, and execution cadence in isolation...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.RO",
+            "inference",
+            "latency",
+            "prefill",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-04T03:42:44Z",
+          "url": "https://arxiv.org/abs/2612.06802",
+          "pdfUrl": "https://arxiv.org/pdf/2612.06802v1"
+        },
+        {
+          "id": "arxiv-2612.06559",
+          "title": "Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments",
+          "authors": [
+            "Yuan Gao",
+            "Junnan Li",
+            "Yongzhe Kindred Yi",
+            "TianMing Sha",
+            "Yanchuan Tang",
+            "Anhao Li",
+            "Ziqi Liu",
+            "Zhaoting Sun",
+            "Zeren Yang"
+          ],
+          "summary": "Open-source infrastructure for model serving (vLLM, SGLang) and distributed reinforcement learning (verl, OpenRLHF, AReaL, slime) has matured rapidly, yet the layer that executes interactive agent environments at scale - scheduling trials across heterogeneous compute and sandboxes, separating infrastructure faults from model failures, versioning tasks, preventing credential leaks, and converting raw trajectories into queryable training data - remains ad hoc. We present Nacra, a lightweight, open-source (Apache 2.0) control plane that decouples large-scale agent evaluation and RL rollout generation from GPU inference and training. A single deterministic control-plane service backed by an append-only, hash-chained event log owns all run state, serving human operators (CLI/HTTP) and AI coding agents (MCP) under uniform server-enforced permissions and human-only approval gates. Nacra delegates placement, qualification, and reward-hacking audit rules to user-written CEL policies and MCP-connected LLM judges, guarantees that infrastructure faults, voided exploits, and stale runs never carry numeric rewards, tracks task edits at the subtree level to invalidate only affected evidence, and packs secret-scrubbed rollouts into seekable compressed archives with content-addressed deduplication and a rebuildable Parquet/DuckDB catalog. In sustained stress tests and security audits, Nacra sustains 344 trials/min on a single control-plane process, passes a 2,144-call authorization audit with zero mismatches, cuts rollout storage by 5.6x (and per-token logprobs by 16.4x), reaches a first passing trial in 15.4 s for new users, and ships native built-in adapters for Harbor, OpenEnv, and NeMo Gym.",
+          "reason": "近 30 天；关键词：cs.LG, inference, llm。Open-source infrastructure for model serving (vLLM, SGLang) and distributed reinforcement learning (verl, OpenRLHF, AReaL, slime)...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "llm",
+            "serving"
+          ],
+          "signal": 98,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T21:39:02Z",
+          "url": "https://arxiv.org/abs/2612.06559",
+          "pdfUrl": "https://arxiv.org/pdf/2612.06559v1"
+        },
+        {
+          "id": "arxiv-1911.02150",
+          "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+          "authors": [
+            "Noam Shazeer"
+          ],
+          "summary": "Introduces multi-query attention, sharing keys and values across attention heads to reduce memory bandwidth during incremental transformer decoding.",
+          "reason": "LLM 推理经典轮换：MQA 是后续 GQA、KV cache 压缩和高吞吐 decoder 设计的早期关键论文。",
+          "area": "LLM 推理优化",
+          "tags": [
+            "classic",
+            "mqa",
+            "kv-cache",
+            "decode",
+            "memory-bandwidth"
+          ],
+          "signal": 94,
+          "source": "Google/arXiv",
+          "publishedAt": "2019-11-06T18:57:21Z",
+          "url": "https://arxiv.org/abs/1911.02150",
+          "pdfUrl": "https://arxiv.org/pdf/1911.02150"
+        },
+        {
+          "id": "arxiv-2612.05132",
+          "title": "Training-Free Improvement with Translation-Instruction Soft-Token Injection for Indonesian Retrieval Augmented Generation",
+          "authors": [
+            "Tjeng Wawan Cenggoro",
+            "Ganjar Widiatmansyah",
+            "Evan Purnama"
+          ],
+          "summary": "Off-the-shelf multilingual text-embedding models often underperform on Indonesian relative to high-resource languages such as English, and the usual remedy, fine-tuning, is costly and must be repeated whenever the base model changes. We study whether embedding quality on Indonesian can be improved without any parameter updates, using only interventions on the model input. We first show that prepending or appending a short natural-language translation-instruction to each text can shift its embedding toward the representation space of a higher-resource language, where the model is stronger; our hypothesis is that this shift yields a higher-quality embedding vector, one that produces better pairwise similarity and retrieval performance, and we tested this directly on downstream benchmarks. We then propose a training-free method that compresses such an instruction into a single dense vector, a soft token, and injects it directly in embedding space at inference time. The soft token is computed once from an unlabeled corpus by pooling the instruction's token embeddings using the attention each instruction token receives, and is reused across all inputs. Because the injection acts only on the input embedding sequence, it is compatible with standard inference engines such as vLLM. On three Indonesian benchmarks covering semantic relatedness and retrieval, and across five recent open-weight embedding models, a training-free input-side intervention improves over the untuned baseline in most model and task settings (11 of 15).",
+          "reason": "近 30 天；关键词：cs.CL, inference, llm。Off-the-shelf multilingual text-embedding models often underperform on Indonesian relative to high-resource languages such as Engl...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "inference",
+            "llm",
+            "retrieval"
+          ],
+          "signal": 93,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T07:15:18Z",
+          "url": "https://arxiv.org/abs/2612.05132",
+          "pdfUrl": "https://arxiv.org/pdf/2612.05132v1"
+        },
+        {
+          "id": "arxiv-2208.07339",
+          "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+          "authors": [
+            "Tim Dettmers",
+            "Mike Lewis",
+            "Younes Belkada",
+            "Luke Zettlemoyer"
+          ],
+          "summary": "Introduces a mixed-precision int8 inference procedure that handles emergent outlier features and enables large transformer inference with substantially lower memory use.",
+          "reason": "LLM 推理经典轮换：低比特推理的基础论文之一，适合和 SmoothQuant、AWQ、GPTQ 放在一起比较。",
+          "area": "LLM 推理优化",
+          "tags": [
+            "classic",
+            "quantization",
+            "int8",
+            "memory",
+            "inference"
+          ],
+          "signal": 93,
+          "source": "Meta/Hugging Face/arXiv",
+          "publishedAt": "2022-08-15T17:59:08Z",
+          "url": "https://arxiv.org/abs/2208.07339",
+          "pdfUrl": "https://arxiv.org/pdf/2208.07339"
+        },
+        {
+          "id": "arxiv-2612.06276",
+          "title": "Not Every Token Deserves Softmax",
+          "authors": [
+            "Aviv Bick",
+            "Arshia Afzal",
+            "Roger Waleffe",
+            "Aakash Lahoti",
+            "Mostofa Patwary",
+            "Mohammad Shoeybi",
+            "Bryan Catanzaro",
+            "Eric P. Xing",
+            "Albert Gu"
+          ],
+          "summary": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
+          "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The for...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "kv-cache"
+          ],
+          "signal": 92,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T18:52:12Z",
+          "url": "https://arxiv.org/abs/2612.06276",
+          "pdfUrl": "https://arxiv.org/pdf/2612.06276v1"
+        },
+        {
+          "id": "arxiv-2612.05670",
+          "title": "Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training",
+          "authors": [
+            "Hsiao-Ying Huang",
+            "Abdelrahman Mohamed",
+            "Hung-yi Lee"
+          ],
+          "summary": "Spoken language models (SLMs) struggle to produce paralinguistically appropriate responses in speech-to-speech interaction, but the source of these failures remains unclear. We examine three functional requirements in response generation --- perception, decision, and realization --- and find that paralinguistic attributes are linearly decodable from hidden states, but do not consistently guide appropriate response decisions. The Behavior-Warning prompting improves response content more than delivery, while attribute-related separation regarding speech realization diminishes toward the final speech-generation layers and is not reliably strengthened by prompting. We therefore propose Warning-Elicited Direct Preference Optimization, which uses the SLM's own guideline-elicited responses as preference supervision, enabling paralinguistic-aware single-pass generation without extra guidance. Our best variant improves overall win-rates against a fixed reference from 37.0% to 58.1% on SpeechParaling-Bench and from 33.2% to 53.6% on EchoMind, also surpassing its source two-pass prompting condition. Training further improves paralinguistic alignment and late-layer speech-channel separation while preserving general capability on VoiceBench.",
+          "reason": "近 30 天；关键词：cs.CL, alignment, serving。Spoken language models (SLMs) struggle to produce paralinguistically appropriate responses in speech-to-speech interaction, but th...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "alignment",
+            "serving"
+          ],
+          "signal": 90,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T13:21:46Z",
+          "url": "https://arxiv.org/abs/2612.05670",
+          "pdfUrl": "https://arxiv.org/pdf/2612.05670v1"
+        },
+        {
+          "id": "arxiv-2612.06003",
+          "title": "Towards Training Your Language Flow Model from Scratch",
+          "authors": [
+            "Adnen Abdessaied",
+            "Ravichandra Addanki",
+            "Axel Sauer",
+            "Dustin Podell",
+            "Robin Rombach"
+          ],
+          "summary": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+          "reason": "近 30 天；关键词：cs.CL, serving。We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "serving"
+          ],
+          "signal": 82,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T16:17:19Z",
+          "url": "https://arxiv.org/abs/2612.06003",
+          "pdfUrl": "https://arxiv.org/pdf/2612.06003v1"
+        },
+        {
+          "id": "arxiv-2612.05083",
+          "title": "Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers",
+          "authors": [
+            "Peng Yin",
+            "Xiao-Shan Gao"
+          ],
+          "summary": "Language models typically produce a chain of thought by generating one token at a time. Chain of Continuous Thought (Coconut) is a latent reasoning architecture that carries out intermediate reasoning steps in a continuous hidden space. It feeds the entire final-layer hidden vector at each step directly into the next step, allowing the model to store and update intermediate results in continuous vectors before generating an answer. On logical reasoning tasks that require searching for a proof, Coconut achieved higher accuracy than the explicit chain of thought. Theoretical work has also studied how continuous feedback can solve problems such as graph reachability. In this paper, we investigate the reasoning expressive power of Coconut: Can an ordinary causal softmax decoder only transformer (abbr. transformer) with continuous feedback simulate any Turing machine? Which languages can such transformers recognize with polynomially many feedback steps? We study transformers of fixed width and depth, with fixed rational parameters, to handle binary inputs of arbitrary length. The precision of the hidden vectors grows polynomially with input length and sequence position. Two configurations are evaluated: one uses geometric common-mode positional encoding, and the other omits positional encoding. In both settings, for every deterministic Turing machine, we construct a fixed transformer that simulates it on every binary input. Given a fixed acceptance gap, the class of languages recognized in either setting is exactly P with a polynomial feedback deadline and exactly RE with no deadline.",
+          "reason": "近 30 天；关键词：cs.LG, deadline。Language models typically produce a chain of thought by generating one token at a time. Chain of Continuous Thought (Coconut) is a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "deadline"
+          ],
+          "signal": 79,
+          "source": "arXiv",
+          "publishedAt": "2026-12-03T06:35:56Z",
+          "url": "https://arxiv.org/abs/2612.05083",
+          "pdfUrl": "https://arxiv.org/pdf/2612.05083v1"
+        },
+        {
+          "id": "arxiv-2612.06721",
+          "title": "Rethinking Text-First Pretraining for Audio Language Models",
+          "authors": [
+            "Joosung Lee",
+            "Shukjae Choi",
+            "Cheonbok Park",
+            "Shinyoung Joo",
+            "Hwiyeol Jo",
+            "Soyoon Kim",
+            "Joonsuk Park",
+            "Jeonghoon Kim"
+          ],
+          "summary": "How should a fixed pretraining budget be allocated when extending a language model from text to audio? Large Audio Language Models (LALMs) are often built by starting from a pretrained text-only language model and then adding audio tokens through continued pretraining. This text-first strategy reuses an already capable linguistic backbone, but it also commits part of the total training budget to a text-only objective before the model begins joint text--audio learning. Determining whether this sequential allocation is more effective than learning both modalities from the beginning requires a controlled comparison. We therefore compare text-first continued pretraining (CPT) with joint text--audio pretraining from scratch (SPT) under matched end-to-end training budgets. We conduct a controlled sweep over training budgets, text--audio mixture ratios, and model scales while holding the decoder-only architecture and data sources fixed across CPT and SPT. Across the evaluated settings, SPT generally achieves a better balance between text and audio performance than CPT. Because cumulative text--audio allocations are matched, the observed gap cannot be explained by the budget consumed by text replay alone. Instead, the results highlight the importance of when the text-only and audio-side objectives are introduced during training. SPT's advantage, however, does not appear to arise from simple positive cross-modal transfer, as the two objectives can still interfere. Together, these findings are consistent with the view that allowing both objectives to shape the model throughout training supports a better balance between text and audio capabilities. This trend extends to a Mixture-of-Experts architecture and a speech-generation objective, and persists after supervised fine-tuning on speech question answering.",
+          "reason": "近 30 天；关键词：cs.SD。How should a fixed pretraining budget be allocated when extending a language model from text to audio? Large Audio Language Models...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.SD"
+          ],
+          "signal": 70,
+          "source": "arXiv",
+          "publishedAt": "2026-12-04T02:24:37Z",
+          "url": "https://arxiv.org/abs/2612.06721",
+          "pdfUrl": "https://arxiv.org/pdf/2612.06721v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "generatedAt": "2026-12-06T10:51:21.058905+08:00",
@@ -21530,292 +21782,6 @@
           "publishedAt": "2026-08-16T14:32:56Z",
           "url": "https://arxiv.org/abs/2608.15763",
           "pdfUrl": "https://arxiv.org/pdf/2608.15763v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-18",
-      "generatedAt": "2026-08-18T06:12:48.982230+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.14385",
-          "title": "DeaMoE: Efficient MoE Structure for Fast Small-Batch Decoding",
-          "authors": [
-            "Zewen Jin",
-            "Shen Fu",
-            "Zeping Duan",
-            "Shannon Wang",
-            "Weihao Wu",
-            "Chengjie Tang",
-            "Congkun Ai",
-            "Ping Gong",
-            "Zijian Dai",
-            "Youhui Bai",
-            "Cheng Li"
-          ],
-          "summary": "Mixture-of-Experts (MoE) models have been widely adopted in real-time interactive applications such as coding assistants, real-time audio-video interaction systems. To meet the extremely low response latency requirements of these scenarios, practitioners commonly employ small-batch decoding, under which MoE inference becomes memory-bound and is severely bottlenecked by expert weight loading. However, this bottleneck has received limited attention, and existing solutions such as post-training weight compression or fine-grained expert design during pre-training either degrade model accuracy or introduce additional computation and communication overhead. To tackle this issue, we propose DeaMoE, a decoding-efficient MoE architecture, in which the experts are grouped into several departments, and the experts belonging to the same department share most parameters since they come from the same professional field, and additionally each expert contains a few private parameters to reflect its uniqueness. Moreover, we design customized two-stage routing strategy for DeaMoE to avoid redundant loading, under which DeaMoE greatly improves the efficiency during LLM decoding. Compared with vanilla MoE, DeaMoE reduces per-step loaded weights by up to 50.9% and achieves up to 1.33 end-to-end TPOT speedup for the pre-trained 7B model on A40, and up to 2.00x and 1.97x peak speedup for DeepSeek-V3 on A40 and H100 in microbenchmarks.",
-          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, efficient。Mixture-of-Experts (MoE) models have been widely adopted in real-time interactive applications such as coding assistants, real-tim...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "nvidia",
-            "cs.LG",
-            "efficient",
-            "inference",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-08-14T15:25:32Z",
-          "url": "https://arxiv.org/abs/2608.14385",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14385v1"
-        },
-        {
-          "id": "arxiv-2608.14377",
-          "title": "A Survey of Large Models in Sports",
-          "authors": [
-            "Yichen Xu",
-            "Jianzhe Ma",
-            "Chuhan Wang",
-            "Zhonghao Cao",
-            "Liangyu Chen",
-            "Wenxuan Wang",
-            "Qin Jin"
-          ],
-          "summary": "Sports have witnessed growing global enthusiasm in recent years, serving as a vital force for physical health, cultural exchange, social connection, and economic growth. The rapid advancement of large models, particularly (multimodal) large language models (M)LLMs, has demonstrated transformative potential to reshape sports understanding, analysis, and interaction across diverse domains. This paper presents a comprehensive survey of large models in sports, including (i) an overview of tasks and applications across different participant groups; (ii) a detailed analysis of sports-related datasets and benchmarks; and (iii) a critical discussion of current challenges and future directions. Our goal is to establish a foundation for advancing research and practical development of large-model-driven sports intelligence. An open-source GitHub repository is maintained at: https://github.com/Road2Redemption/Awesome_Large_Models_In_Sports1.",
-          "reason": "近 30 天；关键词：cs.CL, dataset, llm。Sports have witnessed growing global enthusiasm in recent years, serving as a vital force for physical health, cultural exchange,...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "dataset",
-            "llm",
-            "multimodal",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-14T15:17:54Z",
-          "url": "https://arxiv.org/abs/2608.14377",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14377v1"
-        },
-        {
-          "id": "arxiv-2608.14376",
-          "title": "CoRun: Padding is Simple and Efficient for Deterministic LLM Inference",
-          "authors": [
-            "Shiju Zhao",
-            "Jiacheng Yang",
-            "Qihang Chen",
-            "Junhao Hu",
-            "Jiaqi Zheng",
-            "Guihai Chen",
-            "Xusheng Chen"
-          ],
-          "summary": "Despite fixed sampling parameters and random seeds, Large Language Model (LLM) inference exhibits output inconsistency, which undermines downstream tasks such as model evaluation and reinforcement learning. A major source of this nondeterminism is batch-dependent GPU execution: dynamic input shapes change kernel tiling and floating-point reduction orders. Existing systems address this problem with batch-invariant kernels, but these kernels restrict optimized tiling and split reductions, increasing more than 2$\\times$ latency and reducing serving throughput by up to 74 %. This paper observes that although most kernels are not batch-invariant, they are position-invariant. Leveraging this property, we present CoRun, a scheduling-based system that achieves deterministic inference without requiring batch invariance. CoRun employs isolated prefill and fixed-shape batched decode to handle the two stages of LLM inference, respectively, leveraging CUDA graphs for efficient execution and simplified implementation. Experiments on LLMs with diverse architectures, including Qwen and DeepSeek, show that CoRun ensures determinism while improving throughput by 15-324 % over batch-invariant approaches, reducing time-to-first-token by 51.8 % and time-per-output-token by 48.6 % on average.",
-          "reason": "近 30 天；公司信号：Alibaba, NVIDIA；关键词：alibaba, nvidia, cs.OS。Despite fixed sampling parameters and random seeds, Large Language Model (LLM) inference exhibits output inconsistency, which unde...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "alibaba",
-            "nvidia",
-            "cs.OS",
-            "efficient",
-            "inference",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Alibaba/NVIDIA/arXiv",
-          "publishedAt": "2026-08-14T15:17:14Z",
-          "url": "https://arxiv.org/abs/2608.14376",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14376v1"
-        },
-        {
-          "id": "arxiv-2608.14205",
-          "title": "FreeBalance: Pre-Routing Online Moe Load Balancing via Residual Workload Prediction",
-          "authors": [
-            "Pengfei Chen",
-            "Yize Wu",
-            "Shouxu Kuang",
-            "Ke Gao",
-            "Ling Li"
-          ],
-          "summary": "Load imbalance poses a major bottleneck to the efficiency of expert parallelism in distributed inference of Mixture-of-Experts (MoE) models. The most heavily loaded rank stalls global execution due to skewed routing distributions, directly increasing latency. While offline expert placement can alleviate persistent imbalance, practical multi-task serving workloads exhibit layer- and batch-dependent routing dynamics, making online load balancing indispensable. Existing approaches rely on routing statistics collected after each MoE router, requiring expert weight load or migration to begin only after routing decisions are available, consequently placing migration overhead on the inference critical path. In this work, we observe that online balancing can instead be largely overlapped with computation before target routing (e.g., attention), if routing distributions can be predicted accurately in advance. Therefore, we propose FreeBalance, a lossless online load-balancing framework that overlaps expert migration with preceding computation stages via residual workload prediction. FreeBalance leverages cross-layer similarities in hidden representations within the residual network to build a lightweight workload predictor. This enables proactive expert migration planning before routing decisions are available, creating substantial overlap between weight transfer and computation-heavy pre-routing stages. Furthermore, a cost model constrains the number of swaps to fully hide the synchronization overhead within the available window. Experiments across models and datasets show that FreeBalance reduces the max-to-mean rank load ratio by 32.8% and end-to-end prefill latency by 13.1%. Specifically, our method hides balancing overhead of an average of 5.1 experts per layer, which would otherwise account for about 8.5% of the critical-path latency.",
-          "reason": "近 30 天；关键词：cs.AI, dataset, inference。Load imbalance poses a major bottleneck to the efficiency of expert parallelism in distributed inference of Mixture-of-Experts (Mo...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "dataset",
-            "inference",
-            "latency",
-            "prefill",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-14T11:30:39Z",
-          "url": "https://arxiv.org/abs/2608.14205",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14205v1"
-        },
-        {
-          "id": "arxiv-2608.14198",
-          "title": "MINT: A Universal Zero-Shot Predictor for Transaction Data",
-          "authors": [
-            "Parameswaran Kamalaruban",
-            "Viktor Drobnyi",
-            "Maeve Madigan",
-            "Julia Rozanova",
-            "David Sutton",
-            "Stuart Burrell"
-          ],
-          "summary": "Banks analyse sequential financial transaction data to perform many tasks, including fraud prevention, credit risk assessment and offer personalization. To improve the predictive accuracy of these tasks, Payments Foundation Models encode transaction sequence data as rich contextual embeddings, which can then be provided to task-specific models as features. However, these Foundation Models are not designed for flexible zero-shot reasoning across novel downstream prediction tasks, limiting their adaptability and utility. Existing LLM-based approaches to zero-shot prediction often fail to fully exploit the predictive signal within transaction data, while relying on costly text serialization or task-specific architectures that scale poorly. To address these limitations, we present the Multimodal Instruction Network for Transactions (MINT), a framework that connects a pretrained transaction sequence encoder to a decoder-only LLM through lightweight embedding injection, transaction-language alignment, and instruction tuning. We find that MINT achieves state-of-the-art predictive question-answering performance in both in-distribution and out-of-distribution questions, while substantially reducing input tokens, latency, and memory consumption compared to text-serialization baselines. Through comprehensive analyses of representations, alignment strategies, training data, and history length, we establish that compact transaction embeddings are a superior approach to transaction representation than text serialization for multimodal reasoning and zero-shot prediction tasks.",
-          "reason": "近 30 天；关键词：cs.LG, alignment, latency。Banks analyse sequential financial transaction data to perform many tasks, including fraud prevention, credit risk assessment and...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "alignment",
-            "latency",
-            "llm",
-            "multimodal"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-14T11:17:01Z",
-          "url": "https://arxiv.org/abs/2608.14198",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14198v1"
-        },
-        {
-          "id": "arxiv-2608.14191",
-          "title": "KV Cache Compression Through the Lens of Transform Coding",
-          "authors": [
-            "Hannah Laus",
-            "Claudio Mayrink Verdun",
-            "Hao Wang",
-            "Flavio du Pin Calmon",
-            "Felix Krahmer"
-          ],
-          "summary": "The key-value (KV) cache stores information from past tokens and is a major memory bottleneck in long-context inference. Existing quantization methods address this bottleneck by representing the KV cache uniformly with lower-precision data types and designing quantization schemes to minimize reconstruction error in the cache itself, without accounting for how that error propagates through attention mechanisms. We prove that, under a white-noise quantization model, the expected attention-aware distortion decomposes into additive key and value contributions that factor across tokens and channels. Building on transform coding and reverse water-filling, which are classical tools from signal processing and rate-distortion theory, we introduce Attention-Aware Transform Coding (AATC), which allocates bits over a calibration set to minimize attention-aware distortion. On Llama-3.1-8B-Instruct and Qwen-2.5-7B-Instruct, evaluated across LongBench, RULER, GSM8K, MMLU-Pro, and MATH-500, our method achieves near-lossless accuracy at approximately $5.8\\times$ compression, whereas each baseline degrades in at least some settings.",
-          "reason": "近 30 天；公司信号：Alibaba, Meta；关键词：alibaba, meta, cs.LG。The key-value (KV) cache stores information from past tokens and is a major memory bottleneck in long-context inference. Existing...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "alibaba",
-            "meta",
-            "cs.LG",
-            "inference",
-            "kv-cache",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "Alibaba/Meta/arXiv",
-          "publishedAt": "2026-08-14T11:08:01Z",
-          "url": "https://arxiv.org/abs/2608.14191",
-          "pdfUrl": "https://arxiv.org/pdf/2608.14191v1"
-        },
-        {
-          "id": "arxiv-2608.13987",
-          "title": "Nanbeige4.2-3B on Apple Silicon: Fixing Deployment Bugs and Decreasing Looped Transformer Memory Overhead",
-          "authors": [
-            "John T. Halloran"
-          ],
-          "summary": "Nanbeige4.2-3B is a 3B-parameter agentic model built around a Looped Transformer (LT) that reuses one stack of layers for a second forward pass, adding effective depth without additional parameters. Evaluated on Apple Silicon (MPS), we identify five independent bugs which prevent the released checkpoint from running via Hugging Face transformers out of the box (including a silently-zeroed RoPE buffer and calls to removed transformers cache APIs). Furthermore, we show that fixing these bugs is still not sufficient for agentic tasks, due to the LT's layer-reuse strategy (which effectively doubles peak attention memory) used to achieve parameter efficiency. We thus introduce a chunked-prefill strategy which alleviates the incurred memory-capacity penalty, extending allowable context width by $2.7 \\times$ on 32~GiB shared memory. However, even with the reduced memory overhead, we show that patches are required to render Nanbeige4.2-3B usable; resolving both system prompt and MPS-native memory bugs finally allows reliable evaluation on standard MCP and tool-calling benchmarks. On a subset of MCPMark, the debugged model completes up to 30\\% of real agentic tasks (up from the original's 0\\%), while, on BFCL, it is near-perfect at single tool calls (yet fails the majority of multi-tool tests). We release the patched checkpoint, system prompt optimizer, and evaluation harnesses at https://github.com/johnhalloran321/Nanbeige4.2-3B-mps-fix.",
-          "reason": "近 30 天；公司信号：Apple；关键词：apple, cs.AI, lora。Nanbeige4.2-3B is a 3B-parameter agentic model built around a Looped Transformer (LT) that reuses one stack of layers for a second...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "apple",
-            "cs.AI",
-            "lora",
-            "prefill"
-          ],
-          "signal": 99,
-          "source": "Apple/arXiv",
-          "publishedAt": "2026-08-14T06:05:26Z",
-          "url": "https://arxiv.org/abs/2608.13987",
-          "pdfUrl": "https://arxiv.org/pdf/2608.13987v1"
-        },
-        {
-          "id": "arxiv-2608.13831",
-          "title": "VoiceChat-TTS: A Low-Latency Continuous Speech Synthesis Model for Interactive Agents",
-          "authors": [
-            "Edresson Casanova",
-            "Jaehyeon Kim",
-            "Mariana Graterol Fuenmayor",
-            "Shehzeen Hussain",
-            "Viacheslav Klimkov",
-            "Valentin Mendelev",
-            "Mikyas Desta",
-            "Paarth Neekhara",
-            "Piotr Zelasko",
-            "Chen Chen",
-            "Elena Rastorgueva",
-            "Ke Hu",
-            "Ankita Pasad",
-            "Xuesong Yang",
-            "Aya Alja'fari",
-            "Rajarshi Roy",
-            "Rohan Badlani",
-            "Jason Roche",
-            "Jason Li",
-            "Zhehuai Chen"
-          ],
-          "summary": "Spoken dialogue is a natural form of human--computer interaction, yet most speech language models remain limited to turn-based operation and lack real-time adaptability, such as user barge-in. Recent duplex speech-to-speech and speech-to-text models reduce latency by replacing multi-stage pipelines, but often compromise speech quality because accurate ASR, interruption handling, and high-fidelity synthesis must be optimized jointly. We propose VoiceChat-TTS, a low-latency, continuous, and streamable text-to-speech model for interactive agents. VoiceChat-TTS is driven directly by LLM text-token streams, supports explicit interruption via control tokens, and produces silence when no textual input is available. The model enables always-on, responsive speech generation while preserving modularity and high speech quality, and it supports mid-utterance interruptions without resetting the KV cache.",
-          "reason": "近 30 天；关键词：eess.AS, kv-cache, latency。Spoken dialogue is a natural form of human--computer interaction, yet most speech language models remain limited to turn-based ope...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "eess.AS",
-            "kv-cache",
-            "latency",
-            "llm",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-13T23:37:07Z",
-          "url": "https://arxiv.org/abs/2608.13831",
-          "pdfUrl": "https://arxiv.org/pdf/2608.13831v1"
-        },
-        {
-          "id": "arxiv-2608.13800",
-          "title": "Stochastic Control Policies for Robust Molecular Transition Path Sampling",
-          "authors": [
-            "Jingqian Liu",
-            "Yu-Hsiang Wang",
-            "Yanru Qu",
-            "Ge Liu"
-          ],
-          "summary": "Transition path sampling (TPS) aims to efficiently generate rare molecular transition trajectories between metastable states and is essential for understanding biomolecular mechanisms. Beyond traditional molecular dynamics (MD)-based sampling, machine learning has become central to state-of-the-art TPS. One major class of methods learns control forces during explicit MD rollouts. By preserving the underlying molecular dynamics, these methods tend to produce more physically plausible trajectories than endpoint-conditioned generators that construct paths directly. However, rollout-based control methods have been reported to exhibit unstable and strongly seed-dependent performance. We recast rollout-based control as learning a path-space proposal distribution and investigate stochasticity placement as a design choice for improving exploration and optimization robustness. We develop two stochastic policies: FS-TPS, which directly parameterizes a state-dependent Gaussian distribution over the control policy output, and LaS-TPS, which samples a compact latent control variable and decodes it into structured, cross-atom-correlated force variation. We conduct extensive multi-seed experiments on three biomolecular systems of increasing size: alanine dipeptide, chignolin, and BBL, a fast-folding protein. Stochastic policies consistently improve transition success and path quality over deterministic-policy baselines while substantially reducing sensitivity to random initialization.",
-          "reason": "近 30 天；关键词：cs.LG, efficient, lora。Transition path sampling (TPS) aims to efficiently generate rare molecular transition trajectories between metastable states and i...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "efficient",
-            "lora",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-13T22:07:59Z",
-          "url": "https://arxiv.org/abs/2608.13800",
-          "pdfUrl": "https://arxiv.org/pdf/2608.13800v1"
-        },
-        {
-          "id": "arxiv-2608.13756",
-          "title": "The Integer Alibi: Localizing Cross-Kernel Divergence in INT8-Quantized LLM Inference",
-          "authors": [
-            "Teng-Ruei Chen"
-          ],
-          "summary": "Two GPU kernels implementing the same scaled INT8 GEMM interface are usually treated as interchangeable. We test that assumption: holding the checkpoint, prompts, hardware, inference engine, decoding, and quantization configuration fixed, we swap only the INT8 linear kernel (CUTLASS versus Triton) inside vLLM. At 1.7B each arm reproduces itself bit-for-bit across cold restarts, yet the arms agree on no sequence in any end-to-end comparison we ran (0/8, 0/16, and 0/64). What makes this more than a benchmark discrepancy is an integer alibi: for shared INT8 operands under a verified no-overflow bound, the INT32 dot product is exact and order-independent, so the accumulator cannot be the source of any difference. Feeding both kernels identical operands from every linear layer of Qwen3-1.7B and 8B (196 and 252 layers), we find bit-identical outputs under power-of-two scales, confirming a pinned prediction list 196/196 and 252/252 (pre-registered at 1.7B, pinned but not blind at 8B), and observed differences of at most one bfloat16 spacing under the checkpoints' real scales. This localizes the divergence to scale application and output rounding after the exact accumulator. Applied as a probe checkpoint, the same intervention restores end-to-end bitwise agreement (8/8 and 16/16 sequences). Cross-implementation FP8 GEMM shows a different signature: both the prevalence and the magnitude of differences grow with reduction depth, while the INT8 fraction stays at parts per million and within one spacing over a 64x range of K. Teacher-forced replay ties layers to tokens: flips concentrate at small logit margins, which predict flip risk with ROC-AUC 0.94 on 16,384 positions. We will release the pre-registration, per-layer predictions, manifests with kernel-selection evidence, and a conformance procedure that turns these controls into a concrete check for kernel interchangeability.",
-          "reason": "近 30 天；关键词：cs.LG, inference, llm。Two GPU kernels implementing the same scaled INT8 GEMM interface are usually treated as interchangeable. We test that assumption:...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "inference",
-            "llm",
-            "quantization"
-          ],
-          "signal": 97,
-          "source": "arXiv",
-          "publishedAt": "2026-08-13T20:34:36Z",
-          "url": "https://arxiv.org/abs/2608.13756",
-          "pdfUrl": "https://arxiv.org/pdf/2608.13756v1"
         }
       ]
     }
