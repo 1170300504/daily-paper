@@ -1,265 +1,264 @@
 {
-  "generatedAt": "2026-12-08T15:19:43.462591+08:00",
+  "generatedAt": "2026-12-09T14:15:44.550159+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.11374",
-      "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
+      "id": "arxiv-2612.13683",
+      "title": "Streaming Speech Generation over CXL Shared Memory",
       "authors": [
-        "Mauricio Fadel Argerich",
-        "Jonathan Fürst",
-        "Marta Patiño-Martínez"
+        "Mujahid Al Rafi",
+        "Lihan Hu",
+        "Younghoon Min",
+        "Jongryool Kim"
       ],
-      "summary": "The energy consumption of a self-hosted large language model (LLM) service depends on its GPU and its load: when requests arrive sporadically, the idle power of the GPU, not the work per request, sets its overall energy consumption. Estimating it today requires measuring every candidate GPU at that load. We present WattGPU+, which predicts the mean power draw, inter-token latency (ITL), and serving capacity of LLM inference on unseen GPUs from public specifications. Analytical adjustments carry the predictions to any request rate, batch size, and prompt and output length, and a service estimator turns them into energy and emissions estimates of a service, in line with ITU-T L.1801, and into an efficiency ranking of GPUs. On 60 LLMs and 8 GPUs, it predicts the mean power of unseen GPUs with a 15.4% median error and their ITL with 7.9%. On semi-synthetic services that replay a week of production request rates from Azure, with reference energy from measured tests, WattGPU+ estimates the weekly energy with an 11.0% median error, about three times lower than any baseline. For GPU selection under ITL limits, it picks the most energy-efficient GPU in 78% of the cases, on par with the best analytical baseline, exceeding the limit in 0.5% of the time against 5.7%.",
-      "reason": "近 30 天；公司信号：Microsoft；关键词：microsoft, cs.DC, efficient。The energy consumption of a self-hosted large language model (LLM) service depends on its GPU and its load: when requests arrive s...",
+      "summary": "Streaming speech generation on separate hosts requires model stages to exchange intermediate data throughout each request. Our trace-driven experiment shows that initialization objects account for only 2.39% of transfers from the reasoning stage to the audio-code generation stage, yet carry 88.18% of the bytes on that path. We present OmniCXL, a shared-memory transport that uses a Compute Express Link (CXL) memory pool to carry both large initialization objects and small streaming chunks. Consumers locate chunks by request, and producers reclaim each buffer as soon as its consumer acknowledges it. Separate producer and consumer generation counters support reuse without cross-host atomic read-modify-write operations. Provisioning 16 KiB and 4 MiB buffers reduces the capacity reserved for payloads by 94.6% relative to provisioning the same number of uniformly sized 4 MiB buffers. We evaluate OmniCXL on three NVIDIA H200 hosts running the vLLMOmni speech pipeline. With 60 requests in flight, mean time to first audio and mean end-to-end latency fell by 37.6% and 42.8%, respectively, when OmniCXL replaced vLLM-Omni's default Mooncake RDMA transport. Under the same load, OmniCXL completed 98.8% more requests per second. These results show that matching buffer sizes to the observed payload distribution can reduce reserved memory while a shared CXL pool supports low-latency streaming across hosts.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, latency。Streaming speech generation on separate hosts requires model stages to exchange intermediate data throughout each request. Our tra...",
       "area": "LLM 推理优化",
       "tags": [
-        "microsoft",
+        "nvidia",
         "cs.DC",
-        "efficient",
-        "energy",
-        "inference",
         "latency",
         "llm"
       ],
       "signal": 99,
-      "source": "Microsoft/arXiv",
-      "publishedAt": "2026-12-07T16:08:41Z",
-      "url": "https://arxiv.org/abs/2612.11374",
-      "pdfUrl": "https://arxiv.org/pdf/2612.11374v1"
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-08T18:56:01Z",
+      "url": "https://arxiv.org/abs/2612.13683",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13683v1"
     },
     {
-      "id": "arxiv-2612.11315",
-      "title": "Post-training LLMs could have parameter updates with power-law decayed spectra under Hadamard division",
+      "id": "arxiv-2612.13674",
+      "title": "ORBIT: Online Robust Battery-Aware Scheduling for Collaborative VLM Inference over Solar-Powered LEO Satellite Networks",
       "authors": [
-        "Qiushi Huang",
-        "Yu Zhang",
-        "Yang Chen",
-        "Shuhao Chen",
-        "Haonan Hu",
-        "Yunhao Gou",
-        "Bo Wu",
-        "Tom Ko",
-        "Yuhua Qian",
-        "Lilian Tang",
-        "Qiang Yang"
+        "Junfei Zhan",
+        "Hanlin Cai",
+        "Tengjiao He",
+        "Ozgur B. Akan"
       ],
-      "summary": "Large language models (LLMs) have demonstrated strong performance across diverse tasks. A typical training process of LLMs includes pre-training and post-training, where full fine-tuning parameters in pre-trained LLMs during post-training incurs substantial computational costs. To reduce the costs, parameter-efficient fine-tuning methods such as low-rank adaptation represents parameter updates with low-rank matrices. However, whether this representation captures the structure of parameter updates observed in post-trained LLMs remains underexplored. By examining 138,884 modules across 42 pairs of pre-trained and post-trained LLMs, here we show that the parameter updates are of high rank and that Hadamard division between parameter update and elementwise power of pre-trained parameters possesses power-law decayed spectra with decay exponents larger than 3, implying that it has low numerical rank. Built on this finding, we introduce HaFT, which formulates parameter updates as Hadamard product between the power of pre-trained parameters and learnable low-rank matrices. On several benchmarks, HaFT matches or exceeds the performance of full fine-tuning while reducing peak GPU memory usage by 67.13%-79.95%. Under memory-constrained settings, HaFT achieves training throughput up to 46.14x higher than full fine-tuning. This work helps build a more sustainable and energy-efficient post-training process for LLMs by optimizing the performance-cost trade-off.",
-      "reason": "近 30 天；关键词：cs.LG, efficient, energy。Large language models (LLMs) have demonstrated strong performance across diverse tasks. A typical training process of LLMs include...",
+      "summary": "Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw data. Vision-language models (VLMs) provide broad visual recognition through large-scale image-text pretrain- ing, but their quality and resource costs vary across model scales. More capable VLMs often require larger memory footprints and may not fit on one satellite. Their collaborative execution must also contend with periodic eclipse, instantaneous power caps, and time-varying inter-satellite links. These coupled constraints re- quire a scheduler that coordinates split inference while preserving long-term operation. We propose ORBIT (Online Robust Battery- Aware Inference Scheduling on Two Timescales), which combines hardware profiling with online Lyapunov scheduling. Profiling identifies a compact set of deployable configurations, while the per-slot scheduler controls task admission, model tier, and serving mode from the current system state. For any strictly cycle-feasible quality target, ORBIT satisfies the per-source constraints with an O(1/V) secondary total-quality gap to the best cycle-level zero- deficit comparator and O(V) average virtual-queue backlog. The Lyapunov control weight V governs this trade-off. We further establish a disturbance-aware cycle-level recovery condition for queue stability across zero-harvest eclipse intervals. We calibrate all inference costs on a Jetson Orin NX using six VLMs from 2B to 7B parameters and evaluate ORBIT on real Starlink ephemeris traces. The results characterize its availability-quality trade-off across varied energy, load, and connectivity conditions. On the four-satellite mainline, ORBIT sustains the 7B split with 2.0% downtime and satisfies the 5% service-level agreement (SLA).",
+      "reason": "近 30 天；关键词：cs.NI, energy, inference。Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.LG",
-        "efficient",
+        "cs.NI",
         "energy",
-        "llm",
-        "throughput"
+        "inference",
+        "serving",
+        "slo"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-07T15:34:04Z",
-      "url": "https://arxiv.org/abs/2612.11315",
-      "pdfUrl": "https://arxiv.org/pdf/2612.11315v1"
+      "publishedAt": "2026-12-08T18:53:55Z",
+      "url": "https://arxiv.org/abs/2612.13674",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13674v1"
     },
     {
-      "id": "arxiv-2612.11230",
-      "title": "SandWeaver: A Workload-aware Sandbox Service for Post-training Coding Agents",
+      "id": "arxiv-2612.13607",
+      "title": "TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale",
       "authors": [
-        "Xiaozhe Yao",
-        "Saurav Banka",
-        "Richard Windesheim",
-        "Cedric Renggli",
-        "Shivaram Venkataraman",
-        "Ana Klimovic"
+        "Dongha Yoon",
+        "Junesoo Kang",
+        "Younghoon Min",
+        "Hoshik Kim",
+        "Sam H. Noh",
+        "Jongryool Kim"
       ],
-      "summary": "Post-training coding agents using reinforcement learning with verifiable rewards (RLVR) relies on CPU sandboxes to execute agent commands and verify solutions. At scale, provisioning these sandboxes is critical to training efficiency: insufficient CPU and memory capacity stalls expensive GPU-based model execution, while overprovisioning wastes resources. Existing sandbox systems rely on manual configuration or general-purpose resource management that does not account for the dynamic demands of RLVR workloads. We characterize RLVR coding workloads and identify a key scheduling opportunity: each rollout alternates between LLM inference and latency-sensitive interactive commands, followed by resource-intensive verification tasks that can be executed independently and deferred until their rewards are needed for training. We present SandWeaver, a workload-aware sandbox service that exploits this distinction by decoupling interactive execution from verification, prioritizing latency-sensitive commands, and dynamically adapting sandbox resource allocation and CPU capacity to rollout demand. On live asynchronous SWE-bench Pro rollouts, SandWeaver improves end-to-end throughput per dollar by 34\\% over AgentEnv and 78\\% over Kubernetes with Vertical Pod Scaling (VPA).",
-      "reason": "近 30 天；关键词：cs.DC, inference, latency。Post-training coding agents using reinforcement learning with verifiable rewards (RLVR) relies on CPU sandboxes to execute agent c...",
+      "summary": "Disaggregated LLM serving improves resource efficiency by separating prefill and decode, but requires transferring key/value (KV) cache tensors between workers, typically through the network stack. CXL shared memory can eliminate this transfer while enabling rack-scale prefix reuse, but current devices lack cross-host atomics and cache coherence. We present TraCT, a rack-scale LLM serving system that unifies KV cache handoff and prefix reuse in CXL shared memory. TraCT provides a two-tiered lock for inter-node mutual exclusion, a software-managed visibility protocol for non-coherent memory, and a shared object directory for pointer-free data structures. Implemented as a general-purpose CXL shared memory library and a vLLM external KV cache plugin, TraCT achieves 2.6x lower average TTFT, 3.0x lower P99 TTFT, and 1.9x higher goodput than LMCache at 100 concurrent sessions on a 1P1D ShareGPT workload. On an agentic workload with 16 concurrent sessions in a 2P2D setup, TraCT delivers 1.4x the request throughput of MooncakeStore, while reducing mean TTFT by a factor of 3.1. These results demonstrate that CXL shared memory is an efficient substrate for rack-scale KV cache sharing.",
+      "reason": "近 30 天；关键词：cs.DC, efficient, kv-cache。Disaggregated LLM serving improves resource efficiency by separating prefill and decode, but requires transferring key/value (KV)...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.DC",
-        "inference",
-        "latency",
+        "efficient",
+        "kv-cache",
         "llm",
-        "throughput"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-07T14:54:33Z",
-      "url": "https://arxiv.org/abs/2612.11230",
-      "pdfUrl": "https://arxiv.org/pdf/2612.11230v1"
-    },
-    {
-      "id": "arxiv-2612.11196",
-      "title": "SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload",
-      "authors": [
-        "Jie Dai",
-        "Meng Hao",
-        "Weizhe Zhang",
-        "Jiaxi Li",
-        "Hongwei Yang",
-        "Hui He",
-        "Desheng Wang"
-      ],
-      "summary": "Supercomputing centers and GPU clusters now operate LLM inference services for thousands of users, and agentic applications send them long, multi-turn sessions. Prefix caching makes these sessions cheap but forces a node's GPU memory to hold both the running requests and the cache that accelerates them. This coupling makes a serving node metastable: a short overload can collapse vLLM, leaving cache hits and goodput at zero long after the load subsides. Capping the active sessions prevents the collapse, but existing session-level controllers park the sessions they cannot admit. We show in a queueing model that parking turns a transient overload into a lasting backlog, whereas rejecting excess sessions at their first request confines its after-effect to the sessions already admitted. We present SALT (Session Admission via Life Tables), a session-level admission control scheme for unmodified vLLM that decides once per session, at its first request, and never rejects a turn of an admitted session. SALT sizes its session window without tuning: it budgets each session at its lifetime-average KV-cache footprint, learned online in a life table, plus a Gaussian margin. In 23 overload runs, SALT never collapses, whereas vLLM's default scheduler collapses in 22. SALT improves goodput after an overload by 6.7x over vLLM's default scheduler and by 33% over Mooncake-style request rejection. Compared with the parking of CONCUR and Basin, it starts 2.5-3.4x as many sessions within the first-token latency objective.",
-      "reason": "近 30 天；关键词：cs.DC, inference, latency。Supercomputing centers and GPU clusters now operate LLM inference services for thousands of users, and agentic applications send t...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.DC",
-        "inference",
-        "latency",
-        "llm",
-        "serving"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-07T14:34:07Z",
-      "url": "https://arxiv.org/abs/2612.11196",
-      "pdfUrl": "https://arxiv.org/pdf/2612.11196v1"
-    },
-    {
-      "id": "arxiv-2612.10513",
-      "title": "LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models",
-      "authors": [
-        "Muhan Xiao",
-        "Shijian Li"
-      ],
-      "summary": "Looped Mixture-of-Experts (Looped MoE) models scale test-time reasoning by iterating a shared sparse core, yet decoding remains bottlenecked by expert memory bandwidth as each pass loads every expert activated across candidate tokens. We introduce LoopSeer, a lossless, training-free speculative decoding framework addressing three obstacles. First, it aligns drafter feature extraction layers to matching prelude, core, and coda stages across loop counts. Second, since wide draft trees stall once expert loading cost outweighs the gain from extra accepted tokens, it locks a hardware-matched budget and allocates slots globally across requests by survival score. Third, it verifies all passes synchronously using causal short convolution windows along each token's root-to-node path, preventing sibling corruption in flat buffers. Across two Inkling 2 Mini family checkpoints on 4 reasoning and coding benchmarks, LoopSeer delivers up to 2.37x single-request speedup with an external drafter, over twofold native speedup with zero external weights, and 1.47x to 2.22x batched speedup up to 1,837 tok/s with top dynamic throughput.",
-      "reason": "近 30 天；关键词：cs.CL, slo, speculative。Looped Mixture-of-Experts (Looped MoE) models scale test-time reasoning by iterating a shared sparse core, yet decoding remains bo...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CL",
-        "slo",
-        "speculative",
-        "throughput"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-07T07:33:33Z",
-      "url": "https://arxiv.org/abs/2612.10513",
-      "pdfUrl": "https://arxiv.org/pdf/2612.10513v1"
-    },
-    {
-      "id": "arxiv-2612.10463",
-      "title": "Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models",
-      "authors": [
-        "Sungyoon Kim",
-        "Ki-Hwan Kim",
-        "Youngjun Kim",
-        "Jin Yoo",
-        "Hyojung Lee",
-        "Kihyo Moon"
-      ],
-      "summary": "Diffusion large language models (dLLMs) have recently emerged as an alternative to autoregressive models, predicting multiple masked tokens at once and refining them over several denoising steps. Models such as LLaDA~2.0 and 2.1 apply this to one block of tokens at a time and combine it with Mixture-of-Experts (MoE) backbones. Although larger batches generally improve serving throughput by raising GPU utilization, increasing the batch size from 32 to 512 yields only a 1.7$\\times$ throughput gain for LLaDA~2.0-mini on SGLang. This is mainly due to four costs that every denoising step repeats: host-side batch rebuilding, full-vocabulary logit gathering in the lm-head, recomputation of committed tokens whose KV no longer changes, and a tensor-parallel all-reduce after every attention and MoE layer. We present Sillage, a serving framework for diffusion MoE models that consists of two parts. A freeze-aware asynchronous block-decoding engine keeps the whole denoising step, including the commit decision, on the device in one CUDA-graph, so that the host never rebuilds the batch. In the same graph, the lm-head returns far less information per token than full-vocabulary logits, and committed tokens whose KV has settled leave the forward pass. An expert-parallel megakernel, one persistent kernel per MoE layer that fuses dispatch, expert computation, and combine, removes the MoE all-reduce. It also recovers the time that standard expert parallelism loses to uneven expert load, by filling the waits on each GPU with the shared expert and letting lightly loaded GPUs borrow experts from the busiest one. In offline inference on 8$\\times$ H100, Sillage is 2.8-4.2$\\times$ faster than SGLang on the 16B LLaDA models and 1.9-2.5$\\times$ on the 100B models. Furthermore, in online serving under Poisson arrivals it sustains 2.2-7.8$\\times$ the saturated request rate of SGLang.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Diffusion large language models (dLLMs) have recently emerged as an alternative to autoregressive models, predicting multiple mask...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.DC",
-        "inference",
-        "llm",
+        "prefill",
         "serving",
         "throughput"
       ],
       "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-07T06:58:43Z",
-      "url": "https://arxiv.org/abs/2612.10463",
-      "pdfUrl": "https://arxiv.org/pdf/2612.10463v1"
+      "source": "arXiv",
+      "publishedAt": "2026-12-08T18:01:46Z",
+      "url": "https://arxiv.org/abs/2612.13607",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13607v1"
     },
     {
-      "id": "arxiv-2612.10261",
-      "title": "Every Token Counts: Mass-Preserving Visual Token Compression for Video LLMs",
+      "id": "arxiv-2612.13575",
+      "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
       "authors": [
-        "Huacong Tang",
-        "Fang Sun",
-        "Zhou Ziheng",
-        "Ying Nian Wu",
-        "Demetri Terzopoulos",
-        "Yizhou Sun",
-        "Hao Ji"
+        "David Tarjan"
       ],
-      "summary": "Video large language models (Video-LLMs) turn every sampled frame into hundreds of visual tokens, which the language model must prefill before it answers, with an attention cost that grows quadratically with their number. Training-free token compression reduces them to a fixed budget without touching any model weight. Existing methods differ mainly in how they choose the tokens that represent the rest, yet every delivered token still counts as one token in attention, so the language model cannot tell how much of the video each one stands for. We start from a simple identity: $m$ tokens that share a key and value are attended exactly as one of them with its attention score raised by $\\log m$, for any query, including question tokens the compressor never sees. On this identity we build MassVID, a training-free compressor in which every visual token is counted. MassVID measures distances in the first-layer key/value space of the language model and splits the budget across frames with Curve-based Budget Allocation (CBA). It quantizes each frame into groups, each delivered as one token at its centroid, and Mass-Preserving Delivery (MPD) adds the log of each group's size to its attention scores. Experiments with Qwen2.5-VL-7B and Qwen3-VL-8B on four video benchmarks show that MassVID achieves the best average score at every retention ratio from 10% to 25%. With only 10% of the visual tokens, MassVID preserves 97.6% and 97.5% of the vanilla model's performance on Qwen2.5-VL-7B and Qwen3-VL-8B, respectively.",
-      "reason": "近 30 天；关键词：cs.CV, llm, prefill。Video large language models (Video-LLMs) turn every sampled frame into hundreds of visual tokens, which the language model must pr...",
+      "summary": "The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow parameters to be off-loaded from accelerator memory are thus valuable and have been extensively studied. Among these, the work on adding embeddings to modern LLM architectures has reached production models. Here we introduce N-gram PLE, a per-layer embedding that indexes its tables by local n-grams and reads them through per-layer, context-dependent gates. We show that it is more scalable than prior solutions, raising the 11-task downstream average by 5.4 points over a dense 1B-parameter base model vs. only 0.7 points for an equally sized Engram module. On a 1B MoE model with 4B of tables, N-gram PLE raises the average by 3.5 points vs. 1.3 for Engram with the same table size. Controlled ablations show that three choices matter: reading the tables at many layers, gating them channel by channel with the hidden state, and keying them by n-grams. A prototype serving implementation suggests the tables can live on SSD: the table lookups overlap with the first layers of the forward pass and use only a small fraction of SSD bandwidth.",
+      "reason": "近 30 天；关键词：cs.CL, llm, production。The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow p...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.CV",
+        "cs.CL",
         "llm",
-        "prefill",
+        "production",
         "serving"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-07T03:26:16Z",
-      "url": "https://arxiv.org/abs/2612.10261",
-      "pdfUrl": "https://arxiv.org/pdf/2612.10261v1"
+      "publishedAt": "2026-12-08T17:40:04Z",
+      "url": "https://arxiv.org/abs/2612.13575",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13575v1"
     },
     {
-      "id": "arxiv-2612.10247",
-      "title": "GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step",
+      "id": "arxiv-2612.13541",
+      "title": "dLLMSlice: Elastic SM Partitioning and Layer-Preemptible Refresh for Diffusion LLM Serving",
       "authors": [
-        "Siju Samuel"
+        "Mona Moghadampanah",
+        "Adib Rezaei Shahmirzadi",
+        "Farhana Amin",
+        "Dimitrios S. Nikolopoulos"
       ],
-      "summary": "Hybrid CPU-GPU inference serves a Mixture-of-Experts (MoE) model that does not fit in GPU memory by computing some experts on the host CPU, with one CPU hand-off per MoE layer. Ostinato recently moved this hand-off from host callbacks into GPU kernels on NVIDIA GPUs, through a device-side mailbox in mapped host memory. We bring the mechanism to Intel GPUs, in SGLang with kt-kernel's AMX experts on an Arc Pro B60 and a Xeon 6980P. The B60 does not declare atomic access to host memory shared with the CPU. A kernel that waits on such memory anyway lost 76-84% of the CPU's updates with atomic loads, and with plain loads saw host writes only in runs where another process used, or may have used, the device. With the completion word in device memory mapped into the host, 2,132,000 round trips, fully checked on the device, were correct, and a round trip adds 10 $μ$s to a recorded graph. For Qwen3-30B-A3B (61 GB) on one 24 GB B60, the decode step then records into one device graph, the hand-off's host path of about 8 ms per token is gone, and the CPU expert step it used to hide becomes the critical path. We find two causes on the dual-socket Xeon. Each GPU phase slows the next CPU step by 30-40%, also under the performance governor, because the uncore clock falls from 2.2 to 1.4 GHz while the CPU waits; holding it up removes the slowdown. And the kernel's batch-1 task split leaves most threads idle. Light DRAM traffic from spare cores during GPU phases and a finer, bit-identical task split shorten the CPU step from 277 to 166 $μ$s per layer. With them and SGLang's XPU attention, a token takes 16.2-17.0 ms, against 24.1-25.6 ms for the unchanged host-orchestrated bridge in six same-day comparisons (1.42-1.58x) and 18.3 ms for the bridge with the same changes, which help it too. The CPU-side changes leave every GSM8K answer unchanged; the XPU attention costs 0.8 points (95.2 to 94.4%).",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Hybrid CPU-GPU inference serves a Mixture-of-Experts (MoE) model that does not fit in GPU memory by computing some experts on the...",
+      "summary": "Diffusion large language models (dLLMs) generate text through iterative token refinement. With block-wise key-value (KV) caching, inference alternates between expensive full-context Refresh operations and lightweight Reuse steps. Existing serving systems share a GPU temporally between these phases, causing Reuse to stall behind long Refreshes. Spatial isolation mitigates blocking, but non-preemptible Refresh execution limits idle resource reclamation and delays higher-priority Refreshes. We present dLLMSlice, a serving system enabling elastic spatial GPU sharing between Refresh and Reuse. Its key mechanism, LayerRefresh, executes Refresh one Transformer layer at a time, enabling preemption and streaming multiprocessor (SM) reallocation without recomputing completed layers. Either phase can reclaim idle SMs. A work-aware scheduler prioritizes Refreshes by estimated remaining work across output blocks, with wait-based priority promotion. We evaluate LLaDA-8B and Dream-7B across three workloads on an NVIDIA A100, and LLaDA-8B on an L40S. At 80% latency service-level objective (SLO) attainment, dLLMSlice increases serving capacity over Sangam by 7-30% on the A100 and 5-30% on the L40S, and by up to 30% over work-aware Sangam. Under high load on the A100, goodput improves by 15-45% over Sangam, with tail-latency increases of at most 3% on two workloads and up to 19% on long-context summarization, reducible by tuning priority promotion. Layer-granular execution introduces no additional approximations, incurs at most 0.2% overhead in isolated Refresh measurements, and produces bitwise-identical logits in verification runs. By increasing serving capacity per GPU, dLLMSlice can reduce GPU requirements for high-performance computing (HPC) facilities by up to 23% compared with Sangam, assuming linear scaling across independent serving replicas.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Diffusion large language models (dLLMs) generate text through iterative token refinement. With block-wise key-value (KV) caching,...",
       "area": "LLM 推理优化",
       "tags": [
         "nvidia",
         "cs.DC",
         "inference",
+        "latency",
+        "llm",
+        "serving",
         "slo"
       ],
       "signal": 99,
       "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-07T03:10:22Z",
-      "url": "https://arxiv.org/abs/2612.10247",
-      "pdfUrl": "https://arxiv.org/pdf/2612.10247v1"
+      "publishedAt": "2026-12-08T17:19:50Z",
+      "url": "https://arxiv.org/abs/2612.13541",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13541v1"
     },
     {
-      "id": "arxiv-2612.10105",
-      "title": "GALA: Global Amortized Latent Attention for KV Cache Compression",
+      "id": "arxiv-2612.13518",
+      "title": "OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams",
       "authors": [
-        "Guang Yang",
-        "Fengchen Liu"
+        "Jianxin Zhao",
+        "Mohammad Khoshkdahan",
+        "Jiawen Meng",
+        "Lei Wan",
+        "Jon Crowcroft",
+        "Alexey Vinel"
       ],
-      "summary": "Key-value (KV) cache memory dominates long-context LLM inference, and looped models amplify this cost by caching separate states across recurrent passes. Independent per-layer compression ignores cross-visit redundancy and degrades sharply under tight budgets. We propose Global Amortized Latent Attention (GALA), encoding one shared global base at the first full-attention visit paired with compact, FP8 quantization-conditioned stage residuals across all visits. On a 26.40B looped MoE backbone with all 176 quantized expert tensors frozen, GALA adds 0.060% bottleneck parameters (0.091% total trained) to cut full-attention FP8 KV payload 8.0x to 2.25 KiB/tok with zero re-quantization. In a matched 390M-token pilot, GALA exceeds a 6.0x loop-local variant by +0.81 pp at 25% less KV; after scaled distillation and KL-anchored post-training, it retains 99.1% six-benchmark accuracy (-0.71 pp), recovers 84.38% matched BFCL v3 tool calling, and matches uncompressed generation (80.0% GSM8K, 98.0% SecQA-Gen) when additionally adapting 0.027% unquantized BF16 MoE gates.",
-      "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Key-value (KV) cache memory dominates long-context LLM inference, and looped models amplify this cost by caching separate states a...",
+      "summary": "Vision-language models are becoming the reasoning core of autonomous driving, e.g., in trajectory planning programs. However, serving these VLM programs efficiently on a vehicle in real time is challenging. Unlike a traditional batch-oriented model serving scenario, a driving program handles a continuous stream of camera frames, each potentially affecting the vehicle's immediate actions. This adds strict latency requirements and makes frame dropping or batching strategies inadequate. Though there is already work on optimizing specific VLM models, the heterogeneity of different driving programs means hand-written optimizations for one program are not applicable across all. Moreover, optimizing the inference latency of VLM involves many interacting techniques and configurations, making it challenging to find good optimizations without careful analysis and search. Thus we present the OverDrive system. It describes each driving program in a common language and derives from it which work every frame must do. Offline, OverDrive uses this structure to search for a faster implementation that stays faithful to the original. Online, it produces a schedule that keeps the vehicle's trajectory fresh. OverDrive achieves single-frame speedups of 1.5-1.9x on four driving programs, and 1.20x over expert optimization on another. Compared to a standard autotuner, OverDrive finds an optimized program that runs 1.41x faster. It also raises the fraction of time the vehicle holds a fresh enough trajectory from at most 3% to 49-63%.",
+      "reason": "近 30 天；关键词：cs.LG, batching, efficient。Vision-language models are becoming the reasoning core of autonomous driving, e.g., in trajectory planning programs. However, serv...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.LG",
+        "batching",
+        "efficient",
         "inference",
-        "kv-cache",
-        "llm",
-        "quantization"
+        "latency",
+        "serving"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-06T23:30:25Z",
-      "url": "https://arxiv.org/abs/2612.10105",
-      "pdfUrl": "https://arxiv.org/pdf/2612.10105v1"
+      "publishedAt": "2026-12-08T17:07:31Z",
+      "url": "https://arxiv.org/abs/2612.13518",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13518v1"
     },
     {
-      "id": "arxiv-2612.09812",
-      "title": "Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation",
+      "id": "arxiv-2612.12957",
+      "title": "Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving",
       "authors": [
-        "Ruiying Liu",
-        "Dandan Chen",
-        "Jingyuan Liu"
+        "Jeffrey T. H. Wong",
+        "Cheng Zhang",
+        "Wayne Luk",
+        "Yiren Zhao"
       ],
-      "summary": "Large language model (LLM) embeddings provide semantic information for items with sparse interaction histories, but improvements from LLM-enhanced cross-domain recommenders do not by themselves establish that transferable preferences have been learned. We examine the additional value of source-domain behavior when the LLM item embeddings are fixed. Our diagnostic framework covers item adapters, shared user embeddings, and mixed behavior sequences, using identity permutation, semantic permutation, inference-time source removal, auxiliary-only source training, and regularization replacement controls. For three Amazon domain pairs, LLM-enhanced models yield 7.85-10.40 percentage points over SASRec, delivering long-tail gains, whereas the additional gains of cross-domain models vary across tasks and comparison baselines. With multiple-comparison correction, no detectable effects emerge from user matching or source-domain semantic correspondence. Most of the point-estimate gain of cross-domain models over the LLM-enhanced baseline is reproduced by single-domain counterparts, but the CIs neither establish equivalence nor exclude meaningful transfer gains. Comparing cross-domain models with architecture-matched controls on Recall@10, the largest upper endpoint of the 95% CIs (2.86 percentage points) lies below the smallest lower endpoint of LLM-SA's gain over SASRec. Implementation choices produce changes comparable to the cross-domain increments. These findings motivate stronger baselines and diagnostic controls before attributing gains to cross-domain preference transfer.",
-      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, inference。Large language model (LLM) embeddings provide semantic information for items with sparse interaction histories, but improvements f...",
+      "summary": "Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26$\\times$ on the RTX PRO 6000 and NVIDIA's NVFP4 by 1.23$\\times$ on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, inference。Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly depl...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "nvidia",
+        "cs.AI",
+        "inference",
+        "llm",
+        "lora",
+        "pareto",
+        "quantization"
+      ],
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-08T11:18:05Z",
+      "url": "https://arxiv.org/abs/2612.12957",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12957v1"
+    },
+    {
+      "id": "arxiv-2612.12682",
+      "title": "Adaptive SLM-Based Guardrails via Hybrid Loss LoRA Fine-tuning for Adversarial Robustness",
+      "authors": [
+        "Tran Sinh Phuong Pham"
+      ],
+      "summary": "This work presents a lightweight adaptive guardrail framework that combines supervised contrastive learning with cross-entropy loss through a novel hybrid objective, enabling rapid adaptation to new threats while maintaining computational efficiency. The proposed approach leverages a small language model as a frozen feature extractor using an optimal intermediate layer, then applies Low-Rank Adaptation (LoRA) for parameter-efficient fine-tuning. The hybrid loss mechanism incorporates hardness-aware weighting that emphasizes geometrically challenging samples based on anchor-relative similarity statistics, improving both representation quality and classification performance. When new attack waves emerge and degrade baseline performance by up to 29%, the hybrid approach recovers over 95% of original performance, outperforming purely classification loss-oriented learning maximum by 2% and purely representation-oriented learning by 3.8%. Using efficient training parameters of batch size 32 and 5 epochs, the method achieves F1 scores up to 0.956 for binary and 0.652 for multiclass tasks while maintaining unchanged inference latency with less than 1% additional parameters. The framework generalizes across model families, with consistent recovery patterns on Qwen2.5-0.5B-Instruct and Llama-3.2-1B-Instruct backbones.",
+      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AI, efficient。This work presents a lightweight adaptive guardrail framework that combines supervised contrastive learning with cross-entropy los...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "meta",
+        "cs.AI",
+        "efficient",
+        "inference",
+        "latency",
+        "lora"
+      ],
+      "signal": 99,
+      "source": "Meta/arXiv",
+      "publishedAt": "2026-12-08T07:59:58Z",
+      "url": "https://arxiv.org/abs/2612.12682",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12682v1"
+    },
+    {
+      "id": "arxiv-2612.12468",
+      "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
+      "authors": [
+        "Yunqi Zhang",
+        "Vassil Dimitrov",
+        "Shaileshh Bojja Venkatakrishnan",
+        "Shayan Hamidi Dehshali"
+      ],
+      "summary": "Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores reinforcement learning (RL) rollouts gets different log-probabilities than the inference engine that generated them, GPUs from different vendors and generations give different outputs, and auditors cannot tell tampering and bugs from numerical noise. Implementations add the same products in different orders, and rounding to BF16 occasionally turns a last-bit difference into a different stored value. Existing fixes, such as deterministic, batch-invariant kernels, make every component run the same kernels in the same order, which ties agreement to one implementation. We specify the result instead. Under correctly rounded inference, every stored value is the exact result of its operation, rounded once, so any two compliant implementations produce identical bits, whatever their kernels, batching, parallelism, or GPU. Exact computation is slow, but today's FP32 results almost always round correctly already. Certified rounding keeps fast tensor-core arithmetic, proves most outputs correctly rounded with a rigorous error bound from a validated hardware model, and recomputes the rest. For attention, an integer base-2 running maximum makes FlashAttention's BF16 probabilities independent of tiling. With Certunda, our implementation, the whole Llama-3.1-8B-Instruct model gives the same bits on NVIDIA H100 and AMD MI300X across batch sizes, tensor-parallel degrees, and decoding modes, and only 2-8% of linear-layer outputs are recomputed. Our RL rollouts generated on MI300X and rescored on H100 agree on every log-probability, while vLLM and Hugging Face differ on more than 90% of tokens. In small-batch decoding, certification costs 1.6-2.2x the same kernel without it, and with FP64 matrix units for larger batches, certified rounding is 6-144x faster than exact accumulation.",
+      "reason": "近 30 天；公司信号：Meta, NVIDIA；关键词：meta, nvidia, cs.LG。Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores rei...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "meta",
+        "nvidia",
+        "cs.LG",
+        "batching",
+        "inference",
+        "llm",
+        "slo"
+      ],
+      "signal": 99,
+      "source": "Meta/NVIDIA/arXiv",
+      "publishedAt": "2026-12-08T04:48:16Z",
+      "url": "https://arxiv.org/abs/2612.12468",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12468v1"
+    },
+    {
+      "id": "arxiv-2612.12107",
+      "title": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",
+      "authors": [
+        "Yuqing Liu",
+        "Huiyuan Chen",
+        "Jingru Cheng",
+        "Geo Zhang",
+        "Philip S. Yu"
+      ],
+      "summary": "Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the question of how much independent parameterization is needed to preserve recommendation performance. We introduce RecScale, a framework that combines recursive parameter sharing with depth-specific low-rank specialization, decoupling computational depth from the number of independent encoder blocks. We instantiate RecScale on attention-based HSTU and state-space Mamba-2 encoders, jointly training shared weights and adapters from scratch. Experiments on four Amazon datasets show that, at a matched effective depth of 16, sharing two blocks across eight loop iterations reduces encoder parameters by approximately 87.5%, with average relative performance losses of approximately 3-4%. Adding depth-specific specialization narrows HSTU's average NDCG@10 loss to 0.94% and yields a 1.50% gain for Mamba-2, while retaining encoder parameter reductions of at least 57.7% and 59.0%, respectively. Further analyses characterize how shared block count, adapter rank, computational depth, and loop strategy shape this trade-off. These findings show that stacking less and looping more offers a parameter-efficient alternative to independent depth expansion. Our code is available at https://github.com/KevinC2015/RecScale",
+      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, dataset。Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the ques...",
       "area": "推荐算法",
       "tags": [
         "amazon",
         "cs.IR",
-        "inference",
-        "llm",
+        "dataset",
+        "efficient",
         "recommendation",
         "recommender"
       ],
       "signal": 99,
       "source": "Amazon/arXiv",
-      "publishedAt": "2026-12-06T15:23:31Z",
-      "url": "https://arxiv.org/abs/2612.09812",
-      "pdfUrl": "https://arxiv.org/pdf/2612.09812v1"
+      "publishedAt": "2026-12-07T21:26:55Z",
+      "url": "https://arxiv.org/abs/2612.12107",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12107v1"
     }
   ]
 }

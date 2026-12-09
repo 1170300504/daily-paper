@@ -1,7 +1,272 @@
 {
-  "generatedAt": "2026-12-08T15:19:43.462591+08:00",
+  "generatedAt": "2026-12-09T14:15:44.550159+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-09",
+      "generatedAt": "2026-12-09T14:15:44.550159+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.13683",
+          "title": "Streaming Speech Generation over CXL Shared Memory",
+          "authors": [
+            "Mujahid Al Rafi",
+            "Lihan Hu",
+            "Younghoon Min",
+            "Jongryool Kim"
+          ],
+          "summary": "Streaming speech generation on separate hosts requires model stages to exchange intermediate data throughout each request. Our trace-driven experiment shows that initialization objects account for only 2.39% of transfers from the reasoning stage to the audio-code generation stage, yet carry 88.18% of the bytes on that path. We present OmniCXL, a shared-memory transport that uses a Compute Express Link (CXL) memory pool to carry both large initialization objects and small streaming chunks. Consumers locate chunks by request, and producers reclaim each buffer as soon as its consumer acknowledges it. Separate producer and consumer generation counters support reuse without cross-host atomic read-modify-write operations. Provisioning 16 KiB and 4 MiB buffers reduces the capacity reserved for payloads by 94.6% relative to provisioning the same number of uniformly sized 4 MiB buffers. We evaluate OmniCXL on three NVIDIA H200 hosts running the vLLMOmni speech pipeline. With 60 requests in flight, mean time to first audio and mean end-to-end latency fell by 37.6% and 42.8%, respectively, when OmniCXL replaced vLLM-Omni's default Mooncake RDMA transport. Under the same load, OmniCXL completed 98.8% more requests per second. These results show that matching buffer sizes to the observed payload distribution can reduce reserved memory while a shared CXL pool supports low-latency streaming across hosts.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, latency。Streaming speech generation on separate hosts requires model stages to exchange intermediate data throughout each request. Our tra...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "latency",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-08T18:56:01Z",
+          "url": "https://arxiv.org/abs/2612.13683",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13683v1"
+        },
+        {
+          "id": "arxiv-2612.13674",
+          "title": "ORBIT: Online Robust Battery-Aware Scheduling for Collaborative VLM Inference over Solar-Powered LEO Satellite Networks",
+          "authors": [
+            "Junfei Zhan",
+            "Hanlin Cai",
+            "Tengjiao He",
+            "Ozgur B. Akan"
+          ],
+          "summary": "Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw data. Vision-language models (VLMs) provide broad visual recognition through large-scale image-text pretrain- ing, but their quality and resource costs vary across model scales. More capable VLMs often require larger memory footprints and may not fit on one satellite. Their collaborative execution must also contend with periodic eclipse, instantaneous power caps, and time-varying inter-satellite links. These coupled constraints re- quire a scheduler that coordinates split inference while preserving long-term operation. We propose ORBIT (Online Robust Battery- Aware Inference Scheduling on Two Timescales), which combines hardware profiling with online Lyapunov scheduling. Profiling identifies a compact set of deployable configurations, while the per-slot scheduler controls task admission, model tier, and serving mode from the current system state. For any strictly cycle-feasible quality target, ORBIT satisfies the per-source constraints with an O(1/V) secondary total-quality gap to the best cycle-level zero- deficit comparator and O(V) average virtual-queue backlog. The Lyapunov control weight V governs this trade-off. We further establish a disturbance-aware cycle-level recovery condition for queue stability across zero-harvest eclipse intervals. We calibrate all inference costs on a Jetson Orin NX using six VLMs from 2B to 7B parameters and evaluate ORBIT on real Starlink ephemeris traces. The results characterize its availability-quality trade-off across varied energy, load, and connectivity conditions. On the four-satellite mainline, ORBIT sustains the 7B split with 2.0% downtime and satisfies the 5% service-level agreement (SLA).",
+          "reason": "近 30 天；关键词：cs.NI, energy, inference。Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.NI",
+            "energy",
+            "inference",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-08T18:53:55Z",
+          "url": "https://arxiv.org/abs/2612.13674",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13674v1"
+        },
+        {
+          "id": "arxiv-2612.13607",
+          "title": "TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale",
+          "authors": [
+            "Dongha Yoon",
+            "Junesoo Kang",
+            "Younghoon Min",
+            "Hoshik Kim",
+            "Sam H. Noh",
+            "Jongryool Kim"
+          ],
+          "summary": "Disaggregated LLM serving improves resource efficiency by separating prefill and decode, but requires transferring key/value (KV) cache tensors between workers, typically through the network stack. CXL shared memory can eliminate this transfer while enabling rack-scale prefix reuse, but current devices lack cross-host atomics and cache coherence. We present TraCT, a rack-scale LLM serving system that unifies KV cache handoff and prefix reuse in CXL shared memory. TraCT provides a two-tiered lock for inter-node mutual exclusion, a software-managed visibility protocol for non-coherent memory, and a shared object directory for pointer-free data structures. Implemented as a general-purpose CXL shared memory library and a vLLM external KV cache plugin, TraCT achieves 2.6x lower average TTFT, 3.0x lower P99 TTFT, and 1.9x higher goodput than LMCache at 100 concurrent sessions on a 1P1D ShareGPT workload. On an agentic workload with 16 concurrent sessions in a 2P2D setup, TraCT delivers 1.4x the request throughput of MooncakeStore, while reducing mean TTFT by a factor of 3.1. These results demonstrate that CXL shared memory is an efficient substrate for rack-scale KV cache sharing.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, kv-cache。Disaggregated LLM serving improves resource efficiency by separating prefill and decode, but requires transferring key/value (KV)...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "kv-cache",
+            "llm",
+            "prefill",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-08T18:01:46Z",
+          "url": "https://arxiv.org/abs/2612.13607",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13607v1"
+        },
+        {
+          "id": "arxiv-2612.13575",
+          "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+          "authors": [
+            "David Tarjan"
+          ],
+          "summary": "The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow parameters to be off-loaded from accelerator memory are thus valuable and have been extensively studied. Among these, the work on adding embeddings to modern LLM architectures has reached production models. Here we introduce N-gram PLE, a per-layer embedding that indexes its tables by local n-grams and reads them through per-layer, context-dependent gates. We show that it is more scalable than prior solutions, raising the 11-task downstream average by 5.4 points over a dense 1B-parameter base model vs. only 0.7 points for an equally sized Engram module. On a 1B MoE model with 4B of tables, N-gram PLE raises the average by 3.5 points vs. 1.3 for Engram with the same table size. Controlled ablations show that three choices matter: reading the tables at many layers, gating them channel by channel with the hidden state, and keying them by n-grams. A prototype serving implementation suggests the tables can live on SSD: the table lookups overlap with the first layers of the forward pass and use only a small fraction of SSD bandwidth.",
+          "reason": "近 30 天；关键词：cs.CL, llm, production。The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow p...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "llm",
+            "production",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-08T17:40:04Z",
+          "url": "https://arxiv.org/abs/2612.13575",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13575v1"
+        },
+        {
+          "id": "arxiv-2612.13541",
+          "title": "dLLMSlice: Elastic SM Partitioning and Layer-Preemptible Refresh for Diffusion LLM Serving",
+          "authors": [
+            "Mona Moghadampanah",
+            "Adib Rezaei Shahmirzadi",
+            "Farhana Amin",
+            "Dimitrios S. Nikolopoulos"
+          ],
+          "summary": "Diffusion large language models (dLLMs) generate text through iterative token refinement. With block-wise key-value (KV) caching, inference alternates between expensive full-context Refresh operations and lightweight Reuse steps. Existing serving systems share a GPU temporally between these phases, causing Reuse to stall behind long Refreshes. Spatial isolation mitigates blocking, but non-preemptible Refresh execution limits idle resource reclamation and delays higher-priority Refreshes. We present dLLMSlice, a serving system enabling elastic spatial GPU sharing between Refresh and Reuse. Its key mechanism, LayerRefresh, executes Refresh one Transformer layer at a time, enabling preemption and streaming multiprocessor (SM) reallocation without recomputing completed layers. Either phase can reclaim idle SMs. A work-aware scheduler prioritizes Refreshes by estimated remaining work across output blocks, with wait-based priority promotion. We evaluate LLaDA-8B and Dream-7B across three workloads on an NVIDIA A100, and LLaDA-8B on an L40S. At 80% latency service-level objective (SLO) attainment, dLLMSlice increases serving capacity over Sangam by 7-30% on the A100 and 5-30% on the L40S, and by up to 30% over work-aware Sangam. Under high load on the A100, goodput improves by 15-45% over Sangam, with tail-latency increases of at most 3% on two workloads and up to 19% on long-context summarization, reducible by tuning priority promotion. Layer-granular execution introduces no additional approximations, incurs at most 0.2% overhead in isolated Refresh measurements, and produces bitwise-identical logits in verification runs. By increasing serving capacity per GPU, dLLMSlice can reduce GPU requirements for high-performance computing (HPC) facilities by up to 23% compared with Sangam, assuming linear scaling across independent serving replicas.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Diffusion large language models (dLLMs) generate text through iterative token refinement. With block-wise key-value (KV) caching,...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "inference",
+            "latency",
+            "llm",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-08T17:19:50Z",
+          "url": "https://arxiv.org/abs/2612.13541",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13541v1"
+        },
+        {
+          "id": "arxiv-2612.13518",
+          "title": "OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams",
+          "authors": [
+            "Jianxin Zhao",
+            "Mohammad Khoshkdahan",
+            "Jiawen Meng",
+            "Lei Wan",
+            "Jon Crowcroft",
+            "Alexey Vinel"
+          ],
+          "summary": "Vision-language models are becoming the reasoning core of autonomous driving, e.g., in trajectory planning programs. However, serving these VLM programs efficiently on a vehicle in real time is challenging. Unlike a traditional batch-oriented model serving scenario, a driving program handles a continuous stream of camera frames, each potentially affecting the vehicle's immediate actions. This adds strict latency requirements and makes frame dropping or batching strategies inadequate. Though there is already work on optimizing specific VLM models, the heterogeneity of different driving programs means hand-written optimizations for one program are not applicable across all. Moreover, optimizing the inference latency of VLM involves many interacting techniques and configurations, making it challenging to find good optimizations without careful analysis and search. Thus we present the OverDrive system. It describes each driving program in a common language and derives from it which work every frame must do. Offline, OverDrive uses this structure to search for a faster implementation that stays faithful to the original. Online, it produces a schedule that keeps the vehicle's trajectory fresh. OverDrive achieves single-frame speedups of 1.5-1.9x on four driving programs, and 1.20x over expert optimization on another. Compared to a standard autotuner, OverDrive finds an optimized program that runs 1.41x faster. It also raises the fraction of time the vehicle holds a fresh enough trajectory from at most 3% to 49-63%.",
+          "reason": "近 30 天；关键词：cs.LG, batching, efficient。Vision-language models are becoming the reasoning core of autonomous driving, e.g., in trajectory planning programs. However, serv...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "batching",
+            "efficient",
+            "inference",
+            "latency",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-08T17:07:31Z",
+          "url": "https://arxiv.org/abs/2612.13518",
+          "pdfUrl": "https://arxiv.org/pdf/2612.13518v1"
+        },
+        {
+          "id": "arxiv-2612.12957",
+          "title": "Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving",
+          "authors": [
+            "Jeffrey T. H. Wong",
+            "Cheng Zhang",
+            "Wayne Luk",
+            "Yiren Zhao"
+          ],
+          "summary": "Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26$\\times$ on the RTX PRO 6000 and NVIDIA's NVFP4 by 1.23$\\times$ on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, inference。Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly depl...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.AI",
+            "inference",
+            "llm",
+            "lora",
+            "pareto",
+            "quantization"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-08T11:18:05Z",
+          "url": "https://arxiv.org/abs/2612.12957",
+          "pdfUrl": "https://arxiv.org/pdf/2612.12957v1"
+        },
+        {
+          "id": "arxiv-2612.12682",
+          "title": "Adaptive SLM-Based Guardrails via Hybrid Loss LoRA Fine-tuning for Adversarial Robustness",
+          "authors": [
+            "Tran Sinh Phuong Pham"
+          ],
+          "summary": "This work presents a lightweight adaptive guardrail framework that combines supervised contrastive learning with cross-entropy loss through a novel hybrid objective, enabling rapid adaptation to new threats while maintaining computational efficiency. The proposed approach leverages a small language model as a frozen feature extractor using an optimal intermediate layer, then applies Low-Rank Adaptation (LoRA) for parameter-efficient fine-tuning. The hybrid loss mechanism incorporates hardness-aware weighting that emphasizes geometrically challenging samples based on anchor-relative similarity statistics, improving both representation quality and classification performance. When new attack waves emerge and degrade baseline performance by up to 29%, the hybrid approach recovers over 95% of original performance, outperforming purely classification loss-oriented learning maximum by 2% and purely representation-oriented learning by 3.8%. Using efficient training parameters of batch size 32 and 5 epochs, the method achieves F1 scores up to 0.956 for binary and 0.652 for multiclass tasks while maintaining unchanged inference latency with less than 1% additional parameters. The framework generalizes across model families, with consistent recovery patterns on Qwen2.5-0.5B-Instruct and Llama-3.2-1B-Instruct backbones.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AI, efficient。This work presents a lightweight adaptive guardrail framework that combines supervised contrastive learning with cross-entropy los...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.AI",
+            "efficient",
+            "inference",
+            "latency",
+            "lora"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-08T07:59:58Z",
+          "url": "https://arxiv.org/abs/2612.12682",
+          "pdfUrl": "https://arxiv.org/pdf/2612.12682v1"
+        },
+        {
+          "id": "arxiv-2612.12468",
+          "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
+          "authors": [
+            "Yunqi Zhang",
+            "Vassil Dimitrov",
+            "Shaileshh Bojja Venkatakrishnan",
+            "Shayan Hamidi Dehshali"
+          ],
+          "summary": "Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores reinforcement learning (RL) rollouts gets different log-probabilities than the inference engine that generated them, GPUs from different vendors and generations give different outputs, and auditors cannot tell tampering and bugs from numerical noise. Implementations add the same products in different orders, and rounding to BF16 occasionally turns a last-bit difference into a different stored value. Existing fixes, such as deterministic, batch-invariant kernels, make every component run the same kernels in the same order, which ties agreement to one implementation. We specify the result instead. Under correctly rounded inference, every stored value is the exact result of its operation, rounded once, so any two compliant implementations produce identical bits, whatever their kernels, batching, parallelism, or GPU. Exact computation is slow, but today's FP32 results almost always round correctly already. Certified rounding keeps fast tensor-core arithmetic, proves most outputs correctly rounded with a rigorous error bound from a validated hardware model, and recomputes the rest. For attention, an integer base-2 running maximum makes FlashAttention's BF16 probabilities independent of tiling. With Certunda, our implementation, the whole Llama-3.1-8B-Instruct model gives the same bits on NVIDIA H100 and AMD MI300X across batch sizes, tensor-parallel degrees, and decoding modes, and only 2-8% of linear-layer outputs are recomputed. Our RL rollouts generated on MI300X and rescored on H100 agree on every log-probability, while vLLM and Hugging Face differ on more than 90% of tokens. In small-batch decoding, certification costs 1.6-2.2x the same kernel without it, and with FP64 matrix units for larger batches, certified rounding is 6-144x faster than exact accumulation.",
+          "reason": "近 30 天；公司信号：Meta, NVIDIA；关键词：meta, nvidia, cs.LG。Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores rei...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "nvidia",
+            "cs.LG",
+            "batching",
+            "inference",
+            "llm",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "Meta/NVIDIA/arXiv",
+          "publishedAt": "2026-12-08T04:48:16Z",
+          "url": "https://arxiv.org/abs/2612.12468",
+          "pdfUrl": "https://arxiv.org/pdf/2612.12468v1"
+        },
+        {
+          "id": "arxiv-2612.12107",
+          "title": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",
+          "authors": [
+            "Yuqing Liu",
+            "Huiyuan Chen",
+            "Jingru Cheng",
+            "Geo Zhang",
+            "Philip S. Yu"
+          ],
+          "summary": "Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the question of how much independent parameterization is needed to preserve recommendation performance. We introduce RecScale, a framework that combines recursive parameter sharing with depth-specific low-rank specialization, decoupling computational depth from the number of independent encoder blocks. We instantiate RecScale on attention-based HSTU and state-space Mamba-2 encoders, jointly training shared weights and adapters from scratch. Experiments on four Amazon datasets show that, at a matched effective depth of 16, sharing two blocks across eight loop iterations reduces encoder parameters by approximately 87.5%, with average relative performance losses of approximately 3-4%. Adding depth-specific specialization narrows HSTU's average NDCG@10 loss to 0.94% and yields a 1.50% gain for Mamba-2, while retaining encoder parameter reductions of at least 57.7% and 59.0%, respectively. Further analyses characterize how shared block count, adapter rank, computational depth, and loop strategy shape this trade-off. These findings show that stacking less and looping more offers a parameter-efficient alternative to independent depth expansion. Our code is available at https://github.com/KevinC2015/RecScale",
+          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, dataset。Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the ques...",
+          "area": "推荐算法",
+          "tags": [
+            "amazon",
+            "cs.IR",
+            "dataset",
+            "efficient",
+            "recommendation",
+            "recommender"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-12-07T21:26:55Z",
+          "url": "https://arxiv.org/abs/2612.12107",
+          "pdfUrl": "https://arxiv.org/pdf/2612.12107v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "generatedAt": "2026-12-08T15:19:43.462591+08:00",
@@ -21482,289 +21747,6 @@
           "publishedAt": "2026-08-18T19:23:32Z",
           "url": "https://arxiv.org/abs/2608.18261",
           "pdfUrl": "https://arxiv.org/pdf/2608.18261v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-20",
-      "generatedAt": "2026-08-20T06:13:13.529695+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.17613",
-          "title": "Once Generated, Ranked: End-to-End Generative Slate Recommendation with Unified Semantic-Collaborative IDs",
-          "authors": [
-            "Yang Hu",
-            "Jiayi Guo",
-            "Jingui Ma",
-            "Ning Li",
-            "Jiangling Qin",
-            "Yanming Li",
-            "Yang Deng",
-            "Xiaoshuang Chen",
-            "Kaiqiao Zhan"
-          ],
-          "summary": "Slate recommendation treats a slate rather than an individual item as the recommendation unit, requiring joint optimization of item interactions and slate utility. Existing approaches typically separate candidate generation from ranking and restrict optimization to retrieved candidates. Generative recommendation with Semantic IDs (SIDs) offers a path to end-to-end recommendation, but existing SID construction often lacks recommendation-aware semantics and effective local collaborative signals, while next-token prediction is misaligned with slate-level objectives. We propose OGR, an end-to-end framework that directly generates ordered slates-\"Once Generated, Ranked.\" OGR first introduces TUSID, which adaptively fuses item-specific semantic and local collaborative information into hierarchical SIDs. It then uses list-wise preference planning and pipelined position-wise SID decoding to model global preferences and inter-item dependencies while generating ordered slates. We further propose SPA, a reward-guided conservative policy optimization method that aligns generated slates with user preferences beyond likelihood imitation. Offline experiments show that OGR outperforms representative baselines, with 48.2% and 27.2% relative NDCG@5 gains on industrial and public datasets, respectively. Online A/B testing on Kuaishou further yields a 1.120% improvement in Effective Views.",
-          "reason": "近 30 天；公司信号：Kuaishou；推荐/排序/广告方向；关键词：kuaishou, cs.IR, dataset。Slate recommendation treats a slate rather than an individual item as the recommendation unit, requiring joint optimization of ite...",
-          "area": "推荐算法",
-          "tags": [
-            "kuaishou",
-            "cs.IR",
-            "dataset",
-            "generative-recommendation",
-            "industrial",
-            "online-a/b",
-            "ranking"
-          ],
-          "signal": 99,
-          "source": "Kuaishou/arXiv",
-          "publishedAt": "2026-08-18T10:24:09Z",
-          "url": "https://arxiv.org/abs/2608.17613",
-          "pdfUrl": "https://arxiv.org/pdf/2608.17613v1"
-        },
-        {
-          "id": "arxiv-2608.17316",
-          "title": "Empowering Compact LLMs with Fusion of Layer-wise Exits for Recommendation",
-          "authors": [
-            "Xurong Liang",
-            "Tong Chen",
-            "Quoc Viet Hung Nguyen",
-            "Jianxin Li",
-            "Xiangliang Zhang",
-            "Hongzhi Yin"
-          ],
-          "summary": "Large language model-based recommender systems (LLM-RSs) have demonstrated remarkable capabilities, but are computationally unsustainable for many real-world applications. Compact LLMs offer a practical alternative, yet their reduced capacity often requires reasoning or knowledge distillation methods that increase latency or depend on larger models. Combined with autoregressive generation, these approaches face severe scalability bottlenecks. In contrast, discriminative LLM-RSs enable efficient full-corpus ranking through embedding similarity, but compact backbones remain limited in expressiveness and structural adaptivity. We propose the Fusion of Layer-wise Exits for Sequential Recommendation (FLEXRec), a discriminative framework that enhances compact LLMs while retaining scalable full-corpus ranking. FLEXRec inserts prediction heads (i.e., exits) at multiple transformer layers and adaptively fuses their score distributions. An adaptive continuous router (AC-Router) dynamically selects both the number and identity of exits for each user sequence, while a novel target-k hinge loss regulates routing sparsity. Experiments on three real-world datasets with Qwen 3 1.7B and Llama 3.2 3B show that FLEXRec achieves state-of-the-art accuracy among compact-backbone methods while remaining highly efficient. Code: https://github.com/xurong-liang/FLEXRec",
-          "reason": "近 30 天；公司信号：Alibaba, Meta；推荐/排序/广告方向；关键词：alibaba, meta, cs.IR。Large language model-based recommender systems (LLM-RSs) have demonstrated remarkable capabilities, but are computationally unsust...",
-          "area": "推荐算法",
-          "tags": [
-            "alibaba",
-            "meta",
-            "cs.IR",
-            "dataset",
-            "efficient",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Alibaba/Meta/arXiv",
-          "publishedAt": "2026-08-18T03:14:28Z",
-          "url": "https://arxiv.org/abs/2608.17316",
-          "pdfUrl": "https://arxiv.org/pdf/2608.17316v1"
-        },
-        {
-          "id": "arxiv-2608.17188",
-          "title": "Token Optimization and Context Window Management in Multi-Agent AI Workflows",
-          "authors": [
-            "Dvir Shamay"
-          ],
-          "summary": "Multi-agent AI workflows are limited not only by model quality but by token cost, latency, and context-window quality. This paper presents a practitioner framework for token optimization and context-window management, grounded in an internal production dashboard that extracts structured work items from meetings, email, and chat with LLMs and routes summaries across workstreams. Six patterns are described: context stratification, fetch-once/process-locally architecture, schema-contracted prompts, token-aware fallback chains, semantic caching, and inter-agent communication compression. In production they cut measured cold-load latency to 61-116 seconds (six timed runs) from an operational baseline of roughly 3.5-10.5 minutes, with an estimated 60-70% token reduction. It also reports a controlled context-composition study: 2,420 confirmatory trials across 11 model configurations, using 661 anonymized workplace items scored for relevance. Holding the prompt at a fixed ten items, replacing some high-relevance items with same-domain low-relevance items improves the model's relevance-score concordance on the target items, versus high-relevance items only; we call this relevance-contrast context. In the all-11 paired analysis, the 50:50 signal/noise condition improved relevance accuracy by +0.077 over the 100% condition (naive 95% CI [+0.056, +0.098], Cohen's d = 0.49, Holm-adjusted p < .001, n = 220). These cells are not independent; by the nine model families the effect is +0.084 (95% interval [+0.064, +0.103]), reported as a within-corpus descriptive comparison, not a population inference. A Fusion-of-N follow-up found that learned synthesis did not beat the mechanical set union of item IDs. The contribution is a measured engineering layer between model research and production agent practice: repeatable patterns and evaluation methods for faster, cheaper, more reliable workflows.",
-          "reason": "近 30 天；关键词：cs.CL, inference, latency。Multi-agent AI workflows are limited not only by model quality but by token cost, latency, and context-window quality. This paper...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "inference",
-            "latency",
-            "llm",
-            "production"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-17T22:56:50Z",
-          "url": "https://arxiv.org/abs/2608.17188",
-          "pdfUrl": "https://arxiv.org/pdf/2608.17188v1"
-        },
-        {
-          "id": "arxiv-2608.17071",
-          "title": "KernelArc: A Multi-Agent Framework for GPU Kernel Optimization",
-          "authors": [
-            "Joyjit Kundu",
-            "Ben Stoffelen",
-            "Kaili Wang",
-            "Peter Vrancx",
-            "Ludovic Denoyer"
-          ],
-          "summary": "We present KernelArc, a multi-agent framework for autonomous GPU kernel optimization across heterogeneous workloads. Strategy-specialized agents run in parallel and coordinate through conclusions-only shared memory, a deterministic benchmark guard, and read-only cross-agent state with plateau-triggered drafting. We evaluate \\kernelarc{} on NVIDIA H100 and B200 GPUs using category-representative SOL-ExecBench workloads. The resulting implementations span custom BF16 GEMM, static cuBLASLt Expert-API configuration tables, fused mixture-of-experts backward, shape-gated decoder-layer fusion, native NVFP4 grouped-query attention, and paged prefill attention. At the public SOL-ExecBench leaderboard snapshot recorded on July~30, 2026, these submissions ranked first on representative L1, L2, Quantization, and FlashInfer tasks. The trajectories support the paper's central motivation: shared multi-agent search can broaden exploration and reach stronger incumbents within a fixed candidate budget, while the value of individual coordination features depends on the kernel and optimization stage.",
-          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, lora。We present KernelArc, a multi-agent framework for autonomous GPU kernel optimization across heterogeneous workloads. Strategy-spec...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "nvidia",
-            "cs.AI",
-            "lora",
-            "prefill",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-08-17T19:21:23Z",
-          "url": "https://arxiv.org/abs/2608.17071",
-          "pdfUrl": "https://arxiv.org/pdf/2608.17071v1"
-        },
-        {
-          "id": "arxiv-2608.15762",
-          "title": "Global Simulation-Guided Dynamic Operator Scheduling for Efficient Multi-Tenant Model Serving",
-          "authors": [
-            "Weinan Liu",
-            "Zeyuan Ding",
-            "Dian Ding",
-            "Chengcheng Wan",
-            "Lu Tang",
-            "Guangtao Xue",
-            "Jiwu Shu",
-            "Yiming Zhang"
-          ],
-          "summary": "Container-granularity scheduling leaves abundant short-lived idle slices within containers unexploited. Reallocating containers is too heavyweight to utilize such fine-grained opportunities under SLA constraints, and operator-level scheduling requires reasoning about dependencies, memory safety, and cluster-wide execution dynamics in real time. In this paper, we present SliceScheduler, a dynamic operator-level scheduling system for multi-tenant model serving. The key idea is to expose cluster-wide operator execution state and enable what-if reasoning over scheduling decisions. SliceScheduler consists of four key components. First, we introduce the Global Mapping Graph (GMG), a unified abstraction that captures operator dependencies, tensor shapes, resource mappings, and execution states, providing a real-time, cluster-wide view with explicit resource semantics. Second, we build a global simulator on top of GMG to predict operator-level execution and memory evolution under candidate placements. Third, we design an incremental, simulation-based scheduling module that selects placements to exploit fragmented idle slices while avoiding memory violations and preserving SLA. Finally, we develop an operator executor that materializes scheduling decisions on GPUs and coordinates computation and cross-accelerator transfers. We implement SliceScheduler as a PyTorch backend and evaluate it using production trace replay. Experimental results show that SliceScheduler improves token throughput by 1.10--2.29$\\times$ compared to existing approaches, while maintaining SLA violations within 9\\%. SliceScheduler demonstrates that operator-level scheduling is a practical and effective approach to improving GPU utilization for multi-tenant LLM serving.",
-          "reason": "近 30 天；关键词：cs.OS, efficient, llm。Container-granularity scheduling leaves abundant short-lived idle slices within containers unexploited. Reallocating containers is...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.OS",
-            "efficient",
-            "llm",
-            "production",
-            "serving",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-16T14:31:56Z",
-          "url": "https://arxiv.org/abs/2608.15762",
-          "pdfUrl": "https://arxiv.org/pdf/2608.15762v1"
-        },
-        {
-          "id": "arxiv-2608.15693",
-          "title": "Large Models for Small Devices: Recent Advances and Empirical Analysis of Edge AI Deployment",
-          "authors": [
-            "Subhransu Das",
-            "Jiaming Cheng",
-            "Arnav Kumar",
-            "Sadia Afrose",
-            "Mingzhe Han",
-            "Michael Silagy",
-            "Shreya Palande",
-            "Brijesh Soni",
-            "Rajiv Ramnath"
-          ],
-          "summary": "Running large AI models on resource-constrained edge devices requires model compression to reduce model size and computation. What compresses well, however, need not deploy well. We survey dozens of recent works that report compression results on real hardware and extract practical deployment guidelines from them. Following these guidelines, we deploy compact language and image models on GPU, CPU, and Raspberry Pi platforms across question answering and image segmentation. No single technique wins across tasks. For question answering, Qwen3.5 0.8B reaches 93.85 SQuAD F1 and 92 EM under Q5_K_M GGUF quantization, while structured pruning at the same precision costs 16 F1 at a 1% ratio. For segmentation, the ranking reverses: default quantization leaves parameters and MACs unchanged, whereas pruning cuts model size by nearly 80% at near-constant mIoU. Pruning can even inflate the deployed artifact by 21-49% by breaking k-quant super-block alignment; combined with longer, less format-compliant outputs, this raises Raspberry Pi latency up to 3.4x. Compression can also manufacture the appearance of competence rather than destroy it visibly: one LoRA-recovered variant stays fully parseable and holds 71% strict BoolQ accuracy while sending 97 of 100 predictions to a single class, at 52.6% balanced accuracy. We explain these effects through neural-flow graph analysis and prefill-decode-level latency decomposition, and condense them into task-specific deployment research directions. The right technique depends on the task, the model, and the hardware. Our experiment code and artifacts are open-sourced at https://github.com/Arnavvvkumar/deployment",
-          "reason": "近 30 天；关键词：cs.AI, alignment, deployed。Running large AI models on resource-constrained edge devices requires model compression to reduce model size and computation. What...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "alignment",
-            "deployed",
-            "latency",
-            "lora",
-            "prefill",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-16T11:52:13Z",
-          "url": "https://arxiv.org/abs/2608.15693",
-          "pdfUrl": "https://arxiv.org/pdf/2608.15693v1"
-        },
-        {
-          "id": "arxiv-2608.15602",
-          "title": "FluxBin: Flexible LUT-based Ultra-low-bit LLM Inference by Algorithm-Kernel Synergy",
-          "authors": [
-            "Qingyao Yang",
-            "Runming Yang",
-            "He Xiao",
-            "Wendong Xu",
-            "Junyu Chen",
-            "Haobo Liu",
-            "Chenchen Ding",
-            "Ruihan Hu",
-            "Yik-Chung Wu",
-            "Ngai Wong"
-          ],
-          "summary": "While binary quantization theoretically promises extreme compression and acceleration for Large Language Models (LLMs), existing research often overlooks the necessity of specialized hardware kernels, thus failing to unleash the full acceleration potential due to persistent reliance on expensive floating-point arithmetic or runtime dequantization overheads. To bridge this gap, we propose FluxBin (\\textbf{F}lexible \\textbf{L}UT-based \\textbf{U}ltra-low-bit e\\textbf{X}ecution with \\textbf{Bin}ary bases), an algorithm-kernel co-design that synergizes post-training quantization with a highly optimized CUDA kernel. Algorithmically, we introduce Decoupled Row-Column Binary Decomposition to enhance representational capacity while maintaining hardware efficiency, complemented by a Hessian-guided saliency-aware hybrid bases that preserve critical information. At the kernel level, we implement a Lookup Table Building Approach with Scale Fusion to reduce floating-point arithmetic, featuring a Virtual Columnar Mapping that transforms irregular, sparse, and salient matrices into dense execution. Extensive evaluations demonstrate FluxBin achieves up to $5.92\\times$ speedup and $10.19\\times$ energy savings across diverse model architectures, delivering comparable accuracy to heavily fine-tuned methods. This effectively enables the deployment of 70B-scale models on one single A100 GPU with a $4\\times$ memory reduction. Code is available at https://github.com/nicyyyy/FluxBin.",
-          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, energy。While binary quantization theoretically promises extreme compression and acceleration for Large Language Models (LLMs), existing r...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "nvidia",
-            "cs.LG",
-            "energy",
-            "inference",
-            "llm",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-08-16T08:01:06Z",
-          "url": "https://arxiv.org/abs/2608.15602",
-          "pdfUrl": "https://arxiv.org/pdf/2608.15602v1"
-        },
-        {
-          "id": "arxiv-2608.15584",
-          "title": "GraniKV: Asymmetric Granularity KV-Cache Paging for Multi-Agent Systems with Long Shared Prefix",
-          "authors": [
-            "Jinhyun Jeon",
-            "Sungjoo Yoo"
-          ],
-          "summary": "Production paged-serving engines apply uniform paging granularity to the KV cache, even though the two regions of a multi-agent workload have opposite storage requirements: a long shared prefix demands contiguity, while the per-request suffix demands fine-grained allocation. We present \\textbf{GraniKV}, a KV-cache layer that allocates the shared prefix in a contiguous HOT pool and the suffix in a token-level COLD pool, combined with a per-step dispatcher which selects the appropriate backend among dual backends for each regime (compute-, memory-, or communication-bound). To the best of our knowledge, GraniKV is the first system to apply asymmetric paging granularity to the KV cache of a production paged-serving engine. At $L_p{=}16$\\,K shared tokens GraniKV reaches $\\mathbf{2.16\\times}$, $\\mathbf{1.98\\times}$, and $\\mathbf{1.57\\times}$ output-token throughput over the production baseline on Llama-3.1-8B/TP=1, Qwen-2.5-14B/TP=2, and Qwen-2.5-32B/TP=4. The gain decomposes: cascade attention integration contributes the majority at saturation; the asymmetric storage layer adds $1.05$--$1.15\\times$ end-to-end while being what makes the batched-GEMM prefix backend possible at all. Under heterogeneous multi-agent serving with \\emph{distinct} prompts of different lengths, the attribution inverts: GraniKV sustains $\\mathbf{1.95\\times}$ while batch-global cascade collapses to parity --- the storage layer alone carries the win in the regime that motivates the paper.",
-          "reason": "近 30 天；公司信号：Alibaba, Meta；关键词：alibaba, meta, cs.LG。Production paged-serving engines apply uniform paging granularity to the KV cache, even though the two regions of a multi-agent wo...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "alibaba",
-            "meta",
-            "cs.LG",
-            "kv-cache",
-            "production",
-            "serving",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "Alibaba/Meta/arXiv",
-          "publishedAt": "2026-08-16T07:19:49Z",
-          "url": "https://arxiv.org/abs/2608.15584",
-          "pdfUrl": "https://arxiv.org/pdf/2608.15584v1"
-        },
-        {
-          "id": "arxiv-2608.15531",
-          "title": "FlashQuant: Sparse-Dense Fusion for Memory-Efficient Outlier-Aware LLM Inference",
-          "authors": [
-            "Junqing Lin",
-            "Jingwei Sun",
-            "Zhengding Hu",
-            "Guangzhong Sun"
-          ],
-          "summary": "Low-bit quantization reduces the memory footprint and computational cost of large language model (LLM) inference. However, high-magnitude outlier weights can induce substantial quantization errors and degrade model accuracy. Outlier-aware quantization addresses this issue by retaining outliers in high precision while quantizing the remaining weights, resulting in a low-bit dense GEMM path and a high-precision sparse SpMM path. Existing implementations execute these paths in separate GPU kernels, despite their shared activations and outputs, thereby missing opportunities for intra-operator reuse and incurring redundant global-memory accesses. This inefficiency is particularly pronounced in memory-bound decoding workloads. We propose FlashQuant, a content-sharing execution framework for outlier-aware W4A16 decoding. FlashQuant fuses the dense GEMM and sparse outlier SpMM paths into a single GPU kernel, enabling on-chip reuse of activation and output tiles across heterogeneous computations. It introduces three key techniques: sparse-dense tiling, which aligns outlier processing with dense GEMM tiles; Tile-COO outlier encoding, which enables efficient sparse access and reduces shared-memory bank conflicts; and pipelined scheduling, which overlaps computation with data movement. Experiments show that FlashQuant reduces outlier-processing overhead, achieving $2.74\\times - 4.18\\times$ speedup over cuBLAS BF16 and up to $1.53\\times$ speedup over the strongest unfused outlier-aware baseline.",
-          "reason": "近 30 天；关键词：cs.DC, efficient, inference。Low-bit quantization reduces the memory footprint and computational cost of large language model (LLM) inference. However, high-ma...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.DC",
-            "efficient",
-            "inference",
-            "llm",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-16T04:57:39Z",
-          "url": "https://arxiv.org/abs/2608.15531",
-          "pdfUrl": "https://arxiv.org/pdf/2608.15531v1"
-        },
-        {
-          "id": "arxiv-2608.16975",
-          "title": "Margin-Regularized Structured Semantic Alignment for Brain-Language Correspondence",
-          "authors": [
-            "Jiaqi Wang",
-            "Huawen Hu",
-            "Shu Zhang"
-          ],
-          "summary": "With the rapid advancement of large language models, brain-language decoding has achieved remarkable progress. However, it remains unclear whether decoded content genuinely reflects neural representations or is largely reconstructed by the language model itself. This ambiguity limits interpretability and hinders the investigation of intrinsic brain-language correspondence. To address this challenge, we propose MD-SigLIP. This margin-regularized structured semantic alignment framework directly aligns brain embeddings with text embeddings in a shared semantic space, enabling retrieval-based decoding. This formulation enables explicit modeling of the correspondence between neural representations and language semantics. Building upon duplicate-aware sigmoid contrastive learning, we introduce a listwise margin-regularized term that enforces structured ranking constraints between positive semantic clusters and negative samples. By modeling multi-positive semantic structure and margin-based ordering simultaneously, the method captures the manifold organization of language embeddings reflected in neural signals. Experiments demonstrate state-of-the-art retrieval performance under both full-vocabulary and subset evaluation settings.",
-          "reason": "近 30 天；关键词：cs.CL, alignment, ranking。With the rapid advancement of large language models, brain-language decoding has achieved remarkable progress. However, it remains...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "alignment",
-            "ranking",
-            "retrieval"
-          ],
-          "signal": 96,
-          "source": "arXiv",
-          "publishedAt": "2026-08-17T14:47:15Z",
-          "url": "https://arxiv.org/abs/2608.16975",
-          "pdfUrl": "https://arxiv.org/pdf/2608.16975v1"
         }
       ]
     }
