@@ -1,7 +1,297 @@
 {
-  "generatedAt": "2026-12-09T14:15:44.550159+08:00",
+  "generatedAt": "2026-12-10T18:03:27.089188+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-10",
+      "generatedAt": "2026-12-10T18:03:27.089188+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.15467",
+          "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+          "authors": [
+            "Yongjun He",
+            "Boran Han",
+            "Annan Yu",
+            "Yu Huang",
+            "Xiyuan Zhang",
+            "Bernie Wang",
+            "Shuai Zhang"
+          ],
+          "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
+          "reason": "近 30 天；关键词：cs.LG, efficient, latency。Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive t...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "efficient",
+            "latency",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T18:50:22Z",
+          "url": "https://arxiv.org/abs/2612.15467",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15467v1"
+        },
+        {
+          "id": "arxiv-2612.15274",
+          "title": "Authorizing Agent Tool Calls on Clean Model State",
+          "authors": [
+            "Xu Zheng",
+            "Shouwei Gao",
+            "Chao Shi",
+            "Zhuomin Chen",
+            "Weidong Zhu",
+            "Wenqian Dong",
+            "Mo Sha",
+            "Wei Cheng",
+            "Dongsheng Luo"
+          ],
+          "summary": "Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user's authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user. Defenses built into agent frameworks add the framework to the trusted computing base, and their rules force a hard choice. They block valid calls after the first untrusted read, ask the user about every call, or let a model judge each call over text the attacker controls. We observe that a tool call can be authorized on the model state from before the session read any untrusted data. Untrusted data may shape when the agent acts and what it writes, while the targets of a call, such as an email recipient or a file path, can be checked against the user's request alone. We build Escrow, a reference monitor in the LLM serving layer below untrusted agent frameworks. Escrow tags every input token with its source and holds each side-effecting call once the session has read untrusted data. It runs the call when a fork of the clean state names the same targets, and asks the user otherwise. The checks use token-level calls that serving engines already provide, so one controller runs unchanged on stock SGLang, vLLM, and llama.cpp. Optional engine extensions keep the clean state in GPU memory without deadlocks under memory pressure and let auditors replay each release decision. On the AgentDojo and AgentDyn benchmarks, including adaptive attacks, Escrow completes as many tasks as asking the user about every call, runs no attacker-supplied target without approval, and asks the user 15% to 19% less often. While the saved state fits in GPU memory, its throughput stays within 12% of the strongest tuned serving baseline.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.CR, llm。Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sen...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.CR",
+            "llm",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-09T16:39:27Z",
+          "url": "https://arxiv.org/abs/2612.15274",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15274v1"
+        },
+        {
+          "id": "arxiv-2612.15197",
+          "title": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+          "authors": [
+            "Jiazhi Mi",
+            "Zicong Hong",
+            "Jian Lin",
+            "Ye Yang",
+            "Jiawei You",
+            "Haodong Wang",
+            "Yi Xiong",
+            "Qianli Liu",
+            "Yangjia Hu",
+            "Bochao Wang",
+            "Song Guo"
+          ],
+          "summary": "Conventional prefill-decode disaggregation separates phase computation but confines all key-value (KV) caches to decode-side high-bandwidth memory (HBM). Native sparse attention makes this capacity limit the main bottleneck: although it reduces per-step KV reads, the complete KV history must stay resident for future selections, saturating decode HBM well before compute. Existing approaches trade latency for capacity: data-parallel attention avoids tensor-parallel KV replication at the cost of higher compute and communication overheads, while host-memory offloading places slow PCIe transfers on the decode critical path. We observe that prefill and decode have complementary memory demands. Prefill GPUs use little HBM for active prompts and can offload prefix caches to host DRAM, leaving substantial HBM available to store decode KV for low-latency access over intra-node NVLink. Based on this observation, we present UnifiedKV, a cross-phase KV management system that decouples KV storage from decode parallelism. By co-locating paired prefill and decode GPUs within the same NVLink domain, UnifiedKV retains hot sparse KV pages on decode GPUs and pools cold pages in prefill HBM while keeping phase computation disaggregated. It introduces per-layer KV block management to decouple block allocation and reclamation across layers, capacity-aware scheduling to coordinate persistent decode KV with bursty prefill demand, and dual-granularity caching with an overlapped NVLink Switch retrieval kernel that hides remote fetches behind local attention. Across three frontier sparse-attention MoE models under long-context agentic workloads, UnifiedKV improves SLO-constrained goodput by $1.49\\times$-$1.77\\times$ over pure-HBM vLLM and $1.51\\times$-$1.70\\times$ over host-offloading HiSparse. Under stricter latency SLOs, UnifiedKV outperforms HiSparse by up to $5.30\\times$.",
+          "reason": "近 30 天；关键词：cs.DC, latency, llm。Conventional prefill-decode disaggregation separates phase computation but confines all key-value (KV) caches to decode-side high-...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "latency",
+            "llm",
+            "prefill",
+            "retrieval",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T15:54:29Z",
+          "url": "https://arxiv.org/abs/2612.15197",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15197v1"
+        },
+        {
+          "id": "arxiv-2612.15109",
+          "title": "Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compressio",
+          "authors": [
+            "Tiancheng Hu",
+            "Zijing Xu",
+            "Yilong Luo",
+            "Jin Qin",
+            "Shijiao Yu",
+            "Junhao Hu",
+            "Yuzheng Wang",
+            "Xiangyun Deng",
+            "Yang Liu",
+            "Zhongzhe Hu",
+            "Tao Xie"
+          ],
+          "summary": "Serverless LLM serving has become a popular, cost-efficient cloud paradigm in recent years. However, growing model sizes make cold starts increasingly slow due to a prolonged weight-loading phase capped by physical I/O bandwidths. We observe that LLM weights achieve substantial size reduction under modern lossless compression, while high-throughput GPU decompression turns fewer transferred bytes directly into faster weight loading. Based on this insight, we present Poppins, the first serverless LLM serving system built around lossless compression. To adapt lossless compression to multiple loading tiers, Poppins introduces a page-aligned split-plane checkpoint format and multi-tier loading pipeline that keep checkpoints compressed across storage, host memory, and RDMA paths and reconstruct native weights in HBM, accelerating cold starts by 1.59x on average over serverless baselines (up to 42.7x over vLLM). At the cluster scale, Poppins further co-designs a fast model switcher for rapid model switching with a comprehensive model loading scheduler that selects the optimal target GPUs and loading path for instance deployment. Under production traces, Poppins improves SLO attainment by up to 5.05x and cluster throughput by up to 3.79x over state-of-the-art serverless LLM systems.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, llm。Serverless LLM serving has become a popular, cost-efficient cloud paradigm in recent years. However, growing model sizes make cold...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "llm",
+            "production",
+            "serving",
+            "slo",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T15:04:18Z",
+          "url": "https://arxiv.org/abs/2612.15109",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15109v1"
+        },
+        {
+          "id": "arxiv-2612.15016",
+          "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+          "authors": [
+            "Nemo Lv",
+            "Rio Yang",
+            "Nolan Ho",
+            "Steven Chiang",
+            "Kieran Liu",
+            "Atlas Zeng",
+            "Bosong Yang",
+            "Andrew Chen",
+            "Pony Ma"
+          ],
+          "summary": "Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GPUs stall on online workloads. Pipeline parallelism leaves bubbles from heavy vocabulary projection on the final stage and varying sequence lengths, while sharded data parallelism blocks fast GPUs at layer barriers. However, because the shared backbone stays frozen and tenant adapters are independent, each GPU can run batches without synchronizing with peers. We present MintZero, an asynchronous multi-LoRA system that eliminates collective communication across GPUs. Each GPU reads base shards from peers without peer participation during compute and offloads compact adapter gradients to host shared memory after each microbatch. Any idle GPU can run any ready session's next microbatch while the host CPU runs optimizer updates asynchronously. While preserving step order per session, MintZero packs requests of varying lengths into multi-LoRA batches for bounded GPU queues and steals tail batches for idle GPUs. Across Qwen3.5-9B and Qwen3.8-27B, MintZero reaches 1.00x-1.06x FSDP2 throughput when running one session. In concurrent training, MintZero outperforms FSDP2 by up to 1.90x when requests have one sample per GPU and by up to 5.58x with fewer samples than GPUs. Across both regimes, it reaches 1.04x-1.45x the throughput of FSDP2 equipped with multi-LoRA batching and asynchronous host optimization. Removing the step barrier yields 1.08x-1.39x the concurrent throughput of ODC adapted to LoRA with overlapped host optimization. MintZero reaches 1.19x-1.29x the throughput of LoRAFusion (offline MILP) under online arrivals. Under bursty arrivals, it outperforms static GPU binding by 1.63x-1.67x and sustains 98.2% active GPU utilization.",
+          "reason": "近 30 天；关键词：cs.LG, batching, lora。Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GP...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "batching",
+            "lora",
+            "multi-lora",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T14:02:16Z",
+          "url": "https://arxiv.org/abs/2612.15016",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15016v1"
+        },
+        {
+          "id": "arxiv-2612.14970",
+          "title": "Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents",
+          "authors": [
+            "Aswin Chandrasekaran"
+          ],
+          "summary": "Most Speech-LLMs inject audio features into the language model's input embeddings (layer L=0) and train over thousands of hours of speech. We show that injecting just 3 to 8 layers deeper inside a frozen LLM is dramatically easier--both with zero gradients and under 2 USD of end-to-end distillation. Stage 1 (zero gradients): Across four frozen 4-bit LLMs (Qwen3.5-4B/2B, Qwen3-4B, Llama-3.2-3B), closed-form Ridge regression fails at L=0 (6.7-23.3% QA) because token embeddings are a discrete lookup table, yet jumps to 76.7% spoken QA at L=3 of Qwen3.5-4B in 2.42 s on a laptop (p=3.5e-8), beating a 30-epoch L=0 MLP by +66.7 pp. Pure LibriSpeech audiobooks (0 TTS) yield 73.3% QA and 80.0% Word F1, with 0.0 pp QA drop at +10 dB pink noise. Stage 2 (46 MB bridge): Wrapping frozen L=3 Ridge inside a 17.68M-parameter 12.5 Hz Conv+Transformer bridge and training with Text-Teacher Logit KL Distillation (~2.5 hrs on one L4 GPU, ~2 USD, ~35 hrs speech) beats an identical L=0 bridge by +50.0 pp Spoken BFCL-v3 Pass@1 (52.5% vs. 2.5%; 5.7x lower KL). Direct L=3 beats a full Whisper-turbo cascade on BFCL Function (77.1%) and Argument Accuracy (70.2%) while running 369 ms faster, and beats VoiceChat-11B by +19.5 pp Pass@1 / +26.0 pp Arg. Zero-Whisper-decoder Self-Echo raises 6-subset VoiceBench by +22.8 pp to 51.3% (100% AdvBench). Wrapped in macOS kernel VoiceProcessingIO AEC (100% bare-speaker barge-in recall vs. 0% for neural L=4 AEC), the full Pure-MLX agent runs locally in 3.15 GB MLX memory with async tool calling and no ASR decoder.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.SD, alignment。Most Speech-LLMs inject audio features into the language model's input embeddings (layer L=0) and train over thousands of hours of...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.SD",
+            "alignment",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-09T13:30:21Z",
+          "url": "https://arxiv.org/abs/2612.14970",
+          "pdfUrl": "https://arxiv.org/pdf/2612.14970v1"
+        },
+        {
+          "id": "arxiv-2612.14951",
+          "title": "SmartNIC-Accelerated Object Access for Distributed NVMe Storage",
+          "authors": [
+            "Nehal Baganal Krishna",
+            "Kenny Albes",
+            "Daniel Lohmann",
+            "Amr Rizk"
+          ],
+          "summary": "Distributed applications increasingly rely on NVMe SSDs to store large collections of objects, making efficient data movement between storage and the network critical to application performance. Applications such as volumetric video streaming and Mixture-of-Experts (MoE) inference exhibit this access pattern, requiring efficient translation of network-level object requests into SSD operations. Conventional storage architectures rely on host-side software to perform this translation and orchestrate NVMe access. Even kernel-bypass frameworks such as DPDK/SPDK still involve the CPU in request processing and storage management, limiting the efficiency of fine-grained remote object access. We present CONVA, a SmartNIC-based system that enables composable networked NVMe storage through direct, object-aware SSD access. CONVA separates network-level object processing from device-level NVMe operations and implements both on the SmartNIC to translate incoming object requests directly into SSD operations. By moving object management, request scheduling, and NVMe command execution into the SmartNIC, CONVA enables remote requests to directly trigger SSD operations without host CPU intervention in the data path. Furthermore, CONVA supports the composition of multiple SSD-backed workers into a distributed storage system, allowing requests to be served locally or redirected to the appropriate storage node. We prototype CONVA on an FPGA-based SmartNIC and evaluate it using two representative applications: volumetric live streaming and MoE inference. For volumetric streaming, CONVA achieves up to $\\sim4\\times$ higher throughput and reduces access latency by up to $75\\%$ compared to DPDK/SPDK. For MoE inference, CONVA reduces overall inference time by up to $26\\%$.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, inference。Distributed applications increasingly rely on NVMe SSDs to store large collections of objects, making efficient data movement betw...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "inference",
+            "latency",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T13:16:26Z",
+          "url": "https://arxiv.org/abs/2612.14951",
+          "pdfUrl": "https://arxiv.org/pdf/2612.14951v1"
+        },
+        {
+          "id": "arxiv-2612.14893",
+          "title": "Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving",
+          "authors": [
+            "Tiancheng Zhang",
+            "Yunfeng Zhao",
+            "Cheng Zhang",
+            "Xiaofei Wang"
+          ],
+          "summary": "Distributed large language model (LLM) serving increasingly adopts prefill--decode (PD) disaggregation, where prefill and decode phases are provisioned on separate instances. However, efficient routing remains challenging: prefill routing must balance KV-cache reuse and load distribution, while decode routing must handle unpredictable generation demands under limited memory capacity. We present Prism, a unified routing framework for PD-disaggregated LLM serving that derives two complementary routing signals from a single lightweight prefill-only forward pass. The pass extracts semantic representations for prefill routing and predicts output lengths for decode scheduling. Prism introduces a semantic-aware prefill router that maintains compact instance representations to jointly optimize cache affinity and load balance. It further develops a length-aware decode router that leverages predicted generation demands for memory-aware request placement across heterogeneous decoder instances, mitigating decode congestion. We evaluate Prism with two LLMs, two workloads, and three routing baselines. Compared with prefix-aware baselines, Prism significantly reduces routing overhead while maintaining effective KV-cache reuse. Under high-load serving scenarios, Prism reduces E2E P99 latency by up to 95.7% compared with existing routing approaches.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, latency。Distributed large language model (LLM) serving increasingly adopts prefill--decode (PD) disaggregation, where prefill and decode p...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "latency",
+            "llm",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T12:35:25Z",
+          "url": "https://arxiv.org/abs/2612.14893",
+          "pdfUrl": "https://arxiv.org/pdf/2612.14893v1"
+        },
+        {
+          "id": "arxiv-2612.14885",
+          "title": "Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading",
+          "authors": [
+            "Lingtao Tang",
+            "Tiancheng Fei",
+            "Gaoqiang Ji",
+            "Di Wang",
+            "Yulong Zhao",
+            "Lufei Zhang",
+            "Shengyun Liu",
+            "Zuoning Chen"
+          ],
+          "summary": "Batching amortizes weight transfers when offloading dense LLMs, yet it can backfire for mixture-of-experts (MoE) models. Because requests in a batch can activate different experts, a larger batch may require more experts than the GPU cache can hold and more PCIe transfers than computation can hide. Addressing these bottlenecks in isolation falls short: better caching leaves fewer reliable prefetch candidates, while shorter transfers allow more prefetches to fit within the compute-transfer overlap window. We present Ferry, a lossless MoE offloading system that coordinates expert movement to minimize exposed transfer time. Built on an expert activation predictor and a shared GPU frame pool, Ferry integrates three components: (1) a lookahead cache that combines decayed access history with next-step forecasts to retain experts with high near-term demand; (2) a window-aware prefetcher that measures the overlap window online and adjusts prefetch depth to maximize expected latency savings; and (3) an expert transport pipeline that overlaps transfers of losslessly compressed weights with GPU decompression. Across Switch-large-128, Qwen3-30B-A3B, and Mixtral-8x7B on RTX 4090D and A40 at batch sizes 1-32, Ferry achieves 1.18-2.95x the decode throughput of the fastest baseline among vLLM, llama.cpp, DeepSpeed, MoE-Infinity, and Diff-MoE, and reduces time to first token by 34.0% on average relative to the lowest-latency baseline.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.DC, batching。Batching amortizes weight transfers when offloading dense LLMs, yet it can backfire for mixture-of-experts (MoE) models. Because r...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.DC",
+            "batching",
+            "latency",
+            "llm",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-09T12:26:03Z",
+          "url": "https://arxiv.org/abs/2612.14885",
+          "pdfUrl": "https://arxiv.org/pdf/2612.14885v1"
+        },
+        {
+          "id": "arxiv-2612.14596",
+          "title": "Geometric Signatures of Compounding Error in Sequential Recommendation",
+          "authors": [
+            "Pervez Shaik"
+          ],
+          "summary": "When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent recommendations. We study how this error propagation changes the geometry of the model's hidden states. By replacing items in observed user sequences with counterfactual alternatives, we compare continuations that return to the observed sequence with those generated autoregressively. Across three Amazon Reviews categories, autoregressive continuations remain separated from the clean trajectories and show lower retrieval accuracy. Their hidden-state paths exhibit lower bending energy and greater straightness, while moving farther from clean reference states. Together with increased manifold detour ratios, these findings are consistent with trajectories that cut across the model's natural activation manifold. To measure how nearby contexts evolve, we extend Ollivier-Ricci curvature from static item neighbourhoods to distributions of counterfactual rollout endpoints, using optimal transport to compare these distributions. The resulting trajectory-level curvature is negative on average in all three categories, indicating that nearby contexts tend to produce more widely separated future distributions. Higher static curvature of recent-history items is associated with less expansive dynamics in two categories, with substantial variation across domains. These results characterize the geometry of compounding error and provide a framework for studying the stability of sequential recommendation.",
+          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, energy。When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent re...",
+          "area": "推荐算法",
+          "tags": [
+            "amazon",
+            "cs.IR",
+            "energy",
+            "ranking",
+            "recommendation",
+            "recommender",
+            "retrieval"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-12-09T08:54:51Z",
+          "url": "https://arxiv.org/abs/2612.14596",
+          "pdfUrl": "https://arxiv.org/pdf/2612.14596v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "generatedAt": "2026-12-09T14:15:44.550159+08:00",
@@ -21479,274 +21769,6 @@
           "publishedAt": "2026-08-18T21:15:56Z",
           "url": "https://arxiv.org/abs/2608.18322",
           "pdfUrl": "https://arxiv.org/pdf/2608.18322v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-21",
-      "generatedAt": "2026-08-21T06:15:23.886063+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.19147",
-          "title": "Pre-Compiled Pipeline Shards for Distributed LLM Inference on Intel AI PC Fleets",
-          "authors": [
-            "Tate Berenbaum",
-            "Muthaiah Venkatachalam"
-          ],
-          "summary": "Modern Intel AI PCs ship capable integrated GPUs and NPUs with 16+ GB of unified memory, and they spend considerable time idle. That is not enough memory to fit a large model such as a 70B-parameter LLM. We show that a handful of AIPCs, working together over an ordinary network, can serve models beyond the capability of any single one. We use pipeline parallelism: a model is split by layer into per-stage shards, each pre-compiled into an OpenVINO graph, so that every machine runs one shard and passes activations to the next. Three techniques make this fast enough to be useful. First, we recover the speed of the unsplit model: a naive per-stage export runs well below monolithic inference because it misses an OpenVINO GPU optimization, and injecting a beam_idx Gather into each shard triggers that optimization (the IndirectKVCache fusion) and brings the shards to parity. Second, we leverage speculative decoding on stateful OpenVINO models. Third, the pipeline serves several users at once by interleaving their requests across the stages, each request carrying its own cache (micro-batching). Together, a two-node Llama 3.1 8B INT4 pipeline serves two concurrent users at 1.79x the single-user throughput of the unsplit model on the same hardware, and the gap widens under simulated wide-area latency. The same design scales to a 70B model that no single fleet member can hold: a four-node deployment of Lunar Lake AI PCs on Intel Tiber Cloud serves a single user at interactive speed, with output token-for-token identical to the same four-node pipeline decoding without speculation. Code, raw benchmark logs, and reproduction scripts ship as a self-contained package at https://github.com/labscommunity/pipeline-sharded-inference-paper (in the top-level reproduction/ directory).",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.DC, batching。Modern Intel AI PCs ship capable integrated GPUs and NPUs with 16+ GB of unified memory, and they spend considerable time idle. Th...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.DC",
-            "batching",
-            "inference",
-            "latency",
-            "llm",
-            "production"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-19T17:33:28Z",
-          "url": "https://arxiv.org/abs/2608.19147",
-          "pdfUrl": "https://arxiv.org/pdf/2608.19147v1"
-        },
-        {
-          "id": "arxiv-2608.19075",
-          "title": "ReWEIGH the Evidence: Calibrating Token-Level Ordinal Visual Evidence to Mitigate Hallucinations in Large Vision-Language Models",
-          "authors": [
-            "Jihae Jeong",
-            "Junha Choi",
-            "Hwanjo Yu"
-          ],
-          "summary": "Large vision-language models (LVLMs) often hallucinate, generating content that the input image does not support. Preventing such content during decoding calls for a candidate-specific measure of how strongly the image supports the token under consideration. The model's visual-token states offer a natural source of this evidence because projecting each state through the output head reveals which vocabulary items that position favors. These position-wise readouts cannot be pooled directly because their probability magnitudes are not comparable across visual positions. Vocabulary ranks provide a scale-invariant basis for pooling, but tokens still differ systematically in their typical rank-based evidence. We propose ReWEIGH, a training-free decoding intervention that aggregates these ranks across visual positions and compares each candidate with a token-specific reference estimated from unlabeled images. At inference, ReWEIGH caches the image evidence during prefill and applies a bounded penalty only to candidates that fall below their reference. On four 7B backbones, ReWEIGH reduces hallucinated object mentions by up to 21.3% while largely preserving or improving descriptive and general performance. With evidence cached, the average added latency is 1.33% per token, and the reductions extend across six architecture families to 32B parameters.",
-          "reason": "近 30 天；关键词：cs.CV, inference, latency。Large vision-language models (LVLMs) often hallucinate, generating content that the input image does not support. Preventing such...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CV",
-            "inference",
-            "latency",
-            "prefill",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-19T16:23:56Z",
-          "url": "https://arxiv.org/abs/2608.19075",
-          "pdfUrl": "https://arxiv.org/pdf/2608.19075v1"
-        },
-        {
-          "id": "arxiv-2608.18779",
-          "title": "SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation",
-          "authors": [
-            "Jiandong Ding",
-            "Huijie Qin",
-            "Tiandeng Wu",
-            "Yi Cao"
-          ],
-          "summary": "Semantic-ID mappings are reusable interfaces between item tokenizers and generative recommenders, yet released mappings rarely state whether they are coherent, what structure they expose, how generated paths resolve, or what must be revalidated after a refresh. SIDScope is a source-traced diagnostic resource for these decisions. It normalizes item-to-code artifacts, verifies provenance and joins, profiles mapping structure, compares paired revisions, and accounts for path-to-item outcomes in generated traces. Across nine source-traced tokenizer exports from seven families on Amazon and Yelp data - eight executable routes plus one auditable snapshot - SIDScope reveals that interface health is multi-signal rather than scalar. Its central finding is mechanism-conditional: prefix alignment strongly tracks held-out candidate exposure when retrieval consumes SID prefixes, then weakens as scoring becomes prefix-independent. Trained trace accounting exposes a second hidden gap: a valid target path can survive without uniquely retrieving the target item by 1.2-3.0 percentage points. A refresh case establishes a third: repairing the mapping does not by itself restore an inherited generator; model reuse requires a separate handoff check. The package provides frozen evidence summaries, conformance reports, trace labels, table builders, and CPU-only verifiers. It supports decisions about artifact readiness, interface risks, and revalidation before model reuse.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, alignment。Semantic-ID mappings are reusable interfaces between item tokenizers and generative recommenders, yet released mappings rarely sta...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.IR",
-            "alignment",
-            "generative-recommendation",
-            "recommendation",
-            "recommender",
-            "retrieval"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-19T10:35:12Z",
-          "url": "https://arxiv.org/abs/2608.18779",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18779v1"
-        },
-        {
-          "id": "arxiv-2608.18733",
-          "title": "Flama: a Python framework for development and deployment of production-ready APIs, machine learning, and LLM services",
-          "authors": [
-            "José A. Perdiguero López",
-            "Miguel A. Durán-Olivencia"
-          ],
-          "summary": "We present Flama, an open-source Python framework for developing and deploying production-ready web APIs, machine learning services, and large-language-model (LLM) applications. Built on the Asynchronous Server Gateway Interface (ASGI), Flama offers a type-driven, async-first programming model that unifies REST API development, predictive model serving, and generative AI inference in one architecture. It is organised around seven subsystems: a component-based dependency injection system resolving handler parameters from type annotations at startup; a pluggable schema layer supporting Pydantic, Marshmallow and Typesystem behind a single adapter; an automatic CRUD generator turning a SQLAlchemy table and a schema class into REST endpoints backed by the Repository and Unit of Work patterns; a portable binary format (.flm) packaging models from scikit-learn, TensorFlow, PyTorch and Hugging Face Transformers with their metadata for zero-code deployment; a multi-backend LLM server running vLLM (Linux/CUDA) or MLX (Apple Silicon) and exposing four wire protocols (OpenAI, Anthropic, Ollama, and a native streaming dialect) through a shared codec; a Rust-accelerated core compiled via Maturin for routing, JSON encoding, compression and parsing; and a Model Context Protocol module turning any application into an MCP server over JSON-RPC 2.0. Built-in capabilities include JWT authentication, two pagination strategies, background tasks in threads or processes, WebSocket endpoints, Server-Sent Event and NDJSON streaming, OpenAPI 3.2.0 generation from handler signatures, and a command-line interface for running applications and for serving, packaging and inspecting models. We describe the architecture, present the programming model through worked examples, and compare Flama with existing frameworks, model serving platforms and LLM inference engines.",
-          "reason": "近 30 天；公司信号：Anthropic, Apple, NVIDIA；关键词：anthropic, apple, nvidia。We present Flama, an open-source Python framework for developing and deploying production-ready web APIs, machine learning service...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "anthropic",
-            "apple",
-            "nvidia",
-            "openai",
-            "cs.SE",
-            "inference",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Anthropic/Apple/arXiv",
-          "publishedAt": "2026-08-19T09:37:00Z",
-          "url": "https://arxiv.org/abs/2608.18733",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18733v1"
-        },
-        {
-          "id": "arxiv-2608.18656",
-          "title": "FlashAttention for Scalable Vector Architectures",
-          "authors": [
-            "Sonia Rani Gupta",
-            "Nikela Papadopoulou",
-            "Miquel Pericàs"
-          ],
-          "summary": "Inference with transformer models on CPUs is increasingly important, especially for Small Language Models (SLMs), where vector architectures are emerging as a promising execution substrate. The attention module is a major bottleneck due to high memory bandwidth requirements; FlashAttention mitigates this by fusing operations to improve data locality and reduce intermediate memory traffic. In this paper, we present FlashAttention-V, a blocked FlashAttention for scalable vector architectures that adapts efficiently from short to very long vectors by exploiting parallelism across attention heads, inter-head packing to enable efficient utilization of vector lengths beyond the head dimension, and improving vector register utilization and memory access locality. We integrate FlashAttention-V into ggml within llama.cpp and evaluate it on TinyLlama, Llama 3.2, Qwen2.5, and Pythia-410M using gem5 and a Banana Pi BPI-F3. On the Banana Pi BPI-F3, we confirm that loop reordering and loop unrolling across attention heads are effective optimization principles, scaling performance gains with larger models and most pronounced with short contexts and during decoding. Simulation-based analysis shows that FlashAttention-V achieves 22x-42x speedup over scalar FlashAttention at 512-bit VL in prefill, with an additional 2x-2.5x gain scaling to 64 lanes and 4096-bit VL. During decode, FlashAttention-V achieves 8x-11x speedup using 512-bit vector lengths over scalar FlashAttention, with performance showing diminishing sensitivity to vector width and lane count due to single-token, memory-bound execution. We further identify structural bottlenecks in Q8_0 quantized linear layers that limit arithmetic amortization under long-vector execution, consistent across RVV and Arm SVE, indicating that current quantization formats pose a fundamental challenge to long-vector scalability.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, efficient。Inference with transformer models on CPUs is increasingly important, especially for Small Language Models (SLMs), where vector arc...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.LG",
-            "efficient",
-            "inference",
-            "prefill",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-19T08:02:17Z",
-          "url": "https://arxiv.org/abs/2608.18656",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18656v1"
-        },
-        {
-          "id": "arxiv-2608.18637",
-          "title": "PILOT Technical Report",
-          "authors": [
-            "Jiuning Lin",
-            "Ruiquan Lan",
-            "Xiaodong Zhu",
-            "Bin Zhang",
-            "Chengyu Lai",
-            "Chuxin Chen",
-            "Dimin Wang",
-            "Hongtao Cheng",
-            "Jialin Zhu",
-            "Lingqing Zhang",
-            "Shuai Zhong",
-            "Tao Wang",
-            "Weipeng Huang",
-            "Yinjiang Cai",
-            "Yinnan Song",
-            "Yuan Liu",
-            "Zhibo Xiao",
-            "Zhixin Ma",
-            "Zihong Huang"
-          ],
-          "summary": "Existing agentic approaches for recommendation system optimization remain fundamentally reactive: they adjust parameters in response to observed metric changes but lack the ability to proactively design controlled experiments, personalize strategies at the user-segment level, or accumulate reusable experimental methodology across tasks. We present PILOT (Proactive Insight Learner for Online Tree-Experiments), an LLM-agent framework that organizes three roles within a constrained control loop where deterministic services enforce all safety, statistical, and permission boundaries: (1) an Experiment Manager that drives the full experiment lifecycle -- task intake, observation governance, anomaly recovery, and postmortem -- by selecting only from a rule-generated legal-command envelope; (2) a Search Planner that proposes candidate decision trees for user-segment-level personalization, invoked only when the Manager requests planning; and (3) a Memory Curator that asynchronously distills experiment outcomes into strategy-level domain knowledge and provenance-tracked methodology, failure-isolated from the main loop. The Manager makes the agent proactive, the Planner enables population-level personalization beyond global tuning, and the Curator turns every completed task into a learning opportunity for the next. Deployed on Taobao's platform with 5 experimental buckets, PILOT is compared against ROAM(Reactive Optimization with Agent-driven Moves), a free-exploration agent without lifecycle governance or structured hypothesis testing. PILOT achieves up to +1.40% IPV, +1.60% Core IPV, +0.96% transaction count, and +1.50% transaction amount, improving over ROAM's best results (+1.00% IPV, +0.90% Core IPV, +0.60% transaction count, +1.13% transaction amount) while raising search efficiency from 53.3% to 93.3% (+40 pp), with no human intervention throughout the experimental cycle.",
-          "reason": "近 30 天；公司信号：Alibaba；推荐/排序/广告方向；关键词：alibaba, cs.IR, deployed。Existing agentic approaches for recommendation system optimization remain fundamentally reactive: they adjust parameters in respon...",
-          "area": "推荐算法",
-          "tags": [
-            "alibaba",
-            "cs.IR",
-            "deployed",
-            "llm",
-            "lora",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "Alibaba/arXiv",
-          "publishedAt": "2026-08-19T07:35:10Z",
-          "url": "https://arxiv.org/abs/2608.18637",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18637v1"
-        },
-        {
-          "id": "arxiv-2608.18531",
-          "title": "Pairwise Ranking Outperforms Single-Action RL for Offline Explanation Selection: A Practical Lesson",
-          "authors": [
-            "Tanay Chowdhury",
-            "Saeideh Shahrokh Esfahani"
-          ],
-          "summary": "Industrial explainable-recommendation systems built on LLMs incur a substantial serving cost: each request triggers an LLM generation, with latency in the hundreds of milliseconds and cost that scales linearly with traffic. We separate generation from selection: explanations are produced ahead of time as a frozen candidate pool (six prompt styles, two commodity LLMs), and a small CPU-resident selector picks one at request time. The stack needs no GPU and returns in under 100 ms. Our primary benchmark is a 2,958-pair XRec Google Local subset, evaluating six offline-pool selectors (LambdaRank, PPO, GRPO, DPO, teacher-student distillation) and three KG-path selectors (random walks, edge-disjoint enumeration, MMR-reranked paths). A 300-pair MovieLens-1M split with Claude-Sonnet-4.5 references serves as an internal cross-dataset check, since no public benchmark exists for this setting. All variants use the same BERTScore-F1 protocol as XRec and G-Refer, averaged across five seeds. LambdaRank reaches F1 = 0.500 on Google Local, exceeding both G-Refer and XRec, and F1 = 0.329 on the MovieLens-1M check. With seed variance below 0.003 F1, the ordering is reliable: pairwise learning-to-rank outperforms single-action RL (PPO, GRPO, DPO), which use only one labelled candidate per rollout, leaving K-1 labels unused. The KG-path family targets a different objective: all three variants reach USR = 1.000 on Google Local and 0.997-1.000 on MovieLens-1M, since per-request path grounding yields a unique output per query, avoiding template-collapse failures affecting cached-LLM outputs. A generator-pool study comparing Claude 3 Haiku and Claude Haiku 4.5 shows small F1 shifts (0.001-0.006) while preserving selector ranking: selector and generator can be evaluated independently, though absolute F1 depends on the generator. End-to-end build cost is near $15 on commodity hardware.",
-          "reason": "近 30 天；公司信号：Anthropic, Google；推荐/排序/广告方向；关键词：anthropic, google, cs.AI。Industrial explainable-recommendation systems built on LLMs incur a substantial serving cost: each request triggers an LLM generat...",
-          "area": "推荐算法",
-          "tags": [
-            "anthropic",
-            "google",
-            "cs.AI",
-            "dataset",
-            "industrial",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Anthropic/Google/arXiv",
-          "publishedAt": "2026-08-19T04:29:04Z",
-          "url": "https://arxiv.org/abs/2608.18531",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18531v1"
-        },
-        {
-          "id": "arxiv-2608.18469",
-          "title": "ERASE: EaRly bAckpropagation SchEdule for Faster Training of Modern Recommendation Systems",
-          "authors": [
-            "Ergan Shang",
-            "Flavio Sales Truzzi"
-          ],
-          "summary": "Lightweight proxy models enable rapid experimentation without repeatedly training frontier-scale systems, but their small kernels often leave modern accelerators underutilized. Conventional training compounds this inefficiency by scheduling the forward and backward passes as disjoint phases, so spare capacity in one cannot be filled by work from the other. We reinterpret the detachment mechanism of Forward-Forward (FF) as a scheduling primitive: given a local objective, detaching a block's output removes downstream gradient dependencies, making its backward pass ready when its forward pass finishes. ERASE launches each detached subgraph's backward pass early on a separate CUDA stream, overlapping it with subsequent forward work. Execution trace on a lightweight transformer demonstrates this overlap and its limit: a kernel that saturates the device leaves no capacity for concurrency. On a large-scale click-through-rate model, detaching six dense subarchitectures improves training throughput by up to $9.51\\%$ while keeping normalized entropy close to the baseline.",
-          "reason": "近 30 天；公司信号：NVIDIA；推荐/排序/广告方向；关键词：nvidia, cs.LG, click-through。Lightweight proxy models enable rapid experimentation without repeatedly training frontier-scale systems, but their small kernels...",
-          "area": "推荐算法",
-          "tags": [
-            "nvidia",
-            "cs.LG",
-            "click-through",
-            "recommendation",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-08-19T02:51:08Z",
-          "url": "https://arxiv.org/abs/2608.18469",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18469v1"
-        },
-        {
-          "id": "arxiv-2608.18352",
-          "title": "AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence",
-          "authors": [
-            "Stephanie T. Wang",
-            "Jeffrey Gleason",
-            "Yakov Bart",
-            "Christo Wilson",
-            "Danaé Metaxa"
-          ],
-          "summary": "The integration of generative AI into web search delivers synthesized answers to user queries, changing how people navigate and assess information, while raising concerns about the downstream impacts on publishers who supply the underlying content. We conduct a preregistered field experiment (N=1,100) on Google Search, the dominant online search platform, to estimate the causal effects of AI Overviews and AI Mode on user behavior, perceptions, and publisher traffic. We show that removing AI Overviews and AI Mode increases click-through rates to publishers, while an AI Mode-only experience reduces click-through rates and erodes user experience and trust in information found on Google. These findings show that integrating generative AI into web search reshapes online attention, with economic consequences for the online publishers that sustain both search platforms and the overall information ecosystem.",
-          "reason": "近 30 天；公司信号：Google；推荐/排序/广告方向；关键词：google, cs.IR, click-through。The integration of generative AI into web search delivers synthesized answers to user queries, changing how people navigate and as...",
-          "area": "推荐算法",
-          "tags": [
-            "google",
-            "cs.IR",
-            "click-through"
-          ],
-          "signal": 99,
-          "source": "Google/arXiv",
-          "publishedAt": "2026-08-18T22:08:10Z",
-          "url": "https://arxiv.org/abs/2608.18352",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18352v1"
-        },
-        {
-          "id": "arxiv-2608.18261",
-          "title": "Cacheable by Design? Training Mixture-of-Experts Routers for Locality Against the Edge Memory-Bandwidth Wall: A Pre-Registered Negative Result with a Systems Measurement Study",
-          "authors": [
-            "Shriniwas Ramesh Suram"
-          ],
-          "summary": "Serving a 235B-parameter Mixture-of-Experts (MoE) model on a single 8 GB GPU is bottlenecked not by compute but by memory bandwidth: decode must stream each token's active experts from whichever tier holds them, and on consumer hardware most experts sit on an SSD far slower than RAM. We quantify this bandwidth wall on Qwen3-235B (Q4_K_M, 134 GB): measured decode is 0.44 tok/s warm, matching a bytes-per-token / bandwidth model, while a batching scheme that should amortize one disk sweep instead collapses at batch 32 from paging thrash. We build llama-moe-trace, a zero-surgery router-telemetry tool, and measure routing on Qwen3-30B: adjacent-token expert reuse is 2.0x chance, 95% of traffic uses 52.5% of experts, and an LRU cache of 13.4% of experts serves 66% of requests. We then ask whether cacheability is trainable: we pre-register training of 137M MoE language models with auxiliary locality and domain router losses, under joint criteria on cache-miss reduction and perplexity. The mechanism works (misses down up to 60%; a 99% static-pin hit rate) but every configuration fails the pre-registered <=1% perplexity gate -- miss reduction and quality are tightly coupled. Concurrent StickyMoE reports the same loss as near-free on single-domain sub-25M models; on multi-domain 137M we find the tax real. Our contribution is this pre-registered, stricter-criterion, multi-domain evaluation plus edge-serving measurements. A 340M rung shows the tax does not shrink with scale (it rises slightly). We further show training-free cache-aware rerouting stacks with trained locality -- together ~80% miss reduction at <=3.4% perplexity at both sizes, far cheaper than either alone -- while domain-primed prefetching does not help. All code, traces, and the pre-registration are released.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AI, batching。Serving a 235B-parameter Mixture-of-Experts (MoE) model on a single 8 GB GPU is bottlenecked not by compute but by memory bandwidt...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.AI",
-            "batching",
-            "serving",
-            "slo"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-18T19:23:32Z",
-          "url": "https://arxiv.org/abs/2608.18261",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18261v1"
         }
       ]
     }
