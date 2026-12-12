@@ -1,7 +1,314 @@
 {
-  "generatedAt": "2026-12-11T19:14:40.446044+08:00",
+  "generatedAt": "2026-12-12T19:35:16.102714+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-12",
+      "generatedAt": "2026-12-12T19:35:16.102714+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.16214",
+          "title": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
+          "authors": [
+            "Yifei Liu",
+            "Junbin Pan",
+            "Juntong Wu",
+            "Junyi Chen",
+            "Haiyuan Zhao",
+            "Xiaoxu Chen",
+            "Weihang Chen"
+          ],
+          "summary": "Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statically bound parallel agents leave GPUs idle during LLM decision bubbles, and stateless accelerator pools trigger frequent engine restarts across heterogeneous serving configurations. Consequently, tuning a single deployment stretches into multi-day cycles with severely underutilized GPUs, failing to keep pace with rapid model and workload releases. We present FleetRSI, the first disaggregated RSI system that separates agent exploration from GPU execution to achieve two-sided scaling across both agent concurrency and GPU capacity. To scale orthogonal exploration without centralized dispatch bottlenecks, FleetRSI decouples trunk-level macro planning from snapshot-pinned local optimization, steering concurrent agents along distinct directions without disruptive mid-flight resynchronization. To overcome serial trunk verification, FleetRSI speculatively validates queued candidates along a gain-ranked, load-adaptive prefix chain, accelerating verified, monotonic trunk evolution without stalling the GPU pool. To prevent frequent engine restarts across mixed requests, FleetRSI models GPU groups as stateful entities -- bare GPUs or resident engines -- with affinity batching, maximizing warm engine reuse as cluster capacity scales. Evaluated on production LLM serving workloads scaling up to 128 agents and 64 GPUs, FleetRSI sustains up to 86% GPU pool occupancy, scales verified evaluation throughput by up to 55x, and reaches target serving throughput 1.58x faster than statically bound multi-agent RSI while outperforming stock SGLang by 35.9% within one hour.",
+          "reason": "近 30 天；关键词：cs.DC, batching, latency。Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "batching",
+            "latency",
+            "llm",
+            "lora",
+            "production",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T06:36:18Z",
+          "url": "https://arxiv.org/abs/2612.16214",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16214v1"
+        },
+        {
+          "id": "arxiv-2612.16206",
+          "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+          "authors": [
+            "Chaofan Ling",
+            "Xuebing Yu",
+            "Yingquan Wang",
+            "Entong Li",
+            "Shihao Zhang",
+            "Lina Lu",
+            "Rongzhao Zhang",
+            "Shiliang Fan",
+            "Cong Pan",
+            "Xianggen Cheng",
+            "Li Zeng"
+          ],
+          "summary": "Agentic LLM workloads send long multi-turn prompts with short outputs, so reusing the key-value (KV) cache of repeated prefixes is the main lever for reducing time-to-first-token (TTFT). Serving systems spread this cache over the accelerator memory of multiple data-parallel instances and a shared host-memory pool, yet use the aggregate capacity poorly: tiers keep duplicate copies, instances cannot see each other's caches, and eviction policies model prefix reuse only coarsely. We formulate multi-instance KV caching as maximizing reachable prefix reuse under a global memory budget. CoRE (Coordinated Residency Engine) manages each KV block as one globally shared logical object that every instance can reach, and reclaims duplicate copies first. APP (Adaptive Prefix Portfolio) evicts first the suffixes that context rewriting has made unusable, measures revisit gaps in interleaved requests rather than elapsed time alone, and switches online among three return-time models. On four agentic coding workloads served by vLLM with Mooncake, CoRE reduces mean TTFT by up to 38% with a host tier and 52% without one, and APP alone reduces it by up to 34%. In simulation, APP raises the contiguous-prefix hit rate by 6.4 points over LRU.",
+          "reason": "近 30 天；关键词：cs.DC, kv-cache, llm。Agentic LLM workloads send long multi-turn prompts with short outputs, so reusing the key-value (KV) cache of repeated prefixes is...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "kv-cache",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T06:26:35Z",
+          "url": "https://arxiv.org/abs/2612.16206",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16206v1"
+        },
+        {
+          "id": "arxiv-2612.16196",
+          "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+          "authors": [
+            "Qijing Li",
+            "Chiheng Lou",
+            "Wencong Lin",
+            "Hao Wang",
+            "Ying Zhang",
+            "Kaiqiang Xu",
+            "Kai Chen"
+          ],
+          "summary": "Agentic LLM workloads reuse long, growing contexts across many turns. Serving systems therefore cache KV tensors in a storage hierarchy of HBM, DRAM, and SSD, and overlap KV loading with prefill computation layer by layer. To decide which tier holds each KV, existing systems rely on reuse probability, keeping the KV most likely to be reused in the fastest tiers. We observe that under layerwise overlap, this criterion misses what causes GPU stalls: a lower-tier hit stalls the GPU only when loading falls behind computation, so the KV reused soonest may not need to reside in the fastest tier. We present BraidKV, which places KV by how fast each request must load it rather than how soon the KV will be reused. BraidKV splits each request's KV blocks across tiers so that their concurrent loading keeps pace with prefill. It predicts each request's loading-time budget from its tool call, chooses splits with minimal fast-tier occupancy, evicts the blocks that add the least stall under contention, and overlaps eviction with loading so that KV can be stored without replicas. Across two agentic workloads and three models, BraidKV reduces GPU stall time by up to 90.7% and improves mean TTFT by 1.1-5.9$\\times$ compared with state-of-the-art systems.",
+          "reason": "近 30 天；关键词：cs.DC, kv-cache, llm。Agentic LLM workloads reuse long, growing contexts across many turns. Serving systems therefore cache KV tensors in a storage hier...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "kv-cache",
+            "llm",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T06:16:11Z",
+          "url": "https://arxiv.org/abs/2612.16196",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16196v1"
+        },
+        {
+          "id": "arxiv-2612.16178",
+          "title": "Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs",
+          "authors": [
+            "Xiayang Jin",
+            "Yawen Wang",
+            "Francis Y. Yan"
+          ],
+          "summary": "Co-locating LLM workloads can improve GPU utilization by allowing a best-effort (background) workload to consume resources left idle by a latency-critical (primary) workload. Existing systems protect the primary workload from interference by isolating compute resources and memory capacity, but they control memory bandwidth only statically or indirectly. As a result, they cannot react to microsecond-scale bandwidth demand fluctuations within and across kernels, forcing conservative provisioning to meet service-level objectives (SLOs) and leaving GPU resources underutilized. We present Edro, a serving system for co-located LLM workloads that brings network congestion-control principles to GPU memory bandwidth management. At its core is a microsecond-scale memory bandwidth control mechanism with two key components: (1) a persistent on-GPU contention sensor that continuously issues small memory probes and signals contention when probe latency exceeds a contention threshold; and (2) a software memory gate injected into background kernels that immediately throttles background memory traffic upon contention detection. These components form an on-GPU feedback loop within each serving step, mitigating bandwidth contention at microsecond granularity. To accommodate load variations across serving steps, Edro also incorporates a host-side, SLO-aware resource allocation policy. For each step, this policy dynamically adjusts both the bandwidth contention threshold and the compute partition between workloads to satisfy the primary workload SLO while maximizing background throughput. Across three LLM co-location scenarios (decode with fine-tuning, prefill and decode, and multi-model inference), we demonstrate that Edro improves background throughput by up to 4.3$\\times$ over dynamic compute-partitioning baselines while consistently meeting the primary workload's SLO.",
+          "reason": "近 30 天；关键词：cs.DC, inference, latency。Co-locating LLM workloads can improve GPU utilization by allowing a best-effort (background) workload to consume resources left id...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "inference",
+            "latency",
+            "llm",
+            "prefill",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T05:59:31Z",
+          "url": "https://arxiv.org/abs/2612.16178",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16178v1"
+        },
+        {
+          "id": "arxiv-2612.16084",
+          "title": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving",
+          "authors": [
+            "Wei Xiong",
+            "Jie Zhang",
+            "Zitao Wang",
+            "Yang Tian",
+            "Weihang Ouyang"
+          ],
+          "summary": "When the expert weights of a mixture-of-experts (MoE) model exceed the combined capacity of CPU and GPU memory, uniformly lowering their precision can degrade model quality, while loading whole experts from SSD on demand can stall inference. The latter problem is particularly pronounced during prefill and concurrent decoding, when a single forward pass may activate more experts than memory can hold. We present APRO-MoE, an adaptive precision offloading system for local MoE inference. Its nested weight representation keeps an executable low-precision base for every expert in memory, so only precision upgrades require SSD reads, and only the missing refinement data are fetched. We design a policy that uses recent routing history to select experts for higher precision by accumulated gating weight and gives frequently invoked experts within that set priority on the GPU. Our CPU and GPU kernels operate on the nested representation, increasing parallelism for small batches and reusing reconstructed weights across tokens in larger batches. On Qwen3.5-122B-A10B and Qwen3.5-397B-A17B, APRO-MoE delivers $10.0$--$20.9\\times$ the request-level prefill throughput and $2.1$--$2.6\\times$ the single-request decode rate of the fastest evaluated SSD offloading baseline for each metric and setting. At 16 concurrent requests, its aggregate output throughput reaches $19.75\\times$ and $9.86\\times$ that of the fastest evaluated baseline on the two models, respectively. On MMLU and HellaSwag, APRO-MoE's scores are within 0.3 percentage points of the uniform high-precision baseline in our quality evaluation setting.",
+          "reason": "近 30 天；关键词：cs.LG, efficient, inference。When the expert weights of a mixture-of-experts (MoE) model exceed the combined capacity of CPU and GPU memory, uniformly lowering...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "efficient",
+            "inference",
+            "prefill",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T04:13:41Z",
+          "url": "https://arxiv.org/abs/2612.16084",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16084v1"
+        },
+        {
+          "id": "arxiv-2612.15982",
+          "title": "Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving",
+          "authors": [
+            "Youhe Jiang",
+            "Ziming Mao",
+            "Jiayi Nie",
+            "Zeyu Cao",
+            "Taiyi Wang",
+            "Haoran Wu",
+            "Hanzhang Shen",
+            "Rika Antonova",
+            "Robert Mullins",
+            "Yi Xu",
+            "Binhang Yuan",
+            "Fangcheng Fu",
+            "Aakanksha Chowdhery",
+            "Adnan Aziz",
+            "Ion Stoica",
+            "Eiko Yoneki"
+          ],
+          "summary": "Large language model (LLM) serving increasingly runs on cross-vendor clusters. Existing work focuses on optimizing the model deployment on these clusters to maximize LLM serving performance. However, existing clusters are rarely configured for the model and workload they serve, which makes it hard to maximize serving cost-efficiency even with an optimized model deployment. There are two investment paths to reconfigure an existing cross-vendor cluster: (i) adding or removing accelerator chips and (ii) upgrading or downgrading the interconnect links connecting existing accelerator chips. We characterize both paths on cross-vendor clusters, demonstrating how the benefit of each path varies across models and workloads and how the two paths interact. This motivates model- and workload-driven reconfiguration of existing cross-vendor clusters, jointly adjusting accelerator chips and interconnect links to maximize serving cost-efficiency, and informs the configuration of future cross-vendor clusters. We therefore introduce Refit, a cluster reconfiguration framework that takes a target model, its workload, an existing cross-vendor cluster, and an investment budget, and returns the reconfiguration that maximizes serving cost-efficiency. Refit prices both investment paths in one currency with a cost model, simulates each candidate reconfiguration, and selects the reconfiguration and its model deployment with a two-level scheduling algorithm. Across two models and three workloads on two cross-vendor clusters of NVIDIA and AMD GPUs, Refit improves serving cost-efficiency by 45% on average (up to 70%) over the optimized model deployment on the existing cross-vendor cluster, by 12% on average (up to 38%) over adjusting accelerator chips alone, and by 34% on average (up to 64%) over adjusting interconnect links alone.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, efficient。Large language model (LLM) serving increasingly runs on cross-vendor clusters. Existing work focuses on optimizing the model deplo...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "efficient",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-10T01:47:31Z",
+          "url": "https://arxiv.org/abs/2612.15982",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15982v1"
+        },
+        {
+          "id": "arxiv-2612.15818",
+          "title": "Healing Unlocks Deep Cross-Layer KV Cache Compression",
+          "authors": [
+            "Denys Ruban",
+            "Sukhbinder Singh",
+            "Román Orús"
+          ],
+          "summary": "Key-value (KV) caching allows an autoregressive language model to generate tokens without recomputing its context, but the cache grows linearly with sequence length, so that GPU memory becomes the bottleneck. Existing compression methods rely on token eviction, quantization, system-level paging, or low-rank and cross-layer sharing, but those that share a compact representation across layers have so far been reported only up to 20x compression (without token eviction). Here we overcome this limit by storing a single compact latent vector per token for each block of 16 consecutive layers. Lightweight linear encoders and decoders map each block's keys and values into this shared latent space and reconstruct individual layers on the fly, so that the full cache is never materialized during inference. These maps are trained offline, once per model, by healing, that is, by distilling the output logits and hidden states obtained with the exact cache while the model weights are kept frozen. On LongBench, three models retain 97.7% of their average score at 27x compression and 96.9% at 47x. Llama-3.1-8B and Mistral-7B keep at least as much of their score at 47x as the strongest prior method reports at 20x, and Qwen2.5-7B does so at 27x with a longer healing recipe. With a cheap per-context correction, a long-context model answers retrieval queries over one and two million tokens with no measurable loss. However, generation is 1.6 to 2.3 times slower, and multi-document search loses 3 to 14 points of accuracy at 30x compression and above.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, inference。Key-value (KV) caching allows an autoregressive language model to generate tokens without recomputing its context, but the cache g...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.LG",
+            "inference",
+            "kv-cache",
+            "quantization",
+            "retrieval",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-09T21:39:46Z",
+          "url": "https://arxiv.org/abs/2612.15818",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15818v1"
+        },
+        {
+          "id": "arxiv-2612.15798",
+          "title": "Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters",
+          "authors": [
+            "Haoran Wu",
+            "Can Xiao",
+            "Hanzhang Shen",
+            "Keran Zheng",
+            "Youhe Jiang",
+            "Zeyu Cao",
+            "Kevin Wong",
+            "Cheuk Hang Lau",
+            "Zhiwen Mo",
+            "Yu Gao",
+            "Songqi Wang",
+            "Jiayi Nie",
+            "Jianyi Cheng",
+            "Robert Mullins",
+            "Ilia Shumailov",
+            "Aaron Zhao"
+          ],
+          "summary": "Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. Few studies, however, examine how these accelerators perform in large, interconnected serving systems. We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators. QuettaSim extrapolates from a small set of kernel-level measurements to predict end-to-end latency, throughput, power, and cost for realistic multi-turn workloads. It explores parallelization strategies, hierarchical KV caching, PD/AF/PDAF disaggregation, and speculative decoding. We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. We then use published specifications to simulate more than 100 types of commercially available and emerging accelerators. Our simulations identify a performance limit for clusters built from a single hardware type today, which we call the homogeneity wall. Heterogeneous deployments can surpass this limit by assigning different devices to the serving stages they execute most efficiently.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, inference。Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "inference",
+            "latency",
+            "llm",
+            "production",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T21:15:46Z",
+          "url": "https://arxiv.org/abs/2612.15798",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15798v1"
+        },
+        {
+          "id": "arxiv-2612.15731",
+          "title": "HeteroLLM: Efficient Deployment Framework for Fine-grained Disaggregated LLM Inference",
+          "authors": [
+            "Zifan He",
+            "Rui Ma",
+            "Yang Wang",
+            "David Sun",
+            "Jason Cong"
+          ],
+          "summary": "Long-context techniques in agentic LLM workloads, such as sparse attention, retrieval-augmented generation (RAG), and recurrent models, introduce computational heterogeneity across fine-grained sub-computations, while emerging systems pair dense, compute-centric hardware (e.g., GPUs) with dataflow, SRAM-centric hardware (e.g., FPGAs). This motivates fine-grained disaggregated inference beyond the prefill-decode separation. Prior work demonstrates its potential, but relies on manual deployment that requires a significant amount of device-specific code, making it challenging to integrate into LLM serving frameworks and limiting it to specific heterogeneous systems. We present HeteroLLM, a framework that automates this deployment with (1) a Memory Processing Pipeline (MPP) programming abstraction for development with a Pythonic interface for deployment, (2) a modeling- and profiling-guided explorer that finds the optimal mapping while reducing unnecessary development, and (3) a unified runtime that dynamically schedules across devices. Compared to manual deployment, HeteroLLM requires $3.5\\sim 63\\times$ fewer lines of code while maintaining or improving the performance. It generalizes across three levels of integration, achieving up to $1.66\\times$ speedup and $1.17\\sim2.70\\times$ energy reduction over GPU-centric baselines on a PCIe-connected GPU-FPGA system, up to $2.5\\times$ speedup on Ethernet-connected AWS G6E + F2 instances, and up to $1.14\\times$ speedup on the AWS Trainium heterogeneous ASIC.",
+          "reason": "近 30 天；公司信号：Amazon；关键词：amazon, cs.DC, efficient。Long-context techniques in agentic LLM workloads, such as sparse attention, retrieval-augmented generation (RAG), and recurrent mo...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "amazon",
+            "cs.DC",
+            "efficient",
+            "energy",
+            "inference",
+            "llm",
+            "prefill"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-12-09T19:44:45Z",
+          "url": "https://arxiv.org/abs/2612.15731",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15731v1"
+        },
+        {
+          "id": "arxiv-2612.16581",
+          "title": "CDO: Conditioning Deformation Operators for Adaptive Multi-Task Trajectory Generation",
+          "authors": [
+            "Yubo Dong",
+            "Ziqin Xiong",
+            "Jianan Li",
+            "Penghui Yang",
+            "Liansheng Wang",
+            "Bin Zhao",
+            "Peng Dong",
+            "Zhigang Wang"
+          ],
+          "summary": "Multi-task trajectory generation is a fundamental challenge in robotics, as real-world robots must execute complex sequences of behaviors such as exploration, navigation, and dynamic obstacle avoidance. Yet the offline data available for this are mostly disjoint single-task fragments that lack any multi-task switching annotations, and exhaustively collecting datasets that cover the random combinations of tasks is impractical. Existing approaches infer the task and then switch among specialized policies or feed an inferred task token to a multi-task policy, thus depending on task labels and treating tasks as mutually exclusive. We instead make the network itself learn to adapt across tasks, without task-label supervision and without producing a task token to feed a downstream generator. We cast multi-task trajectory generation as conditioning deformation, continuously reshaping the geometry of the conditioning signal through a learned operator, so that adaptive behavior emerges from a single shared trajectory decoder without task labels, task tokens, or an external switching controller. A selective, ambiguity-gated modulation further lets the policy commit to a single behavior when the context is unambiguous and blend behaviors in transitional regions, yielding cross-task continuity such as goal-preserving dynamic avoidance. Across extensive simulation and real-robot experiments, our method outperforms various strong baselines while achieving transfer to physical robots without test-time tuning.",
+          "reason": "近 30 天；关键词：cs.RO, dataset, lora。Multi-task trajectory generation is a fundamental challenge in robotics, as real-world robots must execute complex sequences of be...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.RO",
+            "dataset",
+            "lora",
+            "serving"
+          ],
+          "signal": 98,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T11:39:09Z",
+          "url": "https://arxiv.org/abs/2612.16581",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16581v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "generatedAt": "2026-12-11T19:14:40.446044+08:00",
@@ -21670,126 +21977,6 @@
       "generatedAt": "2026-08-24T06:10:18.368091+08:00",
       "source": "curated industry radar + arXiv API",
       "papers": []
-    },
-    {
-      "date": "2026-08-23",
-      "generatedAt": "2026-08-23T06:10:43.191384+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.20290",
-          "title": "Phantom Gains: Auditing Self-Improvement Against a Measured Null",
-          "authors": [
-            "Cheng Xu",
-            "Nan Yan",
-            "Liming Chen",
-            "M-Tahar Kechadi"
-          ],
-          "summary": "Whether a language model has improved itself is increasingly judged not by mean accuracy but by which individual problems it gains and loses. Tracking these transitions means differencing two noisy estimates, leaving them vulnerable to measurement artifacts. Auditing three rounds of rank-$32$ LoRA self-training on Qwen3-8B against a frozen control pushed through the identical pipeline, we identify seven measurement failures, each of which inverts a reported finding when its control is absent. Several are standard practice. A ledger built on a single greedy decode manufactures capability changes on an untrained model, largely an artifact of inference batching; the expansion statistic separating acquisition from sharpening assigns that same model a rate of $0.280$. The natural threshold repair does not survive replication: estimated across the frozen comparisons such a design already contains, its null stays non-zero. We replace it with a per-problem exact test against a pooled baseline under false-discovery-rate control, which detects nothing on any held-out replicate and is unchanged under the multiple-testing rule, error rate and pool size. Applied to a ladder of arms matched in stream, volume and evaluation, the audit finds that external distillation improves problems the base model rarely reaches while three forms of self-training do not; a regression rejects this asymmetry as a by-product of distillation's larger overall gain ($p < 10^{-8}$). On the far smaller set of problems the base model never reaches, the evidence is inconclusive, while self-training corrupts problems solved at baseline at rates well above the measured floor. Transition-level auditing therefore requires a separately measured null for every statistic it reports: nulls that cost no new experiments, built from baseline replicates a multi-arm study already owns, though not from as few as most possess.",
-          "reason": "近 30 天；关键词：cs.AI, batching, inference。Whether a language model has improved itself is increasingly judged not by mean accuracy but by which individual problems it gains...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "batching",
-            "inference",
-            "lora"
-          ],
-          "signal": 98,
-          "source": "arXiv",
-          "publishedAt": "2026-08-20T17:30:14Z",
-          "url": "https://arxiv.org/abs/2608.20290",
-          "pdfUrl": "https://arxiv.org/pdf/2608.20290v1"
-        },
-        {
-          "id": "arxiv-2608.18279",
-          "title": "A Comprehensive Review of Large Language Models for Nanophotonics: From Surrogate Modeling to Autonomous Design",
-          "authors": [
-            "Huanshu Zhang",
-            "Kegeng Tang",
-            "Lei Kang",
-            "Sawyer D. Campbell",
-            "Zihao Wang",
-            "Douglas H. Werner"
-          ],
-          "summary": "Metasurfaces have revolutionized the development of photonic devices by enabling unprecedented precision in light manipulation. However, their design processes are often constrained by computationally expensive simulations and complex high-dimensional design spaces. Although deep learning has accelerated the design process by serving as a surrogate model, it remains constrained by task-specific architectures and lacks universal reasoning capabilities. This review surveys how Large Language Models (LLMs) are adding semantic interfaces, code generation, and tool orchestration to established numerical nanophotonic workflows. We first outline the development from classical neural networks to transformer-based models and their applications in nanophotonic design. We then review the emergence of LLM-related methods in nanophotonics and organize them into two operational modes: surrogate models that treat structure-spectrum mapping as a language task, and agentic systems that have been demonstrated to generate code, orchestrate selected simulation steps, and support closed-loop optimization. Furthermore, to identify future cross-disciplinary opportunities, we briefly explore applications of LLMs in research fields such as materials science and wireless communications. This review concludes by looking ahead to the next generation of multimodal foundation models with physical perception capabilities. In this vision, artificial intelligence is evolving from passive tools into active collaborators, participating in autonomous scientific discovery.",
-          "reason": "近 30 天；关键词：physics.optics, llm, multimodal。Metasurfaces have revolutionized the development of photonic devices by enabling unprecedented precision in light manipulation. Ho...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "physics.optics",
-            "llm",
-            "multimodal",
-            "serving"
-          ],
-          "signal": 97,
-          "source": "arXiv",
-          "publishedAt": "2026-08-18T19:57:16Z",
-          "url": "https://arxiv.org/abs/2608.18279",
-          "pdfUrl": "https://arxiv.org/pdf/2608.18279v1"
-        },
-        {
-          "id": "arxiv-2608.20210",
-          "title": "Daedalus-150M: A Convolution-Attention Hybrid Designed for CPU Inference",
-          "authors": [
-            "Christos Koutsiaris"
-          ],
-          "summary": "Small language models are usually built like large ones and then squeezed onto a CPU afterwards. We did the opposite: we fixed the target first, one user, one token at a time, 4-bit weights, ordinary CPU, and chose the architecture to suit it. The result keeps full attention in only 6 of its 18 blocks. The other 12 use short convolutions whose memory is two timesteps wide no matter how long the conversation gets, so two thirds of the network never re-reads a growing cache. Trained from scratch on 59.9B tokens, the model scores 47.31 on a five-task benchmark against a bar of 42.20 that was fixed before training began. It beats GPT-2 124M, Pythia-160M, OPT-125M and GPT-neo-125M, all trained on three to six times more data, and exceeds MobileLLM-125M's published score despite that model seeing a trillion tokens. Validation bits-per-byte is 0.8685. To check the architecture rather than the training recipe, we trained a conventional all-attention model of the same size on the same data, and wrote down the winning condition before scoring either. The hybrid won the chosen quality metric by 0.81%, matched it on downstream tasks, produced a 6.3% smaller 4-bit file, and decoded 1.76x faster at 2048 tokens of context, 2.08x against an external model of similar size. In every measurement the speed advantage is near zero at an empty context and grows with length, which is what the mechanism predicts and what a merely leaner model would not show. A simple bandwidth calculation predicts only 1.17x, so memory volume alone does not explain the gap. We also report what did not work: an unmitigated 4-bit quality cost, roughly half the convolution channels ending up inert and impossible to remove, and a vocabulary larger than this model size warrants.",
-          "reason": "近 30 天；关键词：cs.IR, inference, llm。Small language models are usually built like large ones and then squeezed onto a CPU afterwards. We did the opposite: we fixed the...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "inference",
-            "llm"
-          ],
-          "signal": 86,
-          "source": "arXiv",
-          "publishedAt": "2026-08-20T16:09:43Z",
-          "url": "https://arxiv.org/abs/2608.20210",
-          "pdfUrl": "https://arxiv.org/pdf/2608.20210v1"
-        },
-        {
-          "id": "arxiv-2608.20186",
-          "title": "Decoding silent reading from non-invasive EEG",
-          "authors": [
-            "Ingo Marquardt",
-            "Anthilia Alchanat",
-            "Priyanka Jain"
-          ],
-          "summary": "Non-invasive decoding of inner speech faces a fundamental data problem: a corpus pairing brain activity with a person's spontaneous inner monologue cannot be collected, and the available proxy paradigms (cued repetitive and retrospectively reported generative inner speech) are slow to acquire, poorly time-locked, and subject compliance is unverifiable. We therefore treat silent reading as a scalable proxy task and ask how much lexical and semantic information a contrastive decoder can extract from it. We report an open-vocabulary analysis of approximately 240,000 word presentations recorded from a single densely-sampled participant across 393 runs (ca. 49 h) of 19-channel dry-electrode EEG. Words from continuous narrative text were presented in rapid serial visual presentation, with typography randomised on every trial to partially decorrelate word identity from low-level visual form. A convolutional EEG encoder, optionally followed by a causal transformer, was trained with a CLIP-style contrastive objective to align short EEG windows with hidden-state embeddings of the presented word taken from a large language model. Decoding, evaluated as word-grouped top-10 retrieval against permutation baselines, was reliably above chance, extended to mid-frequency and rare words, and scaled log-linearly with training-data volume with no sign of saturation. Removing occipital and posterior-temporal electrodes reduced the word-level gain by roughly one third but left context tracking unchanged. Control analyses separate word-level decoding from narrative context tracking and from a non-neural positional prior introduced by the transformer's positional embedding. These results establish that open-vocabulary word-level information is recoverable from EEG during silent reading, and that decoding is data-limited rather than saturated.",
-          "reason": "近 30 天；关键词：cs.LG, retrieval, slo。Non-invasive decoding of inner speech faces a fundamental data problem: a corpus pairing brain activity with a person's spontaneou...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "retrieval",
-            "slo"
-          ],
-          "signal": 86,
-          "source": "arXiv",
-          "publishedAt": "2026-08-20T15:41:05Z",
-          "url": "https://arxiv.org/abs/2608.20186",
-          "pdfUrl": "https://arxiv.org/pdf/2608.20186v1"
-        },
-        {
-          "id": "arxiv-2608.17843",
-          "title": "Encoded but Not Actionable: Auditing the Decode-Generate-Steer Gap in Frozen LLMs for Geometric Constraints",
-          "authors": [
-            "Man Liang",
-            "Xinzhao Cheng",
-            "Faizan Wajid"
-          ],
-          "summary": "Large language models (LLMs) have demonstrated strong performance on structured reasoning tasks, but what they encode and whether it informs model behavior remain unclear. We investigate this question through geometric reasoning, using parametric CAD constraints as a controlled testbed for separating local pairwise relations from sketch-level constraint status. By probing the hidden states of six frozen decoder-only LLMs, we examine four properties: linear decodability, forced-choice generation, activation-level influence, and behavioral steerability. Pretraining substantially improves the decoding of local geometric relations, and this advantage persists after accounting for positional cues with shuffled-order controls. In contrast, sketch-level DOF status is already highly decodable from randomly initialized representations and improves only modestly with pretraining, indicating that much of its probe performance is available without learned weights. Further analyses show that decodable information is not always actionable. Generation often fails to express this information, and on the two intervention-tested backbones, activation-restoration effects at the patched entity position vanish while decodability persists across depth. Mean-difference steering also does not reliably control outputs. These results show that decodability, generation, activation-level influence, and steerability can diverge in the tested setting. The audit provides a controlled way to distinguish failures to encode geometric structure from failures to express or control encoded information.",
-          "reason": "近 30 天；关键词：cs.CL, llm。Large language models (LLMs) have demonstrated strong performance on structured reasoning tasks, but what they encode and whether...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "llm"
-          ],
-          "signal": 77,
-          "source": "arXiv",
-          "publishedAt": "2026-08-18T14:40:28Z",
-          "url": "https://arxiv.org/abs/2608.17843",
-          "pdfUrl": "https://arxiv.org/pdf/2608.17843v1"
-        }
-      ]
     }
   ]
 }
