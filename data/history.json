@@ -1,7 +1,258 @@
 {
-  "generatedAt": "2026-12-12T19:35:16.102714+08:00",
+  "generatedAt": "2026-12-13T17:20:48.815944+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-13",
+      "generatedAt": "2026-12-13T17:20:48.815944+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.16000",
+          "title": "SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse",
+          "authors": [
+            "Rocky Wang",
+            "Yuetao Jiang",
+            "Bin Liang",
+            "Zijie Zhou",
+            "Hao Yin",
+            "Junping Zhao"
+          ],
+          "summary": "Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) serving engines, making initialization a recurring performance bottleneck. Existing techniques accelerate initialization or offer reuse confined to specific configurations or resources. At the root of these limitations is an architectural mismatch: resources are tied to the lifetime of the engine, even though reconfiguration affect only a subset of them. We present SwiftReboot, a system for fast and flexible LLM serving engine restarts through fine-grained resource reuse. By virtualizing resource interfaces, SwiftReboot externalizes resource ownership, allowing resources to outlive individual engine processes. SwiftReboot manages resources independently according to their attribute-level dependencies, selectively reusing, repairing, and rebuilding them under reconfiguration. Through layered residency, SwiftReboot preserves data and live execution resources and reuses compilation and tuning results. A pre-initialized standby process further reduces host-side overhead during restart. Integrated with SGLang, SwiftReboot achieves up to 7.1-8.3$\\times$ restart speedup, and 6.8-8.3$\\times$ sooner first token response under reconfiguration compared with the best baseline, without compromising serving performance and correctness.",
+          "reason": "近 30 天；关键词：cs.DC, inference, llm。Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) ser...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "inference",
+            "llm",
+            "serving"
+          ],
+          "signal": 98,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T02:12:11Z",
+          "url": "https://arxiv.org/abs/2612.16000",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16000v1"
+        },
+        {
+          "id": "arxiv-2612.15846",
+          "title": "A Systematic Evaluation of Fine-Tuning Strategies for Selected Graph Foundation Models in Molecular Property Prediction",
+          "authors": [
+            "Linda Ungerboeck",
+            "Arindam Chowdhury",
+            "Massimiliano Lupo Pasini",
+            "Prasanna Balaprakash"
+          ],
+          "summary": "We present a systematic analysis of fine-tuning strategies for selected graph foundation models (GFMs) in molecular property prediction. Using HydraGNN GFM2024 as the primary controlled model, we compare four adaptation strategies--full fine-tuning, training from scratch, and two frozen-parameter variants--across diverse molecular domains and data regimes. We further conduct targeted validation experiments using the PaiNN-based HydraGNN GFM2026 and MACE-MP-0, including fresh-head adaptation, pretrained-decoder reuse, full fine-tuning, and LoRA. Our experiments reveal that transfer effectiveness depends strongly on the alignment between pretraining and downstream data distributions, as well as the downstream property, model architecture, adaptation strategy, and available training data. Within GFM2024, full fine-tuning generally provides the strongest performance and data-efficiency gains in well-aligned regimes, including optimized molecular structures and molecular-dynamics configurations, while providing more limited benefits for transition-state structures. However, the cross-model results show that these trends are not universal. GFM2024 performs best on the selected QM9 properties and atomization energy, whereas GFM2026 and MACE-MP-0 perform substantially better on MD17, and MACE-MP-0 performs best on Transition1x. These findings provide task-dependent guidance for selecting pretrained models and fine-tuning strategies for molecular property prediction.",
+          "reason": "近 30 天；关键词：physics.chem-ph, alignment, energy。We present a systematic analysis of fine-tuning strategies for selected graph foundation models (GFMs) in molecular property predi...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "physics.chem-ph",
+            "alignment",
+            "energy",
+            "lora"
+          ],
+          "signal": 96,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T22:14:37Z",
+          "url": "https://arxiv.org/abs/2612.15846",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15846v1"
+        },
+        {
+          "id": "arxiv-2401.09670",
+          "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+          "authors": [
+            "Yinmin Zhong",
+            "Shengyu Liu",
+            "Junda Chen",
+            "Jiaming Hu",
+            "Yibo Zhu",
+            "Xuanzhe Liu",
+            "Xin Jin",
+            "Hao Zhang"
+          ],
+          "summary": "Separates prefill and decode onto different GPU groups and optimizes placement under latency SLOs, improving goodput for LLM serving workloads with different prompt and output lengths.",
+          "reason": "LLM 推理经典轮换：prefill/decode disaggregation 是 2024 以后推理系统很重要的工程方向。",
+          "area": "LLM 推理优化",
+          "tags": [
+            "classic",
+            "prefill-decode",
+            "serving",
+            "goodput",
+            "latency-slo"
+          ],
+          "signal": 92,
+          "source": "arXiv/OSDI",
+          "publishedAt": "2024-01-17T18:59:53Z",
+          "url": "https://arxiv.org/abs/2401.09670",
+          "pdfUrl": "https://arxiv.org/pdf/2401.09670"
+        },
+        {
+          "id": "arxiv-2612.16644",
+          "title": "Implicit Orthogonal Routing in LoRA Merging",
+          "authors": [
+            "Gal Aharoni",
+            "Lior Wolf"
+          ],
+          "summary": "Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters requires storing every adapter and routing each request. Merging them into one static LoRA removes this overhead, yet existing mergers lose accuracy as more tasks are added. We analyze this interference and show how activation-space Gram merging resolves it by using input directions that every solo adapter ignores as implicit linear filters, while keeping its update inside their shared output space. From this analysis, we introduce SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses directly in that output space into one LoRA of any target rank. Across three language models and twelve tasks, SLR-Merge achieves state-of-the-art performance for static single-LoRA merging and outperforms data-free dynamic routing, while closely approaching separate per-task adapters at a fraction of their storage.",
+          "reason": "近 30 天；关键词：cs.LG, lora, serving。Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters re...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "lora",
+            "serving"
+          ],
+          "signal": 91,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T12:24:52Z",
+          "url": "https://arxiv.org/abs/2612.16644",
+          "pdfUrl": "https://arxiv.org/pdf/2612.16644v1"
+        },
+        {
+          "id": "arxiv-2612.17084",
+          "title": "Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",
+          "authors": [
+            "Curtis Siemens"
+          ],
+          "summary": "A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retraining, or with a retrieval pipeline outside the model. We evaluate Semantic Gravity Fields (SGF), a training-free replacement for the KV cache of an unmodified model. SGF keeps a fixed-size field that represents the whole history the model has read, not a window of recent tokens. Beside the field it writes the exact details it may need later to an orbital memory on disk, and brings them back into the model's context when a later turn needs them (orbital recall). On Gemma 4 E2B, a model of about 2B effective parameters trained to 128K tokens, SGF's resident state, what it holds in RAM and GPU memory, is about 19 MB at every length from 4K to 4M tokens. On the 13 RULER tasks SGF matches or beats full KV at five of six lengths up to the trained context, finishing at 87.1 against 72.5 at 128K, and keeps going: 86.3 at 1M, 80.7 at 2M and 82.4 at 4M, where a full-KV cache would need 25.8 GB. The decline from 128K to 4M is not distinguishable from zero. A streaming cache of the same size falls to 10.6 by 128K. At 2M the curve is within a point of the strongest published result, from a 9B model retrained on about 2T tokens. These are the highest scores we found at 1M and 2M for a method that does not train the model. At 4M it is the only full RULER result we found for a method that does not train the model. Two 20,000-turn conversations (8.4M and 9.2M tokens, two model families) run with flat memory, speed and hand-checked failure rate. In a four-year, 2M-token conversation with 424 questions about facts mentioned in passing, E2B answers 71% correctly with thinking on. Most of the remaining misses come from how the model uses what orbital recall gives it, so these scores should rise with larger models.",
+          "reason": "近 30 天；关键词：cs.CL, kv-cache, retrieval。A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retrai...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "kv-cache",
+            "retrieval"
+          ],
+          "signal": 90,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T16:52:27Z",
+          "url": "https://arxiv.org/abs/2612.17084",
+          "pdfUrl": "https://arxiv.org/pdf/2612.17084v1"
+        },
+        {
+          "id": "arxiv-2612.15928",
+          "title": "LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine",
+          "authors": [
+            "Guanxiong Luo",
+            "Qianjun Zheng",
+            "Tianchi Yu",
+            "Junqing Ma"
+          ],
+          "summary": "Below two bits per weight, distilled language models keep most of their knowledge but lose long-chain reasoning: a $1.30$ GB ternary Qwen3.5-4B retains $86\\%$ of the bf16 core score but only $29\\%$ of its AIME score. Looping layers adds computation without adding bits, yet strong looped models are pretrained as loops from scratch. We present LoopBit, which converts a dense checkpoint into a low-bit looped model by distillation, with no looped pretraining. Every pass reuses one shared ternary core, and each refinement pass adds its own 16-bit low-rank correction, initialized from the quantization error the previous pass leaves, so the loop learns to refine rather than repeat. Because all pass-specific parameters are 16-bit, reinforcement learning can then train the loop alone, leaving the ternary core, the one-pass model and the file size unchanged; we train it on rollouts decoded with LoopCD, which extrapolates the change a loop makes to the hidden state at no extra compute. On Qwen3.5-4B, the $1.42$ GB LoopBit model ($5.9\\times$ smaller than bf16) beats a $1.30$ GB unlooped ternary model trained on the same data by $1.9$ points on the thinking-mode core average and $3.8$ on AIME. Loop-only RL with LoopCD decoding then raises every benchmark average (core $+2.1$, AIME 2025/26 $+6.5$, agentic & reasoning $+7.0$, non-thinking core $+3.1$) with no significant loss on any benchmark, and widens the looped model's lead over its own single pass, which RL leaves unchanged, from $3.4$ to $4.8$ core and from $7.1$ to $11.5$ AIME points.",
+          "reason": "近 30 天；关键词：cs.LG, llm, quantization。Below two bits per weight, distilled language models keep most of their knowledge but lose long-chain reasoning: a $1.30$ GB terna...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "llm",
+            "quantization"
+          ],
+          "signal": 88,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T00:14:25Z",
+          "url": "https://arxiv.org/abs/2612.15928",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15928v1"
+        },
+        {
+          "id": "arxiv-2612.15224",
+          "title": "DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training",
+          "authors": [
+            "Zhixin Wang",
+            "Junwei Chen",
+            "Lantian Zhang",
+            "Hanning Wang",
+            "Zhaocheng Li",
+            "Yaling Liang",
+            "Shun Ye",
+            "Ruihang Zhang",
+            "Tianyi Zhou",
+            "Kang Yu",
+            "Xiaohe Hu",
+            "Siyuan Feng"
+          ],
+          "summary": "Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed training framework that jointly schedules communication and memory transfers across data, expert, and context parallelism. It combines FSDP2 with prefetched SM-free all-gather and low-SM multi-buffered reduce-scatter over a unified memory pool, pipelined and megakernel expert parallelism, dependency-aware asynchronous context parallelism, and contention-aware offloading with selective activation checkpointing. DModel configures parallelism layouts externally and routes custom kernels through a configurable dispatcher, keeping model definitions independent of backend optimizations. On Nex N3-266B, DModel achieves 97.7% weak scaling efficiency and 94.8% strong scaling efficiency from 256 to 1,024 GPUs. It scales models up to 744B parameters to 1M-token sequences on 256 GPUs while retaining 74.9% to 85.6% of their 8K throughput. On 256 to 1,024 GPUs, DModel delivers 2.13 to 2.14 times the throughput of TorchTitan and 2.58 to 2.64 times that of Megatron-LM on Nex N3-266B. In steady-state traces, it sustains 94.2% compute-stream utilization with only 0.79% exposed communication. DModel has powered the pretraining of Nex N3-30B and Nex N3-266B and the post-training of Nex N2.6.",
+          "reason": "近 30 天；关键词：cs.DC, multimodal, throughput。Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-t...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "multimodal",
+            "throughput"
+          ],
+          "signal": 88,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T16:13:15Z",
+          "url": "https://arxiv.org/abs/2612.15224",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15224v1"
+        },
+        {
+          "id": "arxiv-2612.15280",
+          "title": "What's in a Sign Token? Designing Motion Tokens for Multilingual Sign Language Generation",
+          "authors": [
+            "Alexandre Symeonidis-Herzig",
+            "Ozge Mercanoglu Sincan",
+            "Richard Bowden"
+          ],
+          "summary": "Token-based Sign Language Generation (SLG) translates text into discrete codes of 3D sign motion with a language model, so the tokens bound what it can sign. Detailed tokens keep the handshapes and facial expressions that carry meaning but are hard to predict from text, whereas coarse tokens are easy to predict but lose this detail. We argue that a good sign token is not the one that reconstructs motion best, but one a language model can predict from text. We present LaCRoS, whose tokens split into a coarse code, written by the language model and aligned with the words of the sentence, and two refining levels added by a small decoder. The alignment uses the input embeddings of the language model, so it needs no glosses or separate text encoder, and one model serves American, Chinese, and German Sign Language. With the same language model, 3D pose data, and back-translation models, LaCRoS outperforms prior tokenizers on How2Sign, CSL-Daily, and Phoenix-2014T, and participants of a user study judge its signing closer to the reference in 74% of comparisons. Ablations support our premise, as more refining levels improve reconstruction but lower generation. To our knowledge, we also present the first controlled scaling study of token-based SLG, where generation improves up to three billion parameters and pre-training on 1.55 million clips adds further gains.",
+          "reason": "近 30 天；关键词：cs.CV, alignment。Token-based Sign Language Generation (SLG) translates text into discrete codes of 3D sign motion with a language model, so the tok...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CV",
+            "alignment"
+          ],
+          "signal": 78,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T16:44:42Z",
+          "url": "https://arxiv.org/abs/2612.15280",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15280v1"
+        },
+        {
+          "id": "arxiv-2612.15170",
+          "title": "When Gates Block Context: Faint Visual Inputs in Multimodal Models",
+          "authors": [
+            "Boyuan Sun",
+            "Xin Liu",
+            "Bo-Wen Yin",
+            "Modi Jin",
+            "Derek Li",
+            "Bryan Dai",
+            "Chi Liu"
+          ],
+          "summary": "Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward zero raises its answer-loss gradient by up to twenty-three orders of magnitude, yet thirteen released multimodal checkpoints respond very differently. Some recover residual scale in the first block, while others stay near the normalization floor until a later context-mixing block. The value of the current-token gate organizes this split. A SiLU or linear gate closes as the input shrinks, blocks the historical context and amplifies the gradient, whereas a sigmoid gate stays half open and recovers at once, a pattern that holds across all four readout operators we test. Restoring the forward gate value removes up to twenty orders of magnitude of the amplification, against at most five for cutting its derivative. Because a visual feature enters the shared decoder at an image-dependent position, the same collapse also decides how the gradient returns to the visual connector and to the language decoder that reads it.",
+          "reason": "近 30 天；关键词：cs.AI, multimodal。Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward ze...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AI",
+            "multimodal"
+          ],
+          "signal": 78,
+          "source": "arXiv",
+          "publishedAt": "2026-12-09T15:38:54Z",
+          "url": "https://arxiv.org/abs/2612.15170",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15170v1"
+        },
+        {
+          "id": "arxiv-2612.15931",
+          "title": "How to Train a Frontier LLM-based ASR Model",
+          "authors": [
+            "Shiladitya Dutta",
+            "Zakaria Aldeneh",
+            "Shaoen Qin",
+            "Loren Lugosch",
+            "Zijin Gu",
+            "Tatiana Likhomanenko"
+          ],
+          "summary": "Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained large language model (LLM). These models' training stages mirror those of LLMs: pre-training, supervised fine-tuning (SFT), and reinforcement learning (RL). Yet progress in state-of-the-art (SoTA) ASR models is almost exclusively documented through technical reports that omit many training and ablation details, leaving it unclear which decisions drive frontier performance. To address this gap in the literature, we build one such system end to end: CTC pre-training of the acoustic encoder, SFT of an adapter and language model decoder, and RL post-training of the decoder with GRPO. At each stage, we ablate and sweep the design space, reporting which architecture and training choices improve or degrade word error rate. The resulting model achieves SoTA performance on English ASR among competing systems in the 1-billion-parameter class.",
+          "reason": "近 30 天；关键词：cs.CL, llm。Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained l...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "llm"
+          ],
+          "signal": 77,
+          "source": "arXiv",
+          "publishedAt": "2026-12-10T00:29:01Z",
+          "url": "https://arxiv.org/abs/2612.15931",
+          "pdfUrl": "https://arxiv.org/pdf/2612.15931v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-12",
       "generatedAt": "2026-12-12T19:35:16.102714+08:00",
@@ -21971,12 +22222,6 @@
           "pdfUrl": "https://arxiv.org/pdf/2608.20839v1"
         }
       ]
-    },
-    {
-      "date": "2026-08-24",
-      "generatedAt": "2026-08-24T06:10:18.368091+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": []
     }
   ]
 }
