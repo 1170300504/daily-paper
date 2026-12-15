@@ -1,250 +1,279 @@
 {
-  "generatedAt": "2026-12-13T17:20:48.815944+08:00",
+  "generatedAt": "2026-12-15T23:50:33.563949+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.16000",
-      "title": "SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse",
+      "id": "arxiv-2612.22935",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
       "authors": [
-        "Rocky Wang",
-        "Yuetao Jiang",
-        "Bin Liang",
-        "Zijie Zhou",
-        "Hao Yin",
-        "Junping Zhao"
+        "Nengneng Yu",
+        "Peiqing Chen",
+        "Yuchen You",
+        "Sixian Xiong",
+        "Yibo Zhao",
+        "Lin Yang",
+        "Zaoxing Liu"
       ],
-      "summary": "Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) serving engines, making initialization a recurring performance bottleneck. Existing techniques accelerate initialization or offer reuse confined to specific configurations or resources. At the root of these limitations is an architectural mismatch: resources are tied to the lifetime of the engine, even though reconfiguration affect only a subset of them. We present SwiftReboot, a system for fast and flexible LLM serving engine restarts through fine-grained resource reuse. By virtualizing resource interfaces, SwiftReboot externalizes resource ownership, allowing resources to outlive individual engine processes. SwiftReboot manages resources independently according to their attribute-level dependencies, selectively reusing, repairing, and rebuilding them under reconfiguration. Through layered residency, SwiftReboot preserves data and live execution resources and reuses compilation and tuning results. A pre-initialized standby process further reduces host-side overhead during restart. Integrated with SGLang, SwiftReboot achieves up to 7.1-8.3$\\times$ restart speedup, and 6.8-8.3$\\times$ sooner first token response under reconfiguration compared with the best baseline, without compromising serving performance and correctness.",
-      "reason": "近 30 天；关键词：cs.DC, inference, llm。Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) ser...",
+      "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. Decode throughput therefore peaks at an interior batch size that shrinks as contexts grow, and existing engines miss it: serial execution forfeits up to 6.35x decode throughput, and datacenter-style continuous batching loses up to 1.86x. We present BigRabbit, an offloaded MoE serving engine that keeps the batch right-sized throughout serving. BigRabbit rests on three ideas: (1) a performance model that predicts expert misses from only two workload parameters and provably has a unique optimal batch size; (2) an online learner that tracks this optimum, which we prove approximates an offline clairvoyant schedule without knowing future arrivals or output lengths; and (3) a CUDA virtual-memory pool that moves GPU memory between request state and the expert cache without copying, with surplus requests paused to host memory instead of recomputed. Across three consumer GPUs and MoE models from 35B to 320B parameters, BigRabbit averages 1.4% more decode time than an offline schedule that knows request lengths in advance, delivers up to 1.75x the decode throughput of Strata, the fastest open-source baseline, and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, batching。Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because thei...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.DC",
-        "inference",
-        "llm",
-        "serving"
-      ],
-      "signal": 98,
-      "source": "arXiv",
-      "publishedAt": "2026-12-10T02:12:11Z",
-      "url": "https://arxiv.org/abs/2612.16000",
-      "pdfUrl": "https://arxiv.org/pdf/2612.16000v1"
-    },
-    {
-      "id": "arxiv-2612.15846",
-      "title": "A Systematic Evaluation of Fine-Tuning Strategies for Selected Graph Foundation Models in Molecular Property Prediction",
-      "authors": [
-        "Linda Ungerboeck",
-        "Arindam Chowdhury",
-        "Massimiliano Lupo Pasini",
-        "Prasanna Balaprakash"
-      ],
-      "summary": "We present a systematic analysis of fine-tuning strategies for selected graph foundation models (GFMs) in molecular property prediction. Using HydraGNN GFM2024 as the primary controlled model, we compare four adaptation strategies--full fine-tuning, training from scratch, and two frozen-parameter variants--across diverse molecular domains and data regimes. We further conduct targeted validation experiments using the PaiNN-based HydraGNN GFM2026 and MACE-MP-0, including fresh-head adaptation, pretrained-decoder reuse, full fine-tuning, and LoRA. Our experiments reveal that transfer effectiveness depends strongly on the alignment between pretraining and downstream data distributions, as well as the downstream property, model architecture, adaptation strategy, and available training data. Within GFM2024, full fine-tuning generally provides the strongest performance and data-efficiency gains in well-aligned regimes, including optimized molecular structures and molecular-dynamics configurations, while providing more limited benefits for transition-state structures. However, the cross-model results show that these trends are not universal. GFM2024 performs best on the selected QM9 properties and atomization energy, whereas GFM2026 and MACE-MP-0 perform substantially better on MD17, and MACE-MP-0 performs best on Transition1x. These findings provide task-dependent guidance for selecting pretrained models and fine-tuning strategies for molecular property prediction.",
-      "reason": "近 30 天；关键词：physics.chem-ph, alignment, energy。We present a systematic analysis of fine-tuning strategies for selected graph foundation models (GFMs) in molecular property predi...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "physics.chem-ph",
-        "alignment",
-        "energy",
-        "lora"
-      ],
-      "signal": 96,
-      "source": "arXiv",
-      "publishedAt": "2026-12-09T22:14:37Z",
-      "url": "https://arxiv.org/abs/2612.15846",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15846v1"
-    },
-    {
-      "id": "arxiv-2401.09670",
-      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
-      "authors": [
-        "Yinmin Zhong",
-        "Shengyu Liu",
-        "Junda Chen",
-        "Jiaming Hu",
-        "Yibo Zhu",
-        "Xuanzhe Liu",
-        "Xin Jin",
-        "Hao Zhang"
-      ],
-      "summary": "Separates prefill and decode onto different GPU groups and optimizes placement under latency SLOs, improving goodput for LLM serving workloads with different prompt and output lengths.",
-      "reason": "LLM 推理经典轮换：prefill/decode disaggregation 是 2024 以后推理系统很重要的工程方向。",
-      "area": "LLM 推理优化",
-      "tags": [
-        "classic",
-        "prefill-decode",
+        "nvidia",
+        "cs.AI",
+        "batching",
         "serving",
-        "goodput",
-        "latency-slo"
+        "throughput"
       ],
-      "signal": 92,
-      "source": "arXiv/OSDI",
-      "publishedAt": "2024-01-17T18:59:53Z",
-      "url": "https://arxiv.org/abs/2401.09670",
-      "pdfUrl": "https://arxiv.org/pdf/2401.09670"
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-14T18:57:31Z",
+      "url": "https://arxiv.org/abs/2612.22935",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22935v1"
     },
     {
-      "id": "arxiv-2612.16644",
-      "title": "Implicit Orthogonal Routing in LoRA Merging",
+      "id": "arxiv-2612.22802",
+      "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
       "authors": [
-        "Gal Aharoni",
-        "Lior Wolf"
+        "Wenhui Sun",
+        "Ming Zhao",
+        "Jianhua Lu"
       ],
-      "summary": "Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters requires storing every adapter and routing each request. Merging them into one static LoRA removes this overhead, yet existing mergers lose accuracy as more tasks are added. We analyze this interference and show how activation-space Gram merging resolves it by using input directions that every solo adapter ignores as implicit linear filters, while keeping its update inside their shared output space. From this analysis, we introduce SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses directly in that output space into one LoRA of any target rank. Across three language models and twelve tasks, SLR-Merge achieves state-of-the-art performance for static single-LoRA merging and outperforms data-free dynamic routing, while closely approaching separate per-task adapters at a fraction of their storage.",
-      "reason": "近 30 天；关键词：cs.LG, lora, serving。Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters re...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.LG",
-        "lora",
-        "serving"
-      ],
-      "signal": 91,
-      "source": "arXiv",
-      "publishedAt": "2026-12-10T12:24:52Z",
-      "url": "https://arxiv.org/abs/2612.16644",
-      "pdfUrl": "https://arxiv.org/pdf/2612.16644v1"
-    },
-    {
-      "id": "arxiv-2612.17084",
-      "title": "Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",
-      "authors": [
-        "Curtis Siemens"
-      ],
-      "summary": "A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retraining, or with a retrieval pipeline outside the model. We evaluate Semantic Gravity Fields (SGF), a training-free replacement for the KV cache of an unmodified model. SGF keeps a fixed-size field that represents the whole history the model has read, not a window of recent tokens. Beside the field it writes the exact details it may need later to an orbital memory on disk, and brings them back into the model's context when a later turn needs them (orbital recall). On Gemma 4 E2B, a model of about 2B effective parameters trained to 128K tokens, SGF's resident state, what it holds in RAM and GPU memory, is about 19 MB at every length from 4K to 4M tokens. On the 13 RULER tasks SGF matches or beats full KV at five of six lengths up to the trained context, finishing at 87.1 against 72.5 at 128K, and keeps going: 86.3 at 1M, 80.7 at 2M and 82.4 at 4M, where a full-KV cache would need 25.8 GB. The decline from 128K to 4M is not distinguishable from zero. A streaming cache of the same size falls to 10.6 by 128K. At 2M the curve is within a point of the strongest published result, from a 9B model retrained on about 2T tokens. These are the highest scores we found at 1M and 2M for a method that does not train the model. At 4M it is the only full RULER result we found for a method that does not train the model. Two 20,000-turn conversations (8.4M and 9.2M tokens, two model families) run with flat memory, speed and hand-checked failure rate. In a four-year, 2M-token conversation with 424 questions about facts mentioned in passing, E2B answers 71% correctly with thinking on. Most of the remaining misses come from how the model uses what orbital recall gives it, so these scores should rise with larger models.",
-      "reason": "近 30 天；关键词：cs.CL, kv-cache, retrieval。A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retrai...",
+      "summary": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A lightweight Dual-Delta controller tracks episode history and committed removals in constant-size recurrent memory, while the runtime preserves logical prefix reuse, continues decoding without re-prefill, and asynchronously reclaims freed physical slots. Across SWE-Bench Pro V2 while evicting roughly 60% of the KV cache, KV-CHEESE matches FULL-KV pass rate with modest trajectory overhead, avoiding most of the extra turns, tool calls, and context growth incurred by training-free eviction heuristics. In multi-turn serving, converting evicted KV directly into reusable capacity without re-prefill raises peak throughput by around 40% over an elastically pooled no-eviction baseline, nearly doubling FULL-KV peak throughput, and delivers nearly $3\\times$ higher full-batch solved-task throughput than FULL-KV on Hard-51.",
+      "reason": "近 30 天；关键词：cs.CL, kv-cache, lora。In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident contex...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.CL",
         "kv-cache",
-        "retrieval"
+        "lora",
+        "prefill",
+        "quantization",
+        "serving",
+        "slo"
       ],
-      "signal": 90,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-10T16:52:27Z",
-      "url": "https://arxiv.org/abs/2612.17084",
-      "pdfUrl": "https://arxiv.org/pdf/2612.17084v1"
+      "publishedAt": "2026-12-14T17:55:25Z",
+      "url": "https://arxiv.org/abs/2612.22802",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22802v1"
     },
     {
-      "id": "arxiv-2612.15928",
-      "title": "LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine",
+      "id": "arxiv-2612.22714",
+      "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
       "authors": [
-        "Guanxiong Luo",
-        "Qianjun Zheng",
-        "Tianchi Yu",
-        "Junqing Ma"
+        "Hongyu Su",
+        "Kun Quan",
+        "Shuai Zhang",
+        "Zuchao Li",
+        "Haojun Ai",
+        "Baoyuan Qi"
       ],
-      "summary": "Below two bits per weight, distilled language models keep most of their knowledge but lose long-chain reasoning: a $1.30$ GB ternary Qwen3.5-4B retains $86\\%$ of the bf16 core score but only $29\\%$ of its AIME score. Looping layers adds computation without adding bits, yet strong looped models are pretrained as loops from scratch. We present LoopBit, which converts a dense checkpoint into a low-bit looped model by distillation, with no looped pretraining. Every pass reuses one shared ternary core, and each refinement pass adds its own 16-bit low-rank correction, initialized from the quantization error the previous pass leaves, so the loop learns to refine rather than repeat. Because all pass-specific parameters are 16-bit, reinforcement learning can then train the loop alone, leaving the ternary core, the one-pass model and the file size unchanged; we train it on rollouts decoded with LoopCD, which extrapolates the change a loop makes to the hidden state at no extra compute. On Qwen3.5-4B, the $1.42$ GB LoopBit model ($5.9\\times$ smaller than bf16) beats a $1.30$ GB unlooped ternary model trained on the same data by $1.9$ points on the thinking-mode core average and $3.8$ on AIME. Loop-only RL with LoopCD decoding then raises every benchmark average (core $+2.1$, AIME 2025/26 $+6.5$, agentic & reasoning $+7.0$, non-thinking core $+3.1$) with no significant loss on any benchmark, and widens the looped model's lead over its own single pass, which RL leaves unchanged, from $3.4$ to $4.8$ core and from $7.1$ to $11.5$ AIME points.",
-      "reason": "近 30 天；关键词：cs.LG, llm, quantization。Below two bits per weight, distilled language models keep most of their knowledge but lose long-chain reasoning: a $1.30$ GB terna...",
+      "summary": "Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cache. Existing low-bit KV-cache methods often apply rotations to keys or allocate precision heuristically for each key dimension, although key errors affect attention scores through the distribution of incoming queries and RoPE couples key dimensions in fixed two-dimensional pairs. We present DEFECT, a query-calibrated mixed-precision KV-cache compression system for efficient long-context LLM serving. DEFECT uses each pre-RoPE coordinate pair as the common unit for codebook learning, precision allocation, storage layout, and fused decoding. During offline calibration, it learns candidate two-dimensional codebooks for every RoPE pair and weights their reconstruction errors by query energy. A global allocation solver then assigns mixed precision across all heads under a configurable target key-cache budget. At runtime, DEFECT stores pair-major label bands and reconstructs keys inside a fused Triton attention decoder. At 2.13 bits per element (BPE) for the KV cache, DEFECT remains competitive with compressed baselines operating at 2.41--4.61 BPE on retrieval and reasoning tasks while reducing measured KV-cache storage by $7.33\\times$ relative to the BF16 cache. On a single NVIDIA A800, end-to-end measurements show up to $1.59\\times$ speedup at large batch sizes, while DEFECT supports longer contexts within the same memory budget. Overall, DEFECT offers a favorable rate--quality frontier for KV cache quantization.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.CL, efficient。Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cach...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.LG",
+        "nvidia",
+        "cs.CL",
+        "efficient",
+        "energy",
+        "kv-cache",
         "llm",
         "quantization"
       ],
-      "signal": 88,
-      "source": "arXiv",
-      "publishedAt": "2026-12-10T00:14:25Z",
-      "url": "https://arxiv.org/abs/2612.15928",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15928v1"
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-14T17:14:39Z",
+      "url": "https://arxiv.org/abs/2612.22714",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22714v1"
     },
     {
-      "id": "arxiv-2612.15224",
-      "title": "DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training",
+      "id": "arxiv-2612.22688",
+      "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
       "authors": [
-        "Zhixin Wang",
-        "Junwei Chen",
-        "Lantian Zhang",
-        "Hanning Wang",
-        "Zhaocheng Li",
-        "Yaling Liang",
-        "Shun Ye",
-        "Ruihang Zhang",
-        "Tianyi Zhou",
-        "Kang Yu",
-        "Xiaohe Hu",
-        "Siyuan Feng"
+        "Yikang Yue",
+        "Yuqi Xue",
+        "Chen Wang",
+        "Alaa Youssef",
+        "Jian Huang"
       ],
-      "summary": "Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed training framework that jointly schedules communication and memory transfers across data, expert, and context parallelism. It combines FSDP2 with prefetched SM-free all-gather and low-SM multi-buffered reduce-scatter over a unified memory pool, pipelined and megakernel expert parallelism, dependency-aware asynchronous context parallelism, and contention-aware offloading with selective activation checkpointing. DModel configures parallelism layouts externally and routes custom kernels through a configurable dispatcher, keeping model definitions independent of backend optimizations. On Nex N3-266B, DModel achieves 97.7% weak scaling efficiency and 94.8% strong scaling efficiency from 256 to 1,024 GPUs. It scales models up to 744B parameters to 1M-token sequences on 256 GPUs while retaining 74.9% to 85.6% of their 8K throughput. On 256 to 1,024 GPUs, DModel delivers 2.13 to 2.14 times the throughput of TorchTitan and 2.58 to 2.64 times that of Megatron-LM on Nex N3-266B. In steady-state traces, it sustains 94.2% compute-stream utilization with only 0.79% exposed communication. DModel has powered the pretraining of Nex N3-30B and Nex N3-266B and the post-training of Nex N2.6.",
-      "reason": "近 30 天；关键词：cs.DC, multimodal, throughput。Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-t...",
+      "summary": "Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offloading can expand GPU memory capacity using host memory (i.e., hierarchical KV caching), the host-GPU interconnect bandwidth is the bottleneck. To overcome this, existing offloading systems propose to reduce the KV cache loading traffic via lossy sparsity or quantization. However, this can significantly hurt token generation quality. In this paper, we present Coda, an inference engine that co-designs self-speculative decoding with hierarchical KV caching, with the observation that self-speculative decoding with sparse attention can enable efficient, lossless offloading by keeping a small KV subset in GPU memory during drafting, and only loading the full KV cache from host memory once per verification pass. To best utilize the host-GPU interconnect link bandwidth with large KV cache transfers while keeping KV pages small for drafting accuracy, we design a log-structured KV cache that organizes GPU memory into large, page-aligned segments for coalesced DMA transfers. To eliminate bursty KV fetch traffic during verification, Coda develops a bandwidth-aware request scheduler that mixes drafting and verifying requests in the same forward pass with balanced GPU compute and KV fetch time. To hide KV fetch latency with minimal memory overhead, Coda further introduces layer-pipelined KV prefetching that overlaps KV fetches and computation at layer granularity. We implement Coda within vLLM and evaluate it across diverse LLMs and long-context workloads on both PCIe-attached H100 NVL GPUs and an NVLink-C2C-based GH200 Superchip. Coda improves the token generation throughput by 1.30$\\times$-2.79$\\times$ on H100 NVL and 2.16$\\times$-3.44$\\times$ on GH200 over vLLM, while outperforming the state-of-the-art lossless KV offloading system by 23%-48%.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, efficient。Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offload...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.DC",
-        "multimodal",
-        "throughput"
-      ],
-      "signal": 88,
-      "source": "arXiv",
-      "publishedAt": "2026-12-09T16:13:15Z",
-      "url": "https://arxiv.org/abs/2612.15224",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15224v1"
-    },
-    {
-      "id": "arxiv-2612.15280",
-      "title": "What's in a Sign Token? Designing Motion Tokens for Multilingual Sign Language Generation",
-      "authors": [
-        "Alexandre Symeonidis-Herzig",
-        "Ozge Mercanoglu Sincan",
-        "Richard Bowden"
-      ],
-      "summary": "Token-based Sign Language Generation (SLG) translates text into discrete codes of 3D sign motion with a language model, so the tokens bound what it can sign. Detailed tokens keep the handshapes and facial expressions that carry meaning but are hard to predict from text, whereas coarse tokens are easy to predict but lose this detail. We argue that a good sign token is not the one that reconstructs motion best, but one a language model can predict from text. We present LaCRoS, whose tokens split into a coarse code, written by the language model and aligned with the words of the sentence, and two refining levels added by a small decoder. The alignment uses the input embeddings of the language model, so it needs no glosses or separate text encoder, and one model serves American, Chinese, and German Sign Language. With the same language model, 3D pose data, and back-translation models, LaCRoS outperforms prior tokenizers on How2Sign, CSL-Daily, and Phoenix-2014T, and participants of a user study judge its signing closer to the reference in 74% of comparisons. Ablations support our premise, as more refining levels improve reconstruction but lower generation. To our knowledge, we also present the first controlled scaling study of token-based SLG, where generation improves up to three billion parameters and pre-training on 1.55 million clips adds further gains.",
-      "reason": "近 30 天；关键词：cs.CV, alignment。Token-based Sign Language Generation (SLG) translates text into discrete codes of 3D sign motion with a language model, so the tok...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CV",
-        "alignment"
-      ],
-      "signal": 78,
-      "source": "arXiv",
-      "publishedAt": "2026-12-09T16:44:42Z",
-      "url": "https://arxiv.org/abs/2612.15280",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15280v1"
-    },
-    {
-      "id": "arxiv-2612.15170",
-      "title": "When Gates Block Context: Faint Visual Inputs in Multimodal Models",
-      "authors": [
-        "Boyuan Sun",
-        "Xin Liu",
-        "Bo-Wen Yin",
-        "Modi Jin",
-        "Derek Li",
-        "Bryan Dai",
-        "Chi Liu"
-      ],
-      "summary": "Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward zero raises its answer-loss gradient by up to twenty-three orders of magnitude, yet thirteen released multimodal checkpoints respond very differently. Some recover residual scale in the first block, while others stay near the normalization floor until a later context-mixing block. The value of the current-token gate organizes this split. A SiLU or linear gate closes as the input shrinks, blocks the historical context and amplifies the gradient, whereas a sigmoid gate stays half open and recovers at once, a pattern that holds across all four readout operators we test. Restoring the forward gate value removes up to twenty orders of magnitude of the amplification, against at most five for cutting its derivative. Because a visual feature enters the shared decoder at an image-dependent position, the same collapse also decides how the gradient returns to the visual connector and to the language decoder that reads it.",
-      "reason": "近 30 天；关键词：cs.AI, multimodal。Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward ze...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.AI",
-        "multimodal"
-      ],
-      "signal": 78,
-      "source": "arXiv",
-      "publishedAt": "2026-12-09T15:38:54Z",
-      "url": "https://arxiv.org/abs/2612.15170",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15170v1"
-    },
-    {
-      "id": "arxiv-2612.15931",
-      "title": "How to Train a Frontier LLM-based ASR Model",
-      "authors": [
-        "Shiladitya Dutta",
-        "Zakaria Aldeneh",
-        "Shaoen Qin",
-        "Loren Lugosch",
-        "Zijin Gu",
-        "Tatiana Likhomanenko"
-      ],
-      "summary": "Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained large language model (LLM). These models' training stages mirror those of LLMs: pre-training, supervised fine-tuning (SFT), and reinforcement learning (RL). Yet progress in state-of-the-art (SoTA) ASR models is almost exclusively documented through technical reports that omit many training and ablation details, leaving it unclear which decisions drive frontier performance. To address this gap in the literature, we build one such system end to end: CTC pre-training of the acoustic encoder, SFT of an adapter and language model decoder, and RL post-training of the decoder with GRPO. At each stage, we ablate and sweep the design space, reporting which architecture and training choices improve or degrade word error rate. The resulting model achieves SoTA performance on English ASR among competing systems in the 1-billion-parameter class.",
-      "reason": "近 30 天；关键词：cs.CL, llm。Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained l...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CL",
+        "nvidia",
+        "cs.LG",
+        "efficient",
+        "inference",
+        "kv-cache",
+        "latency",
         "llm"
       ],
-      "signal": 77,
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-14T16:59:20Z",
+      "url": "https://arxiv.org/abs/2612.22688",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22688v1"
+    },
+    {
+      "id": "arxiv-2612.22527",
+      "title": "Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs",
+      "authors": [
+        "David Blincoe",
+        "Oriane Cavrois",
+        "Yuqing Zhang",
+        "Orson Adams",
+        "Susan Liu",
+        "Congzhe Su"
+      ],
+      "summary": "Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases are sparse, delayed, and biased toward popular or highly exposed items, while semantic relevance is often subjective and multimodal. We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). We first align an LLM annotator to expert relevance judgments with curated examples, reasoning-based prompting, and self-consistent inference, enabling scalable relevance labeling in a subjective domain. We then train a multimodal offline teacher on LLM-annotated data and distill its semantic knowledge into a low-latency three-tower student model for online retrieval-stage filtering. Across offline experiments, multimodal signals and rationale supervision consistently improve relevance classification, with gains concentrated on partially relevant and irrelevant cases. In online A/B tests on live production traffic, the deployed student model significantly reduces candidate irrelevance at the retrieval stage and enhances downstream search conversion when leveraged in ranking. These results demonstrate a practical, end-to-end path for integrating aligned multimodal LLMs into industrial search systems under strict real-time serving constraints.",
+      "reason": "近 30 天；关键词：cs.IR, conversion, deployed。Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases ar...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.IR",
+        "conversion",
+        "deployed",
+        "inference",
+        "industrial",
+        "latency",
+        "llm"
+      ],
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-10T00:29:01Z",
-      "url": "https://arxiv.org/abs/2612.15931",
-      "pdfUrl": "https://arxiv.org/pdf/2612.15931v1"
+      "publishedAt": "2026-12-14T15:42:08Z",
+      "url": "https://arxiv.org/abs/2612.22527",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22527v1"
+    },
+    {
+      "id": "arxiv-2612.22447",
+      "title": "BOLT-KV: Rethinking KV Movement in Confidential LLM Serving",
+      "authors": [
+        "Tsubasa Takahashi",
+        "Shumpei Shiina",
+        "Haruka Takahashi",
+        "Takuya Hayashi"
+      ],
+      "summary": "Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent requests. While one request's cache moves in the background, other requests rely on small CPU--GPU transfers to continue decoding. Confidential computing (CC) protects data during execution and CPU--GPU communication, but can reduce transfer concurrency. On an H100 GPU with CC enabled, background KV movement reduces vLLM decoding throughput by roughly 30% relative to no movement, while the same background transfer workload leaves a non-CC comparison system near baseline. We identify two CC-associated interference modes: CUDA's legacy default stream can delay otherwise unrelated foreground operations, and bulk transfers can delay small transfers in the same direction even on separate streams. Foreground delay closely follows the time remaining until the active transfer completes, and stream isolation can shift the bottleneck to output readback. We present BOLT-KV, which removes avoidable legacy-stream coupling and divides selected KV movement into separately submitted, byte-bounded chunks. The resulting boundaries create opportunities for foreground work while preserving transfer order and completion dependencies. During GPU-to-CPU KV movement, BOLT-KV raises SGLang throughput from 78.5% to 99.7% of its no-movement baseline and reduces p99 inter-token latency from 101 to 8ms. On vLLM's KV-store backend, throughput rises from 80.1% to 88.5% of its no-movement baseline, while p99 latency falls from 74 to 41ms. BOLT-KV also reduces foreground disruption during the CPU-to-GPU KV restoration transfers, allowing protected KV movement to coexist more effectively with latency-sensitive confidential serving.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, latency。Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "nvidia",
+        "cs.DC",
+        "latency",
+        "llm",
+        "serving",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-14T15:13:59Z",
+      "url": "https://arxiv.org/abs/2612.22447",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22447v1"
+    },
+    {
+      "id": "arxiv-2612.22271",
+      "title": "Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving",
+      "authors": [
+        "Sheng Xiang",
+        "Zihe Wei",
+        "Longbin Lai",
+        "Dawei Cheng",
+        "Zhengping Qian",
+        "Ying Zhang"
+      ],
+      "summary": "Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with optimal settings sensitive to workload, hardware, and HBM KV spilling. Empirical tuning demands long-term dedicated cluster reservations, while existing simulators suffer from fundamental computation-model mismatches: operator-level methods sum isolated operator latencies even though production engines fuse kernels into CUDA graph launches, and coarse-grained serving simulators neglect cross-tier KV data movement. We introduce TierSim, a KV-cache-native execution simulator that treats cache state as core execution state instead of a naive bandwidth term. TierSim models individual cache blocks as first-class objects aligned to recorded CUDA graph timelines, tracks blocks via versioned handles, orchestrates block migration across contended memory tiers with standardized primitives, synchronizes compute stages through hyperedge barriers over required blocks, and maintains an address-stability invariant distinguishing when block relocation invalidates captured graphs versus when a virtual-memory-decoupled runtime preserves graph validity. Prefill and decode timings are sourced from traces of fused kernel launches, guaranteeing shape-level matching between simulated and measured step latency. TierSim integrates continuous batching, expert parallelism, analytical pipeline scheduling, prefill-decode disaggregation with KV transfer, multi-tier caching over HBM, DRAM, and SSD, and speculative decoding inside one unified simulation loop. Evaluated on Ampere and Hopper GPUs, TierSim delivers superior request latency prediction accuracy relative to prior simulators. Further, TierSim recovers the exhaustively optimal serving configuration with vastly lower search cost. We plan to release the simulator, experiment scripts, and profiling data after publication.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, batching。Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "nvidia",
+        "cs.DC",
+        "batching",
+        "kv-cache",
+        "latency",
+        "llm",
+        "prefill"
+      ],
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-14T13:44:21Z",
+      "url": "https://arxiv.org/abs/2612.22271",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22271v1"
+    },
+    {
+      "id": "arxiv-2612.22262",
+      "title": "Watermarking Post-Trained Language Models on the Entropy Frontier",
+      "authors": [
+        "Zheng Gao",
+        "Xiaoyu Li",
+        "Feng Xu",
+        "Xun Li",
+        "Jiaojiao Jiang",
+        "Yulei Sui",
+        "Zhenchang Xing"
+      ],
+      "summary": "Distortion-free watermarks such as SynthID-Text certify LLM provenance without altering output distributions, yet their power is bounded by next-token entropy---severely compressed by preference and reasoning post-training. Existing fixes force costly trade-offs: temperature scaling erodes reasoning, green-list bias breaks distortion-freeness and falters on sharp logits, and reward-model search slows serving by $7\\times$--$11\\times$. We show most post-training watermark loss is an avoidable artifact of KL-regularized alignment, which suppresses low-reward tokens yet preserves pretraining skew among equally good phrasings. Characterizing the contextual entropy frontier---maximum token entropy at target reward within a reference KL budget---collapses millions of probabilities via convex duality to two scalars decoupling prior flattening from reward enforcement, giving a square-root capacity surge at minimal extra KL. Splitting shortfall into outer policy and inner coupling gaps shows tournament couplings contract inner loss geometrically with depth, leaving policy sharpening as the main bottleneck. We compile this frontier into two reward-model-free mechanisms: Frontier-DPO (plus an online RLVR/GRPO form), a step-normalized tempered-reference objective merging into one checkpoint at $98.7\\%$--$99.0\\%$ native speed ($7.6$B--$32.8$B); and Bellman-Frontier, a training-free GPU dual decoder ($3.6\\,μ$s/ctx, $738.5\\times$ faster than CPU) using implicit Bellman advantages. Across nine $0.5$B--$32.8$B model pairs, alignment compresses entropy to $0.40$ nats/tok and policy gaps explain $70.6\\%$--$81.7\\%$ of $30$-layer SynthID-Text loss. Bellman-Frontier boosts short-text detection at matched reward, while Frontier-DPO restores phrasing entropy without blunting reasoning---sustaining $84.0\\%$ and $95.0\\%$ GSM8K ($7.6$B, $32.8$B) while more than doubling $16$--$32$ token watermark power.",
+      "reason": "近 30 天；关键词：cs.LG, alignment, llm。Distortion-free watermarks such as SynthID-Text certify LLM provenance without altering output distributions, yet their power is b...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "alignment",
+        "llm",
+        "serving",
+        "slo"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-14T13:40:14Z",
+      "url": "https://arxiv.org/abs/2612.22262",
+      "pdfUrl": "https://arxiv.org/pdf/2612.22262v1"
+    },
+    {
+      "id": "arxiv-2612.21876",
+      "title": "WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding",
+      "authors": [
+        "Leiquan Zheng",
+        "Yuan Liu"
+      ],
+      "summary": "Speculative decoding (SD) accelerates LLM inference by using a draft model to generate candidate tokens and a target model to verify them in parallel. Tree-based SD methods further expand candidate sequences into a token tree to increase accepted tokens per verification. We find that the desired expansion width varies with layer-wise uncertainty, adjacent-layer entropy exhibits strong persistence, and deeper tokens can retain acceptance potential even as cumulative draft probability decreases with depth. These findings are not jointly captured by the fixed-width construction and probability-only pruning commonly used in existing methods. Motivated by these findings, we propose WETAP, a training-free framework for adaptive tree construction and pruning. WETAP uses previous-layer entropy to determine the next-layer width and a probability-depth joint score to retain potentially acceptable deep tokens during pruning. Across model families and tasks, WETAP consistently outperforms strong tree-based baselines, achieving up to 2.5x and 4.8x speedup on 8B and 70B LLaMA target models, respectively. Integrating WETAP with EAGLE-3 also yields consistent gains, demonstrating compatibility with an EAGLE-style drafter.",
+      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.CL, inference。Speculative decoding (SD) accelerates LLM inference by using a draft model to generate candidate tokens and a target model to veri...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "meta",
+        "cs.CL",
+        "inference",
+        "llm",
+        "speculative"
+      ],
+      "signal": 99,
+      "source": "Meta/arXiv",
+      "publishedAt": "2026-12-14T10:02:52Z",
+      "url": "https://arxiv.org/abs/2612.21876",
+      "pdfUrl": "https://arxiv.org/pdf/2612.21876v1"
+    },
+    {
+      "id": "arxiv-2612.21787",
+      "title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation",
+      "authors": [
+        "Seonwoo Choi",
+        "Kibum Kim",
+        "Chanyoung Park",
+        "Donghyun Kim"
+      ],
+      "summary": "With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leveraged them to process heterogeneous sources of user-interacted items for recommendation. By fine-tuning VLMs on user interaction data, prior works have adapted these models to capture user preferences, enabling personalized multimodal recommendation. Despite these advances, however, we identify two key limitations: 1) the visual features directly extracted by vision encoders (e.g., CLIP) are insufficient for capturing personalized user preferences, as such encoders are generally trained for generic visual perception rather than capturing user-specific preferences; and 2) existing VLM-based methods often underutilize visual features of user-interacted items in later LLM layers, relying instead on textual descriptions for recommendation -- an unexpected bias that diminishes the contribution of visual features. To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. Specifically, we employ dual contrastive learning, where each module is equipped with its own contrastive objective: The PVRL module learns personalized visual features from user interaction history, while the PMA module enhances the contribution of visual features to the VLMs by explicitly aligning them with text features. Extensive experiments on real-world Amazon and H&M Fashion datasets demonstrate that PerVRA consistently outperforms strong VLM-based methods over diverse personalized tasks. Moreover, our ablation studies show that addressing these two limitations is critical for building effective VLM-based recommender systems.",
+      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, alignment。With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leverage...",
+      "area": "推荐算法",
+      "tags": [
+        "amazon",
+        "cs.IR",
+        "alignment",
+        "dataset",
+        "llm",
+        "multimodal",
+        "recommendation"
+      ],
+      "signal": 99,
+      "source": "Amazon/arXiv",
+      "publishedAt": "2026-12-14T08:55:46Z",
+      "url": "https://arxiv.org/abs/2612.21787",
+      "pdfUrl": "https://arxiv.org/pdf/2612.21787v1"
     }
   ]
 }
