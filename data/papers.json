@@ -1,279 +1,265 @@
 {
-  "generatedAt": "2026-12-15T23:50:33.563949+08:00",
+  "generatedAt": "2026-12-16T17:39:22.813507+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.22935",
-      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+      "id": "arxiv-2612.25078",
+      "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
       "authors": [
-        "Nengneng Yu",
-        "Peiqing Chen",
-        "Yuchen You",
-        "Sixian Xiong",
-        "Yibo Zhao",
-        "Lin Yang",
-        "Zaoxing Liu"
+        "Yasmin Moslem",
+        "John D. Kelleher"
       ],
-      "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. Decode throughput therefore peaks at an interior batch size that shrinks as contexts grow, and existing engines miss it: serial execution forfeits up to 6.35x decode throughput, and datacenter-style continuous batching loses up to 1.86x. We present BigRabbit, an offloaded MoE serving engine that keeps the batch right-sized throughout serving. BigRabbit rests on three ideas: (1) a performance model that predicts expert misses from only two workload parameters and provably has a unique optimal batch size; (2) an online learner that tracks this optimum, which we prove approximates an offline clairvoyant schedule without knowing future arrivals or output lengths; and (3) a CUDA virtual-memory pool that moves GPU memory between request state and the expert cache without copying, with surplus requests paused to host memory instead of recomputed. Across three consumer GPUs and MoE models from 35B to 320B parameters, BigRabbit averages 1.4% more decode time than an offline schedule that knows request lengths in advance, delivers up to 1.75x the decode throughput of Strata, the fastest open-source baseline, and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AI, batching。Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because thei...",
+      "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.PF, inference。Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measu...",
       "area": "LLM 推理优化",
       "tags": [
         "nvidia",
-        "cs.AI",
-        "batching",
-        "serving",
-        "throughput"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-14T18:57:31Z",
-      "url": "https://arxiv.org/abs/2612.22935",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22935v1"
-    },
-    {
-      "id": "arxiv-2612.22802",
-      "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
-      "authors": [
-        "Wenhui Sun",
-        "Ming Zhao",
-        "Jianhua Lu"
-      ],
-      "summary": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A lightweight Dual-Delta controller tracks episode history and committed removals in constant-size recurrent memory, while the runtime preserves logical prefix reuse, continues decoding without re-prefill, and asynchronously reclaims freed physical slots. Across SWE-Bench Pro V2 while evicting roughly 60% of the KV cache, KV-CHEESE matches FULL-KV pass rate with modest trajectory overhead, avoiding most of the extra turns, tool calls, and context growth incurred by training-free eviction heuristics. In multi-turn serving, converting evicted KV directly into reusable capacity without re-prefill raises peak throughput by around 40% over an elastically pooled no-eviction baseline, nearly doubling FULL-KV peak throughput, and delivers nearly $3\\times$ higher full-batch solved-task throughput than FULL-KV on Hard-51.",
-      "reason": "近 30 天；关键词：cs.CL, kv-cache, lora。In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident contex...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CL",
-        "kv-cache",
-        "lora",
-        "prefill",
-        "quantization",
-        "serving",
-        "slo"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-14T17:55:25Z",
-      "url": "https://arxiv.org/abs/2612.22802",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22802v1"
-    },
-    {
-      "id": "arxiv-2612.22714",
-      "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
-      "authors": [
-        "Hongyu Su",
-        "Kun Quan",
-        "Shuai Zhang",
-        "Zuchao Li",
-        "Haojun Ai",
-        "Baoyuan Qi"
-      ],
-      "summary": "Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cache. Existing low-bit KV-cache methods often apply rotations to keys or allocate precision heuristically for each key dimension, although key errors affect attention scores through the distribution of incoming queries and RoPE couples key dimensions in fixed two-dimensional pairs. We present DEFECT, a query-calibrated mixed-precision KV-cache compression system for efficient long-context LLM serving. DEFECT uses each pre-RoPE coordinate pair as the common unit for codebook learning, precision allocation, storage layout, and fused decoding. During offline calibration, it learns candidate two-dimensional codebooks for every RoPE pair and weights their reconstruction errors by query energy. A global allocation solver then assigns mixed precision across all heads under a configurable target key-cache budget. At runtime, DEFECT stores pair-major label bands and reconstructs keys inside a fused Triton attention decoder. At 2.13 bits per element (BPE) for the KV cache, DEFECT remains competitive with compressed baselines operating at 2.41--4.61 BPE on retrieval and reasoning tasks while reducing measured KV-cache storage by $7.33\\times$ relative to the BF16 cache. On a single NVIDIA A800, end-to-end measurements show up to $1.59\\times$ speedup at large batch sizes, while DEFECT supports longer contexts within the same memory budget. Overall, DEFECT offers a favorable rate--quality frontier for KV cache quantization.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.CL, efficient。Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cach...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.CL",
-        "efficient",
-        "energy",
-        "kv-cache",
-        "llm",
-        "quantization"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-14T17:14:39Z",
-      "url": "https://arxiv.org/abs/2612.22714",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22714v1"
-    },
-    {
-      "id": "arxiv-2612.22688",
-      "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
-      "authors": [
-        "Yikang Yue",
-        "Yuqi Xue",
-        "Chen Wang",
-        "Alaa Youssef",
-        "Jian Huang"
-      ],
-      "summary": "Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offloading can expand GPU memory capacity using host memory (i.e., hierarchical KV caching), the host-GPU interconnect bandwidth is the bottleneck. To overcome this, existing offloading systems propose to reduce the KV cache loading traffic via lossy sparsity or quantization. However, this can significantly hurt token generation quality. In this paper, we present Coda, an inference engine that co-designs self-speculative decoding with hierarchical KV caching, with the observation that self-speculative decoding with sparse attention can enable efficient, lossless offloading by keeping a small KV subset in GPU memory during drafting, and only loading the full KV cache from host memory once per verification pass. To best utilize the host-GPU interconnect link bandwidth with large KV cache transfers while keeping KV pages small for drafting accuracy, we design a log-structured KV cache that organizes GPU memory into large, page-aligned segments for coalesced DMA transfers. To eliminate bursty KV fetch traffic during verification, Coda develops a bandwidth-aware request scheduler that mixes drafting and verifying requests in the same forward pass with balanced GPU compute and KV fetch time. To hide KV fetch latency with minimal memory overhead, Coda further introduces layer-pipelined KV prefetching that overlaps KV fetches and computation at layer granularity. We implement Coda within vLLM and evaluate it across diverse LLMs and long-context workloads on both PCIe-attached H100 NVL GPUs and an NVLink-C2C-based GH200 Superchip. Coda improves the token generation throughput by 1.30$\\times$-2.79$\\times$ on H100 NVL and 2.16$\\times$-3.44$\\times$ on GH200 over vLLM, while outperforming the state-of-the-art lossless KV offloading system by 23%-48%.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, efficient。Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offload...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.LG",
-        "efficient",
+        "cs.PF",
         "inference",
-        "kv-cache",
         "latency",
-        "llm"
+        "llm",
+        "serving"
       ],
       "signal": 99,
       "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-14T16:59:20Z",
-      "url": "https://arxiv.org/abs/2612.22688",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22688v1"
+      "publishedAt": "2026-12-15T18:38:29Z",
+      "url": "https://arxiv.org/abs/2612.25078",
+      "pdfUrl": "https://arxiv.org/pdf/2612.25078v1"
     },
     {
-      "id": "arxiv-2612.22527",
-      "title": "Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs",
+      "id": "arxiv-2612.24686",
+      "title": "Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill",
       "authors": [
-        "David Blincoe",
-        "Oriane Cavrois",
-        "Yuqing Zhang",
-        "Orson Adams",
-        "Susan Liu",
-        "Congzhe Su"
+        "Hannah Atmer",
+        "Stefanos Kaxiras"
       ],
-      "summary": "Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases are sparse, delayed, and biased toward popular or highly exposed items, while semantic relevance is often subjective and multimodal. We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). We first align an LLM annotator to expert relevance judgments with curated examples, reasoning-based prompting, and self-consistent inference, enabling scalable relevance labeling in a subjective domain. We then train a multimodal offline teacher on LLM-annotated data and distill its semantic knowledge into a low-latency three-tower student model for online retrieval-stage filtering. Across offline experiments, multimodal signals and rationale supervision consistently improve relevance classification, with gains concentrated on partially relevant and irrelevant cases. In online A/B tests on live production traffic, the deployed student model significantly reduces candidate irrelevance at the retrieval stage and enhances downstream search conversion when leveraged in ranking. These results demonstrate a practical, end-to-end path for integrating aligned multimodal LLMs into industrial search systems under strict real-time serving constraints.",
-      "reason": "近 30 天；关键词：cs.IR, conversion, deployed。Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases ar...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.IR",
-        "conversion",
-        "deployed",
-        "inference",
-        "industrial",
-        "latency",
-        "llm"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-14T15:42:08Z",
-      "url": "https://arxiv.org/abs/2612.22527",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22527v1"
-    },
-    {
-      "id": "arxiv-2612.22447",
-      "title": "BOLT-KV: Rethinking KV Movement in Confidential LLM Serving",
-      "authors": [
-        "Tsubasa Takahashi",
-        "Shumpei Shiina",
-        "Haruka Takahashi",
-        "Takuya Hayashi"
-      ],
-      "summary": "Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent requests. While one request's cache moves in the background, other requests rely on small CPU--GPU transfers to continue decoding. Confidential computing (CC) protects data during execution and CPU--GPU communication, but can reduce transfer concurrency. On an H100 GPU with CC enabled, background KV movement reduces vLLM decoding throughput by roughly 30% relative to no movement, while the same background transfer workload leaves a non-CC comparison system near baseline. We identify two CC-associated interference modes: CUDA's legacy default stream can delay otherwise unrelated foreground operations, and bulk transfers can delay small transfers in the same direction even on separate streams. Foreground delay closely follows the time remaining until the active transfer completes, and stream isolation can shift the bottleneck to output readback. We present BOLT-KV, which removes avoidable legacy-stream coupling and divides selected KV movement into separately submitted, byte-bounded chunks. The resulting boundaries create opportunities for foreground work while preserving transfer order and completion dependencies. During GPU-to-CPU KV movement, BOLT-KV raises SGLang throughput from 78.5% to 99.7% of its no-movement baseline and reduces p99 inter-token latency from 101 to 8ms. On vLLM's KV-store backend, throughput rises from 80.1% to 88.5% of its no-movement baseline, while p99 latency falls from 74 to 41ms. BOLT-KV also reduces foreground disruption during the CPU-to-GPU KV restoration transfers, allowing protected KV movement to coexist more effectively with latency-sensitive confidential serving.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, latency。Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.DC",
-        "latency",
-        "llm",
-        "serving",
-        "throughput"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-14T15:13:59Z",
-      "url": "https://arxiv.org/abs/2612.22447",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22447v1"
-    },
-    {
-      "id": "arxiv-2612.22271",
-      "title": "Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving",
-      "authors": [
-        "Sheng Xiang",
-        "Zihe Wei",
-        "Longbin Lai",
-        "Dawei Cheng",
-        "Zhengping Qian",
-        "Ying Zhang"
-      ],
-      "summary": "Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with optimal settings sensitive to workload, hardware, and HBM KV spilling. Empirical tuning demands long-term dedicated cluster reservations, while existing simulators suffer from fundamental computation-model mismatches: operator-level methods sum isolated operator latencies even though production engines fuse kernels into CUDA graph launches, and coarse-grained serving simulators neglect cross-tier KV data movement. We introduce TierSim, a KV-cache-native execution simulator that treats cache state as core execution state instead of a naive bandwidth term. TierSim models individual cache blocks as first-class objects aligned to recorded CUDA graph timelines, tracks blocks via versioned handles, orchestrates block migration across contended memory tiers with standardized primitives, synchronizes compute stages through hyperedge barriers over required blocks, and maintains an address-stability invariant distinguishing when block relocation invalidates captured graphs versus when a virtual-memory-decoupled runtime preserves graph validity. Prefill and decode timings are sourced from traces of fused kernel launches, guaranteeing shape-level matching between simulated and measured step latency. TierSim integrates continuous batching, expert parallelism, analytical pipeline scheduling, prefill-decode disaggregation with KV transfer, multi-tier caching over HBM, DRAM, and SSD, and speculative decoding inside one unified simulation loop. Evaluated on Ampere and Hopper GPUs, TierSim delivers superior request latency prediction accuracy relative to prior simulators. Further, TierSim recovers the exhaustively optimal serving configuration with vastly lower search cost. We plan to release the simulator, experiment scripts, and profiling data after publication.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, batching。Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "nvidia",
-        "cs.DC",
-        "batching",
-        "kv-cache",
-        "latency",
-        "llm",
-        "prefill"
-      ],
-      "signal": 99,
-      "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-14T13:44:21Z",
-      "url": "https://arxiv.org/abs/2612.22271",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22271v1"
-    },
-    {
-      "id": "arxiv-2612.22262",
-      "title": "Watermarking Post-Trained Language Models on the Entropy Frontier",
-      "authors": [
-        "Zheng Gao",
-        "Xiaoyu Li",
-        "Feng Xu",
-        "Xun Li",
-        "Jiaojiao Jiang",
-        "Yulei Sui",
-        "Zhenchang Xing"
-      ],
-      "summary": "Distortion-free watermarks such as SynthID-Text certify LLM provenance without altering output distributions, yet their power is bounded by next-token entropy---severely compressed by preference and reasoning post-training. Existing fixes force costly trade-offs: temperature scaling erodes reasoning, green-list bias breaks distortion-freeness and falters on sharp logits, and reward-model search slows serving by $7\\times$--$11\\times$. We show most post-training watermark loss is an avoidable artifact of KL-regularized alignment, which suppresses low-reward tokens yet preserves pretraining skew among equally good phrasings. Characterizing the contextual entropy frontier---maximum token entropy at target reward within a reference KL budget---collapses millions of probabilities via convex duality to two scalars decoupling prior flattening from reward enforcement, giving a square-root capacity surge at minimal extra KL. Splitting shortfall into outer policy and inner coupling gaps shows tournament couplings contract inner loss geometrically with depth, leaving policy sharpening as the main bottleneck. We compile this frontier into two reward-model-free mechanisms: Frontier-DPO (plus an online RLVR/GRPO form), a step-normalized tempered-reference objective merging into one checkpoint at $98.7\\%$--$99.0\\%$ native speed ($7.6$B--$32.8$B); and Bellman-Frontier, a training-free GPU dual decoder ($3.6\\,μ$s/ctx, $738.5\\times$ faster than CPU) using implicit Bellman advantages. Across nine $0.5$B--$32.8$B model pairs, alignment compresses entropy to $0.40$ nats/tok and policy gaps explain $70.6\\%$--$81.7\\%$ of $30$-layer SynthID-Text loss. Bellman-Frontier boosts short-text detection at matched reward, while Frontier-DPO restores phrasing entropy without blunting reasoning---sustaining $84.0\\%$ and $95.0\\%$ GSM8K ($7.6$B, $32.8$B) while more than doubling $16$--$32$ token watermark power.",
-      "reason": "近 30 天；关键词：cs.LG, alignment, llm。Distortion-free watermarks such as SynthID-Text certify LLM provenance without altering output distributions, yet their power is b...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.LG",
-        "alignment",
-        "llm",
-        "serving",
-        "slo"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-14T13:40:14Z",
-      "url": "https://arxiv.org/abs/2612.22262",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22262v1"
-    },
-    {
-      "id": "arxiv-2612.21876",
-      "title": "WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding",
-      "authors": [
-        "Leiquan Zheng",
-        "Yuan Liu"
-      ],
-      "summary": "Speculative decoding (SD) accelerates LLM inference by using a draft model to generate candidate tokens and a target model to verify them in parallel. Tree-based SD methods further expand candidate sequences into a token tree to increase accepted tokens per verification. We find that the desired expansion width varies with layer-wise uncertainty, adjacent-layer entropy exhibits strong persistence, and deeper tokens can retain acceptance potential even as cumulative draft probability decreases with depth. These findings are not jointly captured by the fixed-width construction and probability-only pruning commonly used in existing methods. Motivated by these findings, we propose WETAP, a training-free framework for adaptive tree construction and pruning. WETAP uses previous-layer entropy to determine the next-layer width and a probability-depth joint score to retain potentially acceptable deep tokens during pruning. Across model families and tasks, WETAP consistently outperforms strong tree-based baselines, achieving up to 2.5x and 4.8x speedup on 8B and 70B LLaMA target models, respectively. Integrating WETAP with EAGLE-3 also yields consistent gains, demonstrating compatibility with an EAGLE-style drafter.",
-      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.CL, inference。Speculative decoding (SD) accelerates LLM inference by using a draft model to generate candidate tokens and a target model to veri...",
+      "summary": "An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half. A prompt brings thousands of tokens, but a pass can apply a streamed weight to only as many tokens as the accelerator keeps up with at the fiber rate: 262 at 3.2 TB/s. Long prompts must be chunked over many passes or spread over many accelerators with context parallelism (CP). We show that prefill on OBM wants a slower fiber. At the compute knee, prefill throughput does not depend on the fiber rate, so lighting k times fewer wavelengths per prefill accelerator raises the tokens per pass k-fold for free. We call an OBM whose prefill lines run slower than its decode line asymmetric. The larger batch hides CP's key-value exchange behind attention, gives the routed experts of mixture-of-experts models enough tokens to use much more of their compute, and frees wavelengths for independent lockstep sublines. Its price is on-chip capacity: the stationary activations grow with k, from 8 MB at full rate to 130 MB at k = 16. On 80,000 accelerators serving Llama-3.1-405B, Llama-4-Maverick and DeepSeek-V4-Pro on ShareChat, asymmetric OBM with CP delivers 0.94 times, 0.71 times and 0.88 times the prefill throughput of an HBM baseline at 1.01 times, 1.08 times and 0.99 times its energy per token, prefills a 32k-token prompt in 0.06-0.34 seconds, and removes 4.00-8.44 PB of HBM. Chunking alone loses 2-9% more throughput to attention slack and takes 2.3-3.8 seconds for the same prompt. With prefix caching, chat prefill shrinks to one new token per ten output tokens; running it inside the decode line then cuts the median TTFT by up to 11 times and avoids moving cached KV, but it does not raise throughput and needs a fallback pool sized for peaks.",
+      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AR, energy。An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-station...",
       "area": "LLM 推理优化",
       "tags": [
         "meta",
+        "cs.AR",
+        "energy",
+        "llm",
+        "prefill",
+        "serving",
+        "slo"
+      ],
+      "signal": 99,
+      "source": "Meta/arXiv",
+      "publishedAt": "2026-12-15T15:34:29Z",
+      "url": "https://arxiv.org/abs/2612.24686",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24686v1"
+    },
+    {
+      "id": "arxiv-2612.24258",
+      "title": "Highly Efficient Cache-Compliant Sequence Labelling Using Parallel Decision Probes",
+      "authors": [
+        "Rishi Ravikumar",
+        "Riza Batista-Navarro"
+      ],
+      "summary": "We propose a highly efficient method for sequence labelling with decoder LLMs. Inspired by System-1 decision models, it uses independent probes to decide a label for each token in parallel, directly on the KV cache. It labels text up to $63\\times$ faster and trains up to $2.8\\times$ faster, while matching or exceeding the accuracy of fine-tuned LLM baselines across four open-weight models and three benchmarks. Probe independence also enables early exit and training subsampling for further efficiency gains, as well as selective labelling, streaming and corrective labelling, making the method well-suited to LLM applications, including agents, where labelling must keep pace with generation at low latency and cost.",
+      "reason": "近 30 天；关键词：cs.CL, efficient, kv-cache。We propose a highly efficient method for sequence labelling with decoder LLMs. Inspired by System-1 decision models, it uses indep...",
+      "area": "LLM 推理优化",
+      "tags": [
         "cs.CL",
+        "efficient",
+        "kv-cache",
+        "latency",
+        "llm"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T11:21:20Z",
+      "url": "https://arxiv.org/abs/2612.24258",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24258v1"
+    },
+    {
+      "id": "arxiv-2612.24055",
+      "title": "Extracting Task-Specific Submodels from Large Language Models at the Neuron Level",
+      "authors": [
+        "Jorge García-Carrasco",
+        "Alejandro Maté",
+        "Juan Trujillo"
+      ],
+      "summary": "Large language models (LLMs) handle many tasks, but serving a full model in a single-task pipeline wastes compute. Existing circuit-extraction methods build standalone submodels by removing entire attention heads or multilayer perceptron (MLP) blocks, a granularity too coarse for practical deployment budgets. We move extraction to individual MLP neurons, scoring channels with a task-margin objective and a Fisher-diagonal saliency, ranking them globally to set each layer's width, and removing them over 32 iterative steps. We evaluate indirect object identification, multiple-choice arithmetic addition, color copying, and science question answering across Llama-3.1-8B, Qwen3-4B, and Mistral-7B-v0.3, alongside a 27B-parameter scaling test on Qwen3.8-27B. On Llama-3.1-8B, deleting 16 of 32 MLP blocks saves 34.85% of floating-point operations (FLOPs) but drops accuracy to between 0.048 and 0.523; at the same 34.85% FLOPs reduction, our neuron submodel maintains 0.836 to 1.000, and the smallest submodel retaining 95% of parent accuracy saves 27.9% to 55.8% of FLOPs. Task specificity, measured as accuracy under own-task versus wrong-task calibration, is strong for arithmetic addition but unstable for color copying. Under white-box adversarial suffixes, attack success rates relative to the parent change by -11.6, +2.4, and +3.2 percentage points on Llama-3.1-8B and +1.4 to +3.7 on Mistral-7B-v0.3, whereas Qwen3-4B drops by 41.9 to 53.8 points ($p < 0.001$), an ordering clean decision margins do not explain. These findings establish neuron-level extraction as a practical way to build standalone single-task LLMs, while showing that clean accuracy alone guarantees neither behavioral isolation nor predictable adversarial robustness.",
+      "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, llm。Large language models (LLMs) handle many tasks, but serving a full model in a single-task pipeline wastes compute. Existing circui...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "meta",
+        "cs.LG",
+        "llm",
+        "ranking",
+        "serving"
+      ],
+      "signal": 99,
+      "source": "Meta/arXiv",
+      "publishedAt": "2026-12-15T09:08:15Z",
+      "url": "https://arxiv.org/abs/2612.24055",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24055v1"
+    },
+    {
+      "id": "arxiv-2612.24012",
+      "title": "Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters",
+      "authors": [
+        "Renzo Andri",
+        "Ahmet Caner Yüzügüler",
+        "Donato Francesco Falcone",
+        "Lukas Cavigelli"
+      ],
+      "summary": "Interconnect provisioning is a first-order design problem for prefill/decode-disaggregated Mixture-of-Experts (MoE) serving, yet aggregate communication costs do not identify the limiting resource or the optimization that addresses it. We introduce boundness, a per-node attribution of wall-clock time to compute, memory, network transmission, network latency, and synchronization. A trace-driven discrete-event fabric simulator computes this attribution using published microbenchmarks, with wafer router measurements as a reference and checks against production deployments. We replay DeepSeek-V3 decode from a System-on-Wafer (SoW) network-on-chip (NoC) to rack-, pod-, and cluster-scale networks, and four additional MoE models on the SoW. The attribution yields an accounting law with three levers for fabric sizing. Replicating the always-on shared expert removes a structural serialization bottleneck. Dispatch choice affects transmission time; we compare point-to-point all-to-all, all-gather, and router-level multicast. Speculative decoding amortizes the latency term over the mean accepted length. Bandwidth sensitivity depends on batch size: small batches gain little from wider links, while large batches benefit until memory limits performance, spanning 2.0 to 167 ktoken/s on one 2\\,TB/s SoW fabric. MoE layers dominate fabric time, identifying where interconnect improvements can reduce decode time.",
+      "reason": "近 30 天；关键词：cs.AR, latency, prefill。Interconnect provisioning is a first-order design problem for prefill/decode-disaggregated Mixture-of-Experts (MoE) serving, yet a...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.AR",
+        "latency",
+        "prefill",
+        "production",
+        "serving",
+        "speculative"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T08:40:08Z",
+      "url": "https://arxiv.org/abs/2612.24012",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24012v1"
+    },
+    {
+      "id": "arxiv-2612.24005",
+      "title": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+      "authors": [
+        "Dongsheng Xu",
+        "Boheng Chen",
+        "Shuai Cao",
+        "Yu You",
+        "Hanyu Hu",
+        "Libin Cen",
+        "Erdeji Sun",
+        "Yixuan Liao",
+        "Xiaoxin Chen"
+      ],
+      "summary": "On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and dynamic expert loading enable larger models under tight memory budgets, but fixed subnetworks can compromise quality by limiting token-level routing, while dynamic loading incurs weight-transfer overhead during prefill and decoding. We propose CAPE-MoE (Context-Adaptive Pooling of Experts), which constructs a shared expert pool for each segment. The router retains the anchor token's top-ranked experts and selects the remaining candidates by combining the anchor's scores with the preceding segment's mean routing probabilities. Each token then selects its own subset of experts from the pool. At the SwiftKV boundary, a second routing stage uses representations updated by preceding MoE layers to select experts for subsequent layers. SwiftKV constructs their KV caches from the same boundary representations, reducing prefill computation while retaining full-depth decoding. At matched expert-weight traffic per generated token, CAPE-MoE outperforms Static S-MoE (S=16) on six of seven benchmarks after 300B-token pretraining and all six after instruction tuning, with comparable theoretical decoding throughput.",
+      "reason": "近 30 天；关键词：cs.LG, kv-cache, prefill。On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwi...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "kv-cache",
+        "prefill",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T08:33:57Z",
+      "url": "https://arxiv.org/abs/2612.24005",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24005v1"
+    },
+    {
+      "id": "arxiv-2612.23957",
+      "title": "PACE: PCIe Arbitration for Co-located GPU Execution",
+      "authors": [
+        "Aditya K Kamath",
+        "Arvind Krishnamurthy",
+        "Simon Peter"
+      ],
+      "summary": "High GPU demands and expenses cause operators to frequently co-locate applications to improve GPU utilization. There is currently no effective method to arbitrate the PCIe link, which connects the GPU and CPU, across applications --- a critical point of contention when applications use large CPU memory to store data and stream across PCIe. We present PACE, PCIe Arbitration for Co-located Execution, which divides PCIe bandwidth across concurrent GPU applications. Arbitrating PCIe is difficult, as GPU-initiated accesses to CPU memory are fine-grained loads/stores indistinguishable from GPU memory accesses, and CPU-initiated transfers must adhere to stream semantics. PACE consists of two parts, PACE-GPU and PACE-CPU, managing accesses from the GPU and CPU, respectively, and handling the intricacies of each. PACE-GPU gates GPU-initiated accesses using credits and a few monitor GPU threads that arbitrate bandwidth at microsecond scales. PACE-CPU uses a server process that arbitrates PCIe requests while preserving CUDA stream semantics, splitting large transfers into smaller chunks so a high-priority copy never waits long behind a lower-priority one. We provide a library interposer and an LLVM recompilation pass using taint tracking, allowing integration with applications without manual code rewriting. PACE lets a latency-critical DLRM inference engine co-locate with a GNN training framework while staying within the required SLO, improving p50 and p99 inference latencies by 1.9X and 3.8X compared to MPS co-location. PACE also improves the throughput of an offloaded LLM inference framework by 73% when co-located with a PCIe-intensive process, reaching within 5% of isolated performance.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.OS, inference。High GPU demands and expenses cause operators to frequently co-locate applications to improve GPU utilization. There is currently...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "nvidia",
+        "cs.OS",
         "inference",
+        "latency",
+        "llm",
+        "serving",
+        "slo"
+      ],
+      "signal": 99,
+      "source": "NVIDIA/arXiv",
+      "publishedAt": "2026-12-15T07:55:33Z",
+      "url": "https://arxiv.org/abs/2612.23957",
+      "pdfUrl": "https://arxiv.org/pdf/2612.23957v1"
+    },
+    {
+      "id": "arxiv-2612.23920",
+      "title": "Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models",
+      "authors": [
+        "Yihao Liang",
+        "Niraj K. Jha"
+      ],
+      "summary": "Hybrid language models interleave recurrent and attention layers, writing a fixed-size recurrent state and a key-value (KV) cache in sequence. On exact retrieval across four hybrid models, swapping the final state flips none of the answers. However, replacing recurrent-block contributions during prefill flips all of them. A query-time swap measures only what the final state holds; it misses what earlier recurrence already wrote into the KV cache. These results support a compute-commit-retrieve pathway: Recurrent blocks compute, attention layers commit to the KV cache, and the query retrieves. We trace this pathway by replacing recurrent-block contributions during prefill with counterfactual ones, recomputing (KV*, S*), and keeping only one modified memory before the query. Keeping only KV* preserves 70-93% of the prefill shift in answer margin, whereas keeping only S* flips no answer. On exact retrieval, this KV-carried shift lies mainly at the evidence token, inside the value vectors of a few deep attention KV heads. Under competing facts, entity-label bindings lie at each name, or at the next token in the Mamba-2 model, and resolve at read time. The same pathway extends to 8k-token contexts and complete generated outputs across SQuAD, reasoning, dialogue, and biographies. Overwriting only the KV entries of an edited SQuAD name and its next token recovers 84-93% of edited answers while recomputing four tokens instead of about 100. Evaluating a memory in a multi-memory model, therefore, requires tracing what it writes during prefill, not only what it holds at query time.",
+      "reason": "近 30 天；关键词：cs.CL, kv-cache, prefill。Hybrid language models interleave recurrent and attention layers, writing a fixed-size recurrent state and a key-value (KV) cache...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.CL",
+        "kv-cache",
+        "prefill",
+        "retrieval"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T07:29:16Z",
+      "url": "https://arxiv.org/abs/2612.23920",
+      "pdfUrl": "https://arxiv.org/pdf/2612.23920v1"
+    },
+    {
+      "id": "arxiv-2612.23918",
+      "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+      "authors": [
+        "Peixiang Tan",
+        "Shuang Li",
+        "Runping Chen",
+        "Shuai Yuan",
+        "Jihuan Li",
+        "Yiran Xiong",
+        "Hengan Zhou",
+        "Minjie Zhang",
+        "Zeyong Cai",
+        "Yunxing Chen",
+        "Beirong Zhou",
+        "Meiqing Zhang"
+      ],
+      "summary": "Speculative decoding accelerates large language model (LLM) inference and rollout-intensive workflows such as reinforcement learning (RL). However, newly released target models require standalone drafter training, while policy updates during RL may rapidly degrade fixed drafters. We introduce SpeCo, a unified framework supporting both standalone pre-training and online co-training alongside iteratively updated RL policies. For standalone training, SpeCo decouples target feature generation from drafter optimization via asynchronous execution and reference-based delivery. For online co-training, SpeCo reuses rollout responses and captures target features during existing old-policy computations, eliminating redundant forward passes. Furthermore, acceptance-guided control and coordinated weight publication minimize adaptation overhead across synchronous and asynchronous RL, while Bubble Time overlaps drafter updates with rollout idle windows. By reusing RL computation and hiding adaptation overhead, SpeCo accelerates RL training while producing an optimized drafter on the fly. Experiments with Qwen3-8B demonstrate that SpeCo achieves rollout and end-to-end training-step speedups of $2.80\\times$ and $1.50\\times$ on GPUs, and $2.68\\times$ and $1.58\\times$ on NPUs, respectively, including all online adaptation costs. In standalone training, SpeCo matches mainstream acceptance lengths across two hardware platforms and five datasets, while timing measurements further exhibit modestly lower training step latency and reduced data waiting overhead. Code is released at https://github.com/verl-project/verl-SpeCo.",
+      "reason": "近 30 天；关键词：cs.LG, dataset, inference。Speculative decoding accelerates large language model (LLM) inference and rollout-intensive workflows such as reinforcement learni...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "dataset",
+        "inference",
+        "latency",
         "llm",
         "speculative"
       ],
       "signal": 99,
-      "source": "Meta/arXiv",
-      "publishedAt": "2026-12-14T10:02:52Z",
-      "url": "https://arxiv.org/abs/2612.21876",
-      "pdfUrl": "https://arxiv.org/pdf/2612.21876v1"
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T07:27:51Z",
+      "url": "https://arxiv.org/abs/2612.23918",
+      "pdfUrl": "https://arxiv.org/pdf/2612.23918v1"
     },
     {
-      "id": "arxiv-2612.21787",
-      "title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation",
+      "id": "arxiv-2612.23699",
+      "title": "Feeding Draft Models Richer Target Features: Sparse Feature Fusion and Slot Mixing for Speculative Decoding",
       "authors": [
-        "Seonwoo Choi",
-        "Kibum Kim",
-        "Chanyoung Park",
-        "Donghyun Kim"
+        "Rui Guo",
+        "Xiandong Zhao",
+        "Tiantian Han",
+        "Lu Tian"
       ],
-      "summary": "With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leveraged them to process heterogeneous sources of user-interacted items for recommendation. By fine-tuning VLMs on user interaction data, prior works have adapted these models to capture user preferences, enabling personalized multimodal recommendation. Despite these advances, however, we identify two key limitations: 1) the visual features directly extracted by vision encoders (e.g., CLIP) are insufficient for capturing personalized user preferences, as such encoders are generally trained for generic visual perception rather than capturing user-specific preferences; and 2) existing VLM-based methods often underutilize visual features of user-interacted items in later LLM layers, relying instead on textual descriptions for recommendation -- an unexpected bias that diminishes the contribution of visual features. To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. Specifically, we employ dual contrastive learning, where each module is equipped with its own contrastive objective: The PVRL module learns personalized visual features from user interaction history, while the PMA module enhances the contribution of visual features to the VLMs by explicitly aligning them with text features. Extensive experiments on real-world Amazon and H&M Fashion datasets demonstrate that PerVRA consistently outperforms strong VLM-based methods over diverse personalized tasks. Moreover, our ablation studies show that addressing these two limitations is critical for building effective VLM-based recommender systems.",
-      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, alignment。With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leverage...",
-      "area": "推荐算法",
+      "summary": "Block-parallel speculative decoding accelerates large language model inference by drafting multiple tokens in one forward pass and verifying them in parallel, while preserving the target model's output distribution. Despite the computational benefits of eliminating sequential drafting, the resulting one-pass design creates two structural challenges: the drafter must gather rich target context at once without excessive capture and aggregation overhead, and differentiate all mask slots without iterative feedback. In response, we present DFusion, a plug-and-play architecture that co-designs training and serving to address both bottlenecks. SSM (Sparsity-driven Source Mixing) enriches target-feature conditioning and learns sparse source mixtures, which are accumulated directly in the target forward pass to reduce serving overhead. SlotMix introduces signed per-channel slot operators at residual boundaries, enabling efficient differentiation of draft slots. In addition, DFusion can be smoothly integrated into mainstream block-parallel drafter architectures, including DFLASH2, DSpark, and Domino, in a plug-and-play manner. Through a prototype implementation on SGLang and comprehensive experiments with Qwen3-4B on six benchmarks, DFusion improves acceptance length by up to 5.9% and output TPS by up to 13.8% compared with state-of-the-art block-parallel drafters.",
+      "reason": "近 30 天；关键词：cs.LG, efficient, inference。Block-parallel speculative decoding accelerates large language model inference by drafting multiple tokens in one forward pass and...",
+      "area": "LLM 推理优化",
       "tags": [
-        "amazon",
-        "cs.IR",
-        "alignment",
-        "dataset",
-        "llm",
-        "multimodal",
-        "recommendation"
+        "cs.LG",
+        "efficient",
+        "inference",
+        "serving",
+        "slo",
+        "speculative"
       ],
       "signal": 99,
-      "source": "Amazon/arXiv",
-      "publishedAt": "2026-12-14T08:55:46Z",
-      "url": "https://arxiv.org/abs/2612.21787",
-      "pdfUrl": "https://arxiv.org/pdf/2612.21787v1"
+      "source": "arXiv",
+      "publishedAt": "2026-12-15T04:15:28Z",
+      "url": "https://arxiv.org/abs/2612.23699",
+      "pdfUrl": "https://arxiv.org/pdf/2612.23699v1"
     }
   ]
 }

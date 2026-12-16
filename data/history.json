@@ -1,7 +1,273 @@
 {
-  "generatedAt": "2026-12-15T23:50:33.563949+08:00",
+  "generatedAt": "2026-12-16T17:39:22.813507+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-16",
+      "generatedAt": "2026-12-16T17:39:22.813507+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.25078",
+          "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+          "authors": [
+            "Yasmin Moslem",
+            "John D. Kelleher"
+          ],
+          "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.PF, inference。Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measu...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.PF",
+            "inference",
+            "latency",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-15T18:38:29Z",
+          "url": "https://arxiv.org/abs/2612.25078",
+          "pdfUrl": "https://arxiv.org/pdf/2612.25078v1"
+        },
+        {
+          "id": "arxiv-2612.24686",
+          "title": "Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill",
+          "authors": [
+            "Hannah Atmer",
+            "Stefanos Kaxiras"
+          ],
+          "summary": "An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half. A prompt brings thousands of tokens, but a pass can apply a streamed weight to only as many tokens as the accelerator keeps up with at the fiber rate: 262 at 3.2 TB/s. Long prompts must be chunked over many passes or spread over many accelerators with context parallelism (CP). We show that prefill on OBM wants a slower fiber. At the compute knee, prefill throughput does not depend on the fiber rate, so lighting k times fewer wavelengths per prefill accelerator raises the tokens per pass k-fold for free. We call an OBM whose prefill lines run slower than its decode line asymmetric. The larger batch hides CP's key-value exchange behind attention, gives the routed experts of mixture-of-experts models enough tokens to use much more of their compute, and frees wavelengths for independent lockstep sublines. Its price is on-chip capacity: the stationary activations grow with k, from 8 MB at full rate to 130 MB at k = 16. On 80,000 accelerators serving Llama-3.1-405B, Llama-4-Maverick and DeepSeek-V4-Pro on ShareChat, asymmetric OBM with CP delivers 0.94 times, 0.71 times and 0.88 times the prefill throughput of an HBM baseline at 1.01 times, 1.08 times and 0.99 times its energy per token, prefills a 32k-token prompt in 0.06-0.34 seconds, and removes 4.00-8.44 PB of HBM. Chunking alone loses 2-9% more throughput to attention slack and takes 2.3-3.8 seconds for the same prompt. With prefix caching, chat prefill shrinks to one new token per ten output tokens; running it inside the decode line then cuts the median TTFT by up to 11 times and avoids moving cached KV, but it does not raise throughput and needs a fallback pool sized for peaks.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AR, energy。An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-station...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.AR",
+            "energy",
+            "llm",
+            "prefill",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-15T15:34:29Z",
+          "url": "https://arxiv.org/abs/2612.24686",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24686v1"
+        },
+        {
+          "id": "arxiv-2612.24258",
+          "title": "Highly Efficient Cache-Compliant Sequence Labelling Using Parallel Decision Probes",
+          "authors": [
+            "Rishi Ravikumar",
+            "Riza Batista-Navarro"
+          ],
+          "summary": "We propose a highly efficient method for sequence labelling with decoder LLMs. Inspired by System-1 decision models, it uses independent probes to decide a label for each token in parallel, directly on the KV cache. It labels text up to $63\\times$ faster and trains up to $2.8\\times$ faster, while matching or exceeding the accuracy of fine-tuned LLM baselines across four open-weight models and three benchmarks. Probe independence also enables early exit and training subsampling for further efficiency gains, as well as selective labelling, streaming and corrective labelling, making the method well-suited to LLM applications, including agents, where labelling must keep pace with generation at low latency and cost.",
+          "reason": "近 30 天；关键词：cs.CL, efficient, kv-cache。We propose a highly efficient method for sequence labelling with decoder LLMs. Inspired by System-1 decision models, it uses indep...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "efficient",
+            "kv-cache",
+            "latency",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T11:21:20Z",
+          "url": "https://arxiv.org/abs/2612.24258",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24258v1"
+        },
+        {
+          "id": "arxiv-2612.24055",
+          "title": "Extracting Task-Specific Submodels from Large Language Models at the Neuron Level",
+          "authors": [
+            "Jorge García-Carrasco",
+            "Alejandro Maté",
+            "Juan Trujillo"
+          ],
+          "summary": "Large language models (LLMs) handle many tasks, but serving a full model in a single-task pipeline wastes compute. Existing circuit-extraction methods build standalone submodels by removing entire attention heads or multilayer perceptron (MLP) blocks, a granularity too coarse for practical deployment budgets. We move extraction to individual MLP neurons, scoring channels with a task-margin objective and a Fisher-diagonal saliency, ranking them globally to set each layer's width, and removing them over 32 iterative steps. We evaluate indirect object identification, multiple-choice arithmetic addition, color copying, and science question answering across Llama-3.1-8B, Qwen3-4B, and Mistral-7B-v0.3, alongside a 27B-parameter scaling test on Qwen3.8-27B. On Llama-3.1-8B, deleting 16 of 32 MLP blocks saves 34.85% of floating-point operations (FLOPs) but drops accuracy to between 0.048 and 0.523; at the same 34.85% FLOPs reduction, our neuron submodel maintains 0.836 to 1.000, and the smallest submodel retaining 95% of parent accuracy saves 27.9% to 55.8% of FLOPs. Task specificity, measured as accuracy under own-task versus wrong-task calibration, is strong for arithmetic addition but unstable for color copying. Under white-box adversarial suffixes, attack success rates relative to the parent change by -11.6, +2.4, and +3.2 percentage points on Llama-3.1-8B and +1.4 to +3.7 on Mistral-7B-v0.3, whereas Qwen3-4B drops by 41.9 to 53.8 points ($p < 0.001$), an ordering clean decision margins do not explain. These findings establish neuron-level extraction as a practical way to build standalone single-task LLMs, while showing that clean accuracy alone guarantees neither behavioral isolation nor predictable adversarial robustness.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, llm。Large language models (LLMs) handle many tasks, but serving a full model in a single-task pipeline wastes compute. Existing circui...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.LG",
+            "llm",
+            "ranking",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-15T09:08:15Z",
+          "url": "https://arxiv.org/abs/2612.24055",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24055v1"
+        },
+        {
+          "id": "arxiv-2612.24012",
+          "title": "Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters",
+          "authors": [
+            "Renzo Andri",
+            "Ahmet Caner Yüzügüler",
+            "Donato Francesco Falcone",
+            "Lukas Cavigelli"
+          ],
+          "summary": "Interconnect provisioning is a first-order design problem for prefill/decode-disaggregated Mixture-of-Experts (MoE) serving, yet aggregate communication costs do not identify the limiting resource or the optimization that addresses it. We introduce boundness, a per-node attribution of wall-clock time to compute, memory, network transmission, network latency, and synchronization. A trace-driven discrete-event fabric simulator computes this attribution using published microbenchmarks, with wafer router measurements as a reference and checks against production deployments. We replay DeepSeek-V3 decode from a System-on-Wafer (SoW) network-on-chip (NoC) to rack-, pod-, and cluster-scale networks, and four additional MoE models on the SoW. The attribution yields an accounting law with three levers for fabric sizing. Replicating the always-on shared expert removes a structural serialization bottleneck. Dispatch choice affects transmission time; we compare point-to-point all-to-all, all-gather, and router-level multicast. Speculative decoding amortizes the latency term over the mean accepted length. Bandwidth sensitivity depends on batch size: small batches gain little from wider links, while large batches benefit until memory limits performance, spanning 2.0 to 167 ktoken/s on one 2\\,TB/s SoW fabric. MoE layers dominate fabric time, identifying where interconnect improvements can reduce decode time.",
+          "reason": "近 30 天；关键词：cs.AR, latency, prefill。Interconnect provisioning is a first-order design problem for prefill/decode-disaggregated Mixture-of-Experts (MoE) serving, yet a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AR",
+            "latency",
+            "prefill",
+            "production",
+            "serving",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T08:40:08Z",
+          "url": "https://arxiv.org/abs/2612.24012",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24012v1"
+        },
+        {
+          "id": "arxiv-2612.24005",
+          "title": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+          "authors": [
+            "Dongsheng Xu",
+            "Boheng Chen",
+            "Shuai Cao",
+            "Yu You",
+            "Hanyu Hu",
+            "Libin Cen",
+            "Erdeji Sun",
+            "Yixuan Liao",
+            "Xiaoxin Chen"
+          ],
+          "summary": "On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and dynamic expert loading enable larger models under tight memory budgets, but fixed subnetworks can compromise quality by limiting token-level routing, while dynamic loading incurs weight-transfer overhead during prefill and decoding. We propose CAPE-MoE (Context-Adaptive Pooling of Experts), which constructs a shared expert pool for each segment. The router retains the anchor token's top-ranked experts and selects the remaining candidates by combining the anchor's scores with the preceding segment's mean routing probabilities. Each token then selects its own subset of experts from the pool. At the SwiftKV boundary, a second routing stage uses representations updated by preceding MoE layers to select experts for subsequent layers. SwiftKV constructs their KV caches from the same boundary representations, reducing prefill computation while retaining full-depth decoding. At matched expert-weight traffic per generated token, CAPE-MoE outperforms Static S-MoE (S=16) on six of seven benchmarks after 300B-token pretraining and all six after instruction tuning, with comparable theoretical decoding throughput.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, prefill。On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwi...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "prefill",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T08:33:57Z",
+          "url": "https://arxiv.org/abs/2612.24005",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24005v1"
+        },
+        {
+          "id": "arxiv-2612.23957",
+          "title": "PACE: PCIe Arbitration for Co-located GPU Execution",
+          "authors": [
+            "Aditya K Kamath",
+            "Arvind Krishnamurthy",
+            "Simon Peter"
+          ],
+          "summary": "High GPU demands and expenses cause operators to frequently co-locate applications to improve GPU utilization. There is currently no effective method to arbitrate the PCIe link, which connects the GPU and CPU, across applications --- a critical point of contention when applications use large CPU memory to store data and stream across PCIe. We present PACE, PCIe Arbitration for Co-located Execution, which divides PCIe bandwidth across concurrent GPU applications. Arbitrating PCIe is difficult, as GPU-initiated accesses to CPU memory are fine-grained loads/stores indistinguishable from GPU memory accesses, and CPU-initiated transfers must adhere to stream semantics. PACE consists of two parts, PACE-GPU and PACE-CPU, managing accesses from the GPU and CPU, respectively, and handling the intricacies of each. PACE-GPU gates GPU-initiated accesses using credits and a few monitor GPU threads that arbitrate bandwidth at microsecond scales. PACE-CPU uses a server process that arbitrates PCIe requests while preserving CUDA stream semantics, splitting large transfers into smaller chunks so a high-priority copy never waits long behind a lower-priority one. We provide a library interposer and an LLVM recompilation pass using taint tracking, allowing integration with applications without manual code rewriting. PACE lets a latency-critical DLRM inference engine co-locate with a GNN training framework while staying within the required SLO, improving p50 and p99 inference latencies by 1.9X and 3.8X compared to MPS co-location. PACE also improves the throughput of an offloaded LLM inference framework by 73% when co-located with a PCIe-intensive process, reaching within 5% of isolated performance.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.OS, inference。High GPU demands and expenses cause operators to frequently co-locate applications to improve GPU utilization. There is currently...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.OS",
+            "inference",
+            "latency",
+            "llm",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-15T07:55:33Z",
+          "url": "https://arxiv.org/abs/2612.23957",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23957v1"
+        },
+        {
+          "id": "arxiv-2612.23920",
+          "title": "Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models",
+          "authors": [
+            "Yihao Liang",
+            "Niraj K. Jha"
+          ],
+          "summary": "Hybrid language models interleave recurrent and attention layers, writing a fixed-size recurrent state and a key-value (KV) cache in sequence. On exact retrieval across four hybrid models, swapping the final state flips none of the answers. However, replacing recurrent-block contributions during prefill flips all of them. A query-time swap measures only what the final state holds; it misses what earlier recurrence already wrote into the KV cache. These results support a compute-commit-retrieve pathway: Recurrent blocks compute, attention layers commit to the KV cache, and the query retrieves. We trace this pathway by replacing recurrent-block contributions during prefill with counterfactual ones, recomputing (KV*, S*), and keeping only one modified memory before the query. Keeping only KV* preserves 70-93% of the prefill shift in answer margin, whereas keeping only S* flips no answer. On exact retrieval, this KV-carried shift lies mainly at the evidence token, inside the value vectors of a few deep attention KV heads. Under competing facts, entity-label bindings lie at each name, or at the next token in the Mamba-2 model, and resolve at read time. The same pathway extends to 8k-token contexts and complete generated outputs across SQuAD, reasoning, dialogue, and biographies. Overwriting only the KV entries of an edited SQuAD name and its next token recovers 84-93% of edited answers while recomputing four tokens instead of about 100. Evaluating a memory in a multi-memory model, therefore, requires tracing what it writes during prefill, not only what it holds at query time.",
+          "reason": "近 30 天；关键词：cs.CL, kv-cache, prefill。Hybrid language models interleave recurrent and attention layers, writing a fixed-size recurrent state and a key-value (KV) cache...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "kv-cache",
+            "prefill",
+            "retrieval"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T07:29:16Z",
+          "url": "https://arxiv.org/abs/2612.23920",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23920v1"
+        },
+        {
+          "id": "arxiv-2612.23918",
+          "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+          "authors": [
+            "Peixiang Tan",
+            "Shuang Li",
+            "Runping Chen",
+            "Shuai Yuan",
+            "Jihuan Li",
+            "Yiran Xiong",
+            "Hengan Zhou",
+            "Minjie Zhang",
+            "Zeyong Cai",
+            "Yunxing Chen",
+            "Beirong Zhou",
+            "Meiqing Zhang"
+          ],
+          "summary": "Speculative decoding accelerates large language model (LLM) inference and rollout-intensive workflows such as reinforcement learning (RL). However, newly released target models require standalone drafter training, while policy updates during RL may rapidly degrade fixed drafters. We introduce SpeCo, a unified framework supporting both standalone pre-training and online co-training alongside iteratively updated RL policies. For standalone training, SpeCo decouples target feature generation from drafter optimization via asynchronous execution and reference-based delivery. For online co-training, SpeCo reuses rollout responses and captures target features during existing old-policy computations, eliminating redundant forward passes. Furthermore, acceptance-guided control and coordinated weight publication minimize adaptation overhead across synchronous and asynchronous RL, while Bubble Time overlaps drafter updates with rollout idle windows. By reusing RL computation and hiding adaptation overhead, SpeCo accelerates RL training while producing an optimized drafter on the fly. Experiments with Qwen3-8B demonstrate that SpeCo achieves rollout and end-to-end training-step speedups of $2.80\\times$ and $1.50\\times$ on GPUs, and $2.68\\times$ and $1.58\\times$ on NPUs, respectively, including all online adaptation costs. In standalone training, SpeCo matches mainstream acceptance lengths across two hardware platforms and five datasets, while timing measurements further exhibit modestly lower training step latency and reduced data waiting overhead. Code is released at https://github.com/verl-project/verl-SpeCo.",
+          "reason": "近 30 天；关键词：cs.LG, dataset, inference。Speculative decoding accelerates large language model (LLM) inference and rollout-intensive workflows such as reinforcement learni...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "dataset",
+            "inference",
+            "latency",
+            "llm",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T07:27:51Z",
+          "url": "https://arxiv.org/abs/2612.23918",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23918v1"
+        },
+        {
+          "id": "arxiv-2612.23699",
+          "title": "Feeding Draft Models Richer Target Features: Sparse Feature Fusion and Slot Mixing for Speculative Decoding",
+          "authors": [
+            "Rui Guo",
+            "Xiandong Zhao",
+            "Tiantian Han",
+            "Lu Tian"
+          ],
+          "summary": "Block-parallel speculative decoding accelerates large language model inference by drafting multiple tokens in one forward pass and verifying them in parallel, while preserving the target model's output distribution. Despite the computational benefits of eliminating sequential drafting, the resulting one-pass design creates two structural challenges: the drafter must gather rich target context at once without excessive capture and aggregation overhead, and differentiate all mask slots without iterative feedback. In response, we present DFusion, a plug-and-play architecture that co-designs training and serving to address both bottlenecks. SSM (Sparsity-driven Source Mixing) enriches target-feature conditioning and learns sparse source mixtures, which are accumulated directly in the target forward pass to reduce serving overhead. SlotMix introduces signed per-channel slot operators at residual boundaries, enabling efficient differentiation of draft slots. In addition, DFusion can be smoothly integrated into mainstream block-parallel drafter architectures, including DFLASH2, DSpark, and Domino, in a plug-and-play manner. Through a prototype implementation on SGLang and comprehensive experiments with Qwen3-4B on six benchmarks, DFusion improves acceptance length by up to 5.9% and output TPS by up to 13.8% compared with state-of-the-art block-parallel drafters.",
+          "reason": "近 30 天；关键词：cs.LG, efficient, inference。Block-parallel speculative decoding accelerates large language model inference by drafting multiple tokens in one forward pass and...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "efficient",
+            "inference",
+            "serving",
+            "slo",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T04:15:28Z",
+          "url": "https://arxiv.org/abs/2612.23699",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23699v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "generatedAt": "2026-12-15T23:50:33.563949+08:00",
@@ -21942,295 +22208,6 @@
           "publishedAt": "2026-08-24T21:30:11Z",
           "url": "https://arxiv.org/abs/2608.23843",
           "pdfUrl": "https://arxiv.org/pdf/2608.23843v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-26",
-      "generatedAt": "2026-08-26T06:14:49.482817+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.23167",
-          "title": "Accelerating Diffusion Language Models via Structured Suffix Modeling",
-          "authors": [
-            "Zifeng Cheng",
-            "Keda Li",
-            "Zhiwei Jiang",
-            "Cong Wang",
-            "Fei Shen",
-            "Qing Gu"
-          ],
-          "summary": "Diffusion Language Models (DLMs) exhibit strong parallel decoding capabilities by denoising multiple tokens in a single generation step. However, this parallelism comes with substantial computational overhead, as each step requires interactions with all suffix tokens. Existing methods typically reduce this cost by retaining only a local suffix window as a substitute for the full suffix. Despite their effectiveness, these methods overlook the structural heterogeneity across suffix regions and re-initialize suffix tokens with identical representations at each timestep. To this end, we propose a structured suffix modeling method for efficient DLM inference. Specifically, we divide the suffix into three regions, i.e., the local, middle, and tail regions, and retain different numbers of suffix tokens in each region according to their structural roles. Moreover, we incorporate the decoding results from the previous step into the suffix token representations at the current step, allowing them to carry evolving denoising information across generation steps. Notably, our method is training-free and orthogonal to several existing acceleration techniques, such as parallel decoding strategies and KV cache. Empirical results across multiple benchmarks on three DLMs demonstrate that our method can further accelerate DLM inference and improve performance in most cases. In particular, in long-sequence inference, our method achieves up to a \\(72.81\\times\\) speedup when combined with other acceleration techniques. Our code is available at https://github.com/zifengcheng/SSM.",
-          "reason": "近 30 天；关键词：cs.CL, efficient, inference。Diffusion Language Models (DLMs) exhibit strong parallel decoding capabilities by denoising multiple tokens in a single generation...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "efficient",
-            "inference",
-            "kv-cache"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T12:13:34Z",
-          "url": "https://arxiv.org/abs/2608.23167",
-          "pdfUrl": "https://arxiv.org/pdf/2608.23167v1"
-        },
-        {
-          "id": "arxiv-2608.23154",
-          "title": "The Disconnect Between Better Descriptive Reasoning Trace Quality and Recommendation Effectiveness",
-          "authors": [
-            "Gustavo Penha",
-            "Juan Elenter",
-            "Claudia Hauff",
-            "Hugues Bouchard",
-            "Paul Bennett",
-            "Mounia Lalmas"
-          ],
-          "summary": "Recent work has focused on improving explicit natural-language descriptive reasoning traces for generative recommendation. This includes systems that augment semantic ID (SID) prediction with chain-of-thought reasoning. However, because SIDs are opaque learned identifiers rather than natural language, they require costly alignment before an LLM can reason over them. This provides a controlled experimental setting in which both item representation (Title vs. SID) and semantic grounding (minimal vs. extensive SID alignment) can be varied independently. We therefore present the first controlled comparison of descriptive reasoning trace quality across semantic IDs and natural-language titles in a 2 x 2 factorial study on three Amazon product domains using a shared Qwen3-1.7B backbone. We find that introducing explicit descriptive reasoning traces reduces traditional offline recommendation effectiveness under standard SFT and RL training, even though natural language titles produce substantially more grounded and interpretable traces. Extensive SID alignment improves descriptive trace quality but not traditional offline recommendation effectiveness, while a richer reward signal partially recovers performance. Overall, our results show that improving descriptive reasoning trace quality is not, by itself, sufficient to consistently improve traditional offline recommendation effectiveness under the training objectives and evaluation protocols studied here.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, alignment。Recent work has focused on improving explicit natural-language descriptive reasoning traces for generative recommendation. This in...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.IR",
-            "alignment",
-            "generative-recommendation",
-            "llm",
-            "recommendation",
-            "semantic-id"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-24T11:58:31Z",
-          "url": "https://arxiv.org/abs/2608.23154",
-          "pdfUrl": "https://arxiv.org/pdf/2608.23154v1"
-        },
-        {
-          "id": "arxiv-2608.22917",
-          "title": "TSWAP: A Multilingual Retrieval-Augmented Thai Wellness Advisor",
-          "authors": [
-            "Pornthep Ukosaramig",
-            "Kobkrit Viriyayudhakorn"
-          ],
-          "summary": "We present TSWAP, a deployed eight-language conversational wellness advisor grounded, via retrieval-augmented generation, in a verified knowledge base of Thai traditional medicine and certified wellness providers. An unmodified open-weight LLM (Qwen3.6-35B-A3B on vLLM) is grounded on a ~30.6K-chunk Thai index by a hybrid dense-sparse retriever with cross-encoder reranking; a first-turn query classifier forces tool-based retrieval for entity lookups; a rule-based safety layer enforces medical scope and Thai emergency routing; and all eight languages are served zero-shot with translate-then-retrieve. We release the first Thai traditional-medicine/wellness retrieval benchmark (50 questions with gold document IDs; Recall@5 = 0.88), production QA logs (91.1% test-retest pass over 259 cases), and a 71-question frontier no-retrieval probe showing what each grounding pillar contributes: without the safety prompt the backend model family produced a full drug-dosing schedule and complied with out-of-scope requests, and without the knowledge base it produced zero verifiable provider recommendations. We further report two transferable deployment findings: English-calibrated 4-bit AWQ quantization corrupts Thai tone marks, and forced-retrieval routing is necessary for reliable grounding.",
-          "reason": "近 30 天；关键词：cs.CL, deployed, llm。We present TSWAP, a deployed eight-language conversational wellness advisor grounded, via retrieval-augmented generation, in a ver...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "deployed",
-            "llm",
-            "production",
-            "quantization",
-            "ranking",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T07:54:07Z",
-          "url": "https://arxiv.org/abs/2608.22917",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22917v1"
-        },
-        {
-          "id": "arxiv-2608.22788",
-          "title": "TailSieve: Partial-Rollout-Guided Tail Routing for LLM Rollouts",
-          "authors": [
-            "Tianqi Xu",
-            "Lu Lv",
-            "Haoyang Huang",
-            "Wenjie Huang",
-            "Zhanming Shen",
-            "Yuhao Shen",
-            "Baolin Zhang",
-            "Xinyi Hu",
-            "Shuang Ge",
-            "Jun Dai",
-            "Tianyu Liu",
-            "Suorong Yang",
-            "Zhikai Li",
-            "Ye Bai",
-            "Jun Zhang",
-            "Lei Chen",
-            "Yue Li",
-            "Mingchen Wan"
-          ],
-          "summary": "Large-scale rollouts have become a core component of modern LLM systems, spanning reinforcement learning (RL) post-training, on-policy distillation (OPD), and sampling-heavy evaluation pipelines. Unlike online serving, which is typically optimized for request-level latency and throughput, a small number of long-tail generations can dominate the end-to-end makespan of an entire rollout step. In practice, rollout requests are often routed uniformly across replicas, which can place extremely long generations inside high-concurrency decoding batches. To address this, we present TailSieve, a partial-rollout-guided framework that jointly controls tail routing and replica allocation for LLM rollouts. In an idealized setting with known completion lengths, we show that makespan-optimal routing in the long-tail regime combines tail isolation with load balancing, and that a simple top-k policy closely approximates this offline optimum. Leveraging the observation that long-tail prompts tend to remain long-tailed across policy updates, TailSieve uses partial rollouts as a training-free signal for identifying candidate tail groups. A hierarchical controller then jointly adapts the number of isolated groups and the replica split between the tail and bulk pools using collected response-work history and a measured concurrency-throughput model. TailSieve achieves up to 1.67x routing-only speedup over uniform group routing. The resulting low-concurrency tail pool further enables route-specialized speculative decoding with MTP or DFlash, achieving up to 2.59x speedup over uniform routing. Selected prompts are regenerated under the current policy, preserving on-policy generation and avoiding additional routing-induced length bias in steady state.",
-          "reason": "近 30 天；关键词：cs.AI, latency, llm。Large-scale rollouts have become a core component of modern LLM systems, spanning reinforcement learning (RL) post-training, on-po...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "latency",
-            "llm",
-            "serving",
-            "speculative",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T04:18:09Z",
-          "url": "https://arxiv.org/abs/2608.22788",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22788v1"
-        },
-        {
-          "id": "arxiv-2608.22761",
-          "title": "Don't Repeat Yourself: Stopping Verbatim Loops at Sampling Time",
-          "authors": [
-            "Philipp Emanuel Weidmann",
-            "Allen Roush",
-            "Judah Goldfeder",
-            "Sanjay Basu",
-            "Ravid Shwartz-Ziv"
-          ],
-          "summary": "Large Language Models generate text autoregressively, but open-ended generation is prone to verbatim looping, in which models repeat spans already present in context. Standard defenses such as repetition, presence, and frequency penalties and n-gram blocking act on token recurrence rather than the sequential structure of a loop, and often suppress looping only at strengths that also degrade formatting or fluency. We propose Don't Repeat Yourself (DRY), a sampling-time logit adjustment that penalizes a candidate token only when generating it would extend the current suffix into an exact continuation of a span seen earlier in the context. Sequence breakers protect chat templates and formatting tokens. Across models from 1.5B to 120B parameters, nine prompt families, and a 600-pair human study, DRY reduces suffix-extension rate by 47% while improving lexical diversity. An intervention-matched placebo produces no comparable reduction, identifying suffix matching as the operative mechanism. On AWQ-quantized 70B and 120B models, DRY reduces loop rate by roughly half while preserving MT-Bench, MMLU, and GSM8K performance, whereas standard alternatives lose measurable ground. DRY has been adopted by popular open-source LLM inference frameworks including llama.cpp, ExLlamaV2, and text-generation-webui, highlighting its practical impact on text generation.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.CL, inference。Large Language Models generate text autoregressively, but open-ended generation is prone to verbatim looping, in which models repe...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.CL",
-            "inference",
-            "llm",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-24T03:33:39Z",
-          "url": "https://arxiv.org/abs/2608.22761",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22761v1"
-        },
-        {
-          "id": "arxiv-2608.22758",
-          "title": "XTC: Head-Aware Sampling by Excluding Top Choices",
-          "authors": [
-            "Philipp Emanuel Weidmann",
-            "Allen Roush",
-            "Judah Goldfeder",
-            "Sanjay Basu",
-            "Ravid Shwartz-Ziv"
-          ],
-          "summary": "Standard decoding rules for autoregressive language models promote diversity by rescaling the full next-token distribution or truncating its low-probability tail. These strategies overlook a common regime of open-ended generation in which several continuations are plausible but too much probability mass remains concentrated on the most generic choice. We introduce XTC (Exclude Top Choices), a lightweight head-aware decoding operator that targets this regime directly. XTC identifies tokens whose probabilities exceed an absolute plausibility threshold $τ$: when at least two qualify, it removes the dominant eligible choices with probability $ρ$ and retains only the weakest plausible alternative before renormalization. Across 60 experiments on Gemma 3 27B Q4, Gemma 3 12B Q6, and DeepSeek R1 14B Q6, with scaling validation on Llama 3.3 70B Q4, XTC improves the diversity-repetition Pareto frontier. On creative generation, Distinct-2 increases by 11--15% and repeat trigrams decrease by 27--47% across the four models. Combined with temperature scaling, gains reach 38% in Distinct-2 and 71% in repeat-trigram reduction over baseline. A blinded Amazon Mechanical Turk study with 150 Master raters yields a 62.3% creativity preference for XTC ($p<10^{-4}$) without reduced fluency, while a GPT-4o control judge reproduces the Anthropic-judge direction on every measure. On IFEval with Llama 3.3 70B Q4, XTC preserves prompt-level strict accuracy within 1.7 percentage points of baseline while recovering most of the diversity gain; a temperature setting matched on Distinct-2 reduces IFEval by 8.8 points. The effect is additive with temperature and repetition penalties, robust across quantization levels and model families, and consistent across twelve prompt genres. XTC has been adopted by llama.cpp, ExLlamaV2, and text-generation-webui.",
-          "reason": "近 30 天；公司信号：Amazon, Anthropic, Meta；关键词：amazon, anthropic, meta。Standard decoding rules for autoregressive language models promote diversity by rescaling the full next-token distribution or trun...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "amazon",
-            "anthropic",
-            "meta",
-            "cs.CL",
-            "pareto",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "Amazon/Anthropic/arXiv",
-          "publishedAt": "2026-08-24T03:27:30Z",
-          "url": "https://arxiv.org/abs/2608.22758",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22758v1"
-        },
-        {
-          "id": "arxiv-2608.22753",
-          "title": "Beyond Factual Knowledge: Benchmarking and Learning Step-Level Procedural Rule Reasoning in Large Language Models",
-          "authors": [
-            "Bohan Yu",
-            "Pengfei Cao",
-            "Chen Han",
-            "Chenxi Zhou",
-            "Zhiheng Zhang",
-            "Zhiyang Xie",
-            "Wenhao Teng",
-            "Xiangwen Liao",
-            "Jun Zhao",
-            "Kang Liu"
-          ],
-          "summary": "Large language models (LLMs) excel at text understanding and generation, yet still struggle to reliably understand and apply externally provided procedural rules at scale. To evaluate this capability, we introduce RuleWorld, a large-scale benchmark that reformulates rules as globally reusable abstract units rather than instance-specific facts. In RuleWorld, several scenarios, including single-rule, parallel multi-rule, and multi-hop reasoning, are settled for comprehensive evaluation. We further propose DynaRule, an end-to-end framework that injects the given rules into the KV cache and turns retrieval into an internal, learnable, step-wise process. Specifically, DynaRule employs Stacked Step-Level Attention Training with a special <search> token to enable dynamic rule re-attention and updating during inference. In this way, the model can re-attend to the most relevant rules at each step, dynamically replacing outdated ones to support more stable multi-step reasoning. Experiments on RuleWorld show that existing LLMs face challenges under large rule pools, while DynaRule improves average QA accuracy by up to 19 points and achieves over 85% Recall@1 at 10K rules, outperforming strong baselines by large margins. We make our code and dataset available here: https://github.com/SharkSpicy-NLP/Beyond-Factual-Knowledge.",
-          "reason": "近 30 天；关键词：cs.CL, dataset, inference。Large language models (LLMs) excel at text understanding and generation, yet still struggle to reliably understand and apply exter...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "dataset",
-            "inference",
-            "kv-cache",
-            "llm",
-            "retrieval"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T03:22:45Z",
-          "url": "https://arxiv.org/abs/2608.22753",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22753v1"
-        },
-        {
-          "id": "arxiv-2608.22704",
-          "title": "WnW: Waxing-and-Waning KV Cache for Long-Form Speech LLMs",
-          "authors": [
-            "Yiming Yao",
-            "Chenyang Lyu",
-            "Xuanfan Ni",
-            "Longyue Wang",
-            "Weihua Luo",
-            "Yazheng Yang",
-            "Jinsong Su"
-          ],
-          "summary": "Long-form audio inputs make the KV cache the dominant memory cost of speech LLMs. Prefill-only KV compression methods permanently discard audio KV positions once evicted, with no pathway to recover them during decoding. We show this is fragile on long-form audio: prefill attention concentrates near the audio start (an attention-sink effect), while decode-time attention distributes broadly, and the two rankings overlap weakly. We propose WnW (Waxing-and-Waning KV cache), which classifies KV-heads into anchor, tidal, and fixed roles via offline calibration. Anchor heads remain on GPU and serve as a decode-time importance observer; tidal heads keep a CPU-resident complement that is recalled chunk-by-chunk based on aggregated anchor-head scores; fixed heads keep only an on-GPU subset, with the rest permanently discarded. On LibriSpeech-Long with two 3B backbones (Voxtral-mini-3b and Qwen2.5-Omni-3B), WnW preserves near-Full-Cache accuracy while keeping only 20% of audio tokens on GPU, where prefill-only baselines fail to terminate. Results generalize across language, task, and domain shifts, and CPU-GPU recall adds little decode-time overhead in our measurements.",
-          "reason": "近 30 天；关键词：cs.CL, kv-cache, llm。Long-form audio inputs make the KV cache the dominant memory cost of speech LLMs. Prefill-only KV compression methods permanently...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "kv-cache",
-            "llm",
-            "prefill",
-            "ranking"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T01:48:30Z",
-          "url": "https://arxiv.org/abs/2608.22704",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22704v1"
-        },
-        {
-          "id": "arxiv-2608.22643",
-          "title": "NeuroPrefetcher: Storage-Aware Sparse LLM Inference via Delta Prefetching",
-          "authors": [
-            "Nobel Dhar",
-            "Md Romyull Islam",
-            "Xuechen Zhang",
-            "Gongjin Sun",
-            "Sahidul Islam",
-            "Bobin Deng",
-            "Kun Suo"
-          ],
-          "summary": "Deploying large language models on edge devices is increasingly limited by a widening gap between model size and available memory. Existing approaches such as quantization, smaller models, and offloading can raise the effective memory limit, but they still assume that the model can be compressed or partitioned to fit within some budget. We target the harder model-exceeds-memory setting, in which the model remains larger than resident memory throughout execution and storage becomes an active source of weights on the critical path. We observe that MLP activity during autoregressive decoding has strong temporal locality: approximately 82-85% of active neurons persist from one token to the next. This means that most sparse weights needed for the current token are already resident, and only the newly needed rows must be fetched from storage. We present NeuroPrefetcher, a storage-backed LLM inference system that exploits this property through predictive delta prefetching. After layer 0, a single GPU-resident predictor, occupying 2.86% of base model parameters, predicts sparse activity for all downstream MLP layers in one forward pass. The runtime compares these predictions against resident GPU buffers and issues application-scheduled NVMe reads only for incoming delta rows, replacing reactive operating-system demand paging with explicit, model-aware weight movement. On real unified-memory edge hardware, NeuroPrefetcher achieves 7.9-12.0x speedup over llama.cpp across constrained memory budgets.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.DC, inference。Deploying large language models on edge devices is increasingly limited by a widening gap between model size and available memory....",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.DC",
-            "inference",
-            "llm",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-23T22:58:11Z",
-          "url": "https://arxiv.org/abs/2608.22643",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22643v1"
-        },
-        {
-          "id": "arxiv-2608.22110",
-          "title": "What actually runs: a measurement study of language model placement and decode speed on the Apple Neural Engine",
-          "authors": [
-            "Shahir M A"
-          ],
-          "summary": "We ask what gets a language model onto the Apple Neural Engine (ANE) and what makes it fast there, and we answer with three measurements. We sweep a 64-shape matrix of LLM primitives that varies how a computation is expressed while holding what it computes fixed, recording per-operation device support. We then train matched models across size and precision, with quantized checkpoints byte-identical in structure to their fp16 counterparts, so every deployment measurement is of a real trained artifact. And we read the ANE's memory-controller byte counters during inference, establishing what actually ran rather than what the compiler intended. We support every headline claim with at least two of these three measurement paths. We find that placement is a property of how a computation is expressed, not of what it computes: a fused RMSNorm is fully ANE-eligible while its arithmetically identical decomposition is CPU-only. Weight encoding gates the accelerator: CoreML assigns a 25.85M-parameter conv-heavy fp16 model entirely to the CPU (our counters confirm zero bytes through the engine), while the same graph in int8 or 2-bit returns to ~83% residency and runs 1.8-2.2x faster, and a smaller 22.29M all-attention fp16 model sits at 98.9%. Decode cost is bytes streamed per token, at a constant ~0.77 fraction of nominal encoding width across fp16, int8 and 2-bit. The smallest and fastest models we measured are ternary, and at matched size the operator mix barely moves either axis: every resident 25M ternary model lands within 10.0-10.8 MB and 0.62-0.64 ms/token. The headline pair is half-attention ternary at 25M (10.5 MB, 0.63 ms) and 50M (16.8 MB, 0.86 ms) - 9.8x and 6.1x smaller, 3.0x and 2.2x faster than the conv-heavy fp16 design this work began with. From these measurements we draw a design procedure: choose the encoding first, then spend the byte budget on parameters.",
-          "reason": "近 30 天；公司信号：Apple；关键词：apple, cs.LG, inference。We ask what gets a language model onto the Apple Neural Engine (ANE) and what makes it fast there, and we answer with three measur...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "apple",
-            "cs.LG",
-            "inference",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Apple/arXiv",
-          "publishedAt": "2026-08-22T21:22:24Z",
-          "url": "https://arxiv.org/abs/2608.22110",
-          "pdfUrl": "https://arxiv.org/pdf/2608.22110v1"
         }
       ]
     }
