@@ -1,7 +1,261 @@
 {
-  "generatedAt": "2026-12-16T17:39:22.813507+08:00",
+  "generatedAt": "2026-12-17T09:57:59.377648+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-17",
+      "generatedAt": "2026-12-17T09:57:59.377648+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.23651",
+          "title": "DP-Prefix: Differentially Private Prefix Cache Sharing on LLM Serving Systems",
+          "authors": [
+            "Seokjin Hwang",
+            "Kiwan Maeng"
+          ],
+          "summary": "Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, reducing redundant prefill computation. When the prefix cache is shared across users, however, timing differences caused by cache hits can leak information about one user's query to another. Existing defenses either isolate users, forfeiting cross-user reuse, or rely on heuristics without formal privacy guarantees. We present DP-Prefix, a differentially private admission mechanism for shared prefix caches. DP-Prefix builds on sparse histogram mechanisms to bound the information of any individual query or user being leaked through the shared cache state, providing formal query- or user-level differential privacy guarantees. To improve utility under the noisy and limited signals exposed by the admission mechanism, DP-Prefix introduces several optimizations to prefix-cache management. Compared with isolating queries or users (private but inefficient), DP-Prefix improves cache utilization and reduces time-to-first-token (TTFT) by up to $31.61\\times$, even under a strong privacy setting of $\\varepsilon=1$ and $δ=N^{-1.1}$ for $N$ queries. Compared with unrestricted prefix sharing (efficient but not private), DP-Prefix keeps, on average, 78% of the cache hits that unrestricted sharing achieves on published traces while providing formal privacy guarantees. We further show that even an attacker with exact knowledge of the prefix-cache state cannot infer private information beyond what is permitted by the differential privacy guarantee.",
+          "reason": "近 30 天；关键词：cs.CR, efficient, llm。Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, red...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CR",
+            "efficient",
+            "llm",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T03:22:55Z",
+          "url": "https://arxiv.org/abs/2612.23651",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23651v1"
+        },
+        {
+          "id": "arxiv-2612.23532",
+          "title": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership",
+          "authors": [
+            "Zezhou Wang",
+            "Chenxingyu Zhao",
+            "Xiangyu Gao",
+            "Arvind Krishnamurthy"
+          ],
+          "summary": "Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reusing much of the KVCache state. Serving instances typically scale throughput through data-parallel attention. However, each data-parallel rank manages private KVCache, making KVCache access expensive and non-uniform: prefix loading from host memory or storage to GPU memory is limited to a single PCIe link, and cross-rank loading often leads to cache misses and goes through a slower memory tier. With all ranks executing in lockstep, KVCache loading delays stall the whole instance and force the scheduler to trade cache affinity against computation load balance. We present CoKV, cooperative KVCache, in which all data-parallel ranks of a serving instance jointly manage the KVCache. It decouples prefix directory lookup from page storage: every rank maintains the consistent prefix directory, while each KV page is assigned one owner that stores it across memory tiers and loads it to the GPU scale-up domain (e.g., NVLink) for fast redistribution. This pools the PCIe bandwidth of all GPUs, stores each shared prefix once, thus enabling flexible request load balancing without KVCache-affinity constraints. On eight NVIDIA B200 GPUs serving GLM-5.3 with real coding-agent traces, it achieves up to 37\\% higher prefill throughput and 5x lower 95th-percentile Time-To-First-Token (TTFT) than SGLang HiCache and emulated LMCache.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, llm。Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reus...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "llm",
+            "prefill",
+            "serving",
+            "slo",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-15T01:21:19Z",
+          "url": "https://arxiv.org/abs/2612.23532",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23532v1"
+        },
+        {
+          "id": "arxiv-2612.23488",
+          "title": "SPECTER3: Embeddings for Scientific Search and Patent Retrieval",
+          "authors": [
+            "Shriya Atmakuri",
+            "Dany Haddad",
+            "Varsha Kishore",
+            "Aryeh Tiktinsky",
+            "Doug Downey",
+            "Sergey Feldman",
+            "Amanpreet Singh"
+          ],
+          "summary": "Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, released in 2023, is still one of the most popular models for these tasks, although embedding models built on large language models have since moved the field forward. We introduce SPECTER3, a family of embedding models for scientific papers and patents at 270M (small), 0.6B (base/late) and 4B (large) parameters, and SPECTER-Bench, with 11 training tasks, 28 development and 54 test sets sourced from Asta research-assistant usage logs, the Semantic Scholar paper and patent citation graphs, and public datasets. We add BM25 candidates to the mined hard negatives and remove likely false negatives with a learned cross-encoder (training sets) or relabeling with GPT-6.1 (evaluation sets). A recipe ladder including cross-encoder distillation, and ablations on the development sets measure what each training decision contributes. SPECTER3-base gains .065 nDCG@10 over its base model on the trained tasks and .033 on held-out tasks, and is .107 ahead of SPECTER2 overall. Our smaller models are on par with or better than larger general embedders: SPECTER3-base (.828) against Octen-Embedding-4B (.822), and SPECTER3-small (.802) against harrier-0.6B (.792). SPECTER3-large matches its teacher on the trained tasks (.843 vs .839) but lags on held-out tasks (.901 vs .934). In whole-corpus retrieval, SPECTER3-large (recall@100 .838) leads every embedder, and with Matryoshka training and quantization, SPECTER3-base's 1,024-bit binary codes (128 bytes per paper, .802) outperform the float embeddings of the model that serves Semantic Scholar's snippet search API (.774, 4 KB per paper). SPECTER3-late, a multi-vector model trained on the same data, rises from .771 to .824 nDCG@10, level with SPECTER3-base (.828). We release the models, the data, and the associated code.",
+          "reason": "近 30 天；关键词：cs.CL, dataset, quantization。Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, relea...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "dataset",
+            "quantization",
+            "recommendation",
+            "retrieval"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T00:23:43Z",
+          "url": "https://arxiv.org/abs/2612.23488",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23488v1"
+        },
+        {
+          "id": "arxiv-2612.23325",
+          "title": "Resource-Constrained LLM Inference in Edge Computing Systems with Provable Guarantees",
+          "authors": [
+            "Shiqiang Wang",
+            "Jake B. Perazzone",
+            "Changchang Liu",
+            "Kevin Chan"
+          ],
+          "summary": "Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key challenge is that the resource consumption of such models can be high even at the inference stage. This problem becomes especially exacerbated in resource-constrained mobile edge computing systems. In this paper, we propose a novel approach for optimizing LLM inference on edge servers with resource budget constraints. By observing that similar input prompts usually generate similar LLM outputs in expressive LLM applications, our method caches representative input-output pairs. If a new input is close to a cached input prompt, the system directly returns the cached output without querying the LLM, thereby reducing the resource consumption while still being able to provide accurate results. We formulate a stochastic optimization problem to minimize the embedding distance between new and cached inputs subject to a given resource budget. The problem is solved using a novel way of integrating the Lyapunov drift-plus-penalty framework with resource cost estimation and caching. Our theoretical analysis shows provable upper bounds of both constraint satisfaction and optimality of the solution given by our proposed algorithm, while providing useful insights on the trade-off between them. In addition, our experiments with real datasets and models show an accuracy improvement of up to about 7 percentage points (up to roughly 23% relative) over the strongest fixed-rate similarity-caching baseline under the same resource budget.",
+          "reason": "近 30 天；关键词：cs.DC, dataset, inference。Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "dataset",
+            "inference",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-14T21:06:23Z",
+          "url": "https://arxiv.org/abs/2612.23325",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23325v1"
+        },
+        {
+          "id": "arxiv-2612.23239",
+          "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+          "authors": [
+            "Pavlo Molchanov",
+            "Ali Taghibakhshi",
+            "Gongfan Fang",
+            "Yonggan Fu",
+            "Shih-Yang Liu",
+            "Jindong Jiang",
+            "Lexington Whalen",
+            "Ruisi Cai",
+            "Marianne Arriola",
+            "Pin-Jui Ku",
+            "Hao Guo",
+            "Chenhan Yu",
+            "Nicolai Oswald",
+            "Andrii Skliar",
+            "Jan Kautz"
+          ],
+          "summary": "We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the attention layers: with it on, the model drafts a block bidirectionally in one forward pass; with it off, the same weights verify the block causally, preserving the output distribution. It needs no separate draft model, no extra KV cache (reuses from verifier), and adds up to 19x fewer parameters than released external drafters. SoloSpec introduces (1) a prediction carry that seeds each draft with the verifier's distributions on rejected tokens, (2) a new training objective that maximizes the expected accepted length, (3) LiteTree, a learned head that re-scores draft candidates for tree verification, (4) lossy drafting (lower precision, fewer experts, sparse attention) under exact verification, and (5) a one-pass variant that verifies one block while drafting the next in a single forward pass. Across seven dense, MoE, hybrid, looped, and diffusion-trained targets and three GPUs, it accepts 1.3-2.3x as many tokens per verification as the fastest released drafter and, at batch size one, is up to 3.7x as fast as AR and 1.5x as fast as DFlash.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, llm。We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the atten...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "llm",
+            "lora",
+            "serving",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-14T19:38:30Z",
+          "url": "https://arxiv.org/abs/2612.23239",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23239v1"
+        },
+        {
+          "id": "arxiv-2612.22625",
+          "title": "BCA: Bidirectional Causal Attention",
+          "authors": [
+            "Bailin Wang",
+            "Chong Wang"
+          ],
+          "summary": "Causal attention makes generation efficient by computing each key once, from its left context, and reusing it from a frozen KV cache. But causality constrains only the query at each step, not the cache it reads: an earlier key may absorb its right context, the tokens observed after it up to the current query. We call this capability bidirectional decoding. Existing approaches either lack it or realize it only by re-encoding the prefix at every step. We introduce Bidirectional Causal Attention (BCA), which realizes it natively with a self-updating cache. BCA encodes each key's right context with a segmental linear attention, and linearity lets every key draw on the prefix states of a single causal scan. Attention folding rewrites the right-context contribution as a dot product of query and key features, so BCA is standard attention with a few extra dimensions: training is one scan followed by one attention pass, and decoding keeps the cache append-only. With dedicated kernels, BCA trains at step times comparable to standard attention on the same local-global backbone. On a compute-optimal ladder from 3e18 to 1e21 FLOPs, full attention needs 15-26% more compute to match BCA's loss; BCA also improves long-context performance on RULER up to 128K and mitigates the accuracy drop of standard causal attention on value-before-key retrieval.",
+          "reason": "近 30 天；关键词：cs.CL, efficient, kv-cache。Causal attention makes generation efficient by computing each key once, from its left context, and reusing it from a frozen KV cac...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "efficient",
+            "kv-cache",
+            "retrieval"
+          ],
+          "signal": 98,
+          "source": "arXiv",
+          "publishedAt": "2026-12-14T16:27:51Z",
+          "url": "https://arxiv.org/abs/2612.22625",
+          "pdfUrl": "https://arxiv.org/pdf/2612.22625v1"
+        },
+        {
+          "id": "arxiv-2612.24497",
+          "title": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks",
+          "authors": [
+            "Muhan Xiao",
+            "Shijian Li"
+          ],
+          "summary": "Looped Transformers scale effective depth by repeatedly applying a weight-shared stack. Even with Attention Residuals, uniform looping suffers diminishing returns after a few passes, with abrupt readout shifts at shared exits while completed blocks remain static once written. Inserting linear recurrent mixers inside shared layers lowers loss, but can severely degrade exact associative recall. We introduce HelixLoop, separating unshared prelude and coda layers around an intact standard-attention core with a lightweight Loop Transition Block at each pass exit. Alongside Attention Residuals, these updates form a read-write dual stream that uses each pass increment and trajectory summary to rescale completed blocks and refine the final block while keeping every entry individually readable. Comparing local and recurrent boundary kernels in fixed-depth training reveals a core-depth memory trade-off, as compact cores benefit from recurrent state whereas deeper cores let zero-state local updates match quality at lower latency. Across 140M and 370M pretraining, HelixLoop surpasses uniform looped baselines at comparable parameter counts, preserves 100% four-pass 2k Passkey recall, and at 370M its 36-layer local variant nearly matches the validation loss of our strongest 48-layer ARLoop-SW baseline while cutting FLOPs by 22.6%, KV cache by 25%, and optimized decode latency by 14.4%.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, latency。Looped Transformers scale effective depth by repeatedly applying a weight-shared stack. Even with Attention Residuals, uniform loo...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "latency"
+          ],
+          "signal": 93,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T13:52:06Z",
+          "url": "https://arxiv.org/abs/2612.24497",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24497v1"
+        },
+        {
+          "id": "arxiv-2612.22881",
+          "title": "Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors",
+          "authors": [
+            "Kunjian Wang"
+          ],
+          "summary": "Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-once ownership, and linear use-exactly-once quantum resource conservation -- is typically confounded by uneven pretraining exposure and non-isomorphic benchmarks. We compile canonical stabilizer directed acyclic graphs (ResourceFlowDAG) one-to-one into Structural Python, Affine Move-Only Rust (edition 2024), and Linear Stim QEC (evaluated strictly under the classical Stim stabilizer simulator rather than physical quantum hardware), paired with four-way formal verifiers and counterfactual anti-shortcut suites across zero-code, math-only, and code-pretrained 1B DataDecide models on TPU v5e. Controlling for tokenization and decode caps exposes a 3.9x substructural verbosity tax: affine Rust averages 736.1 estimated ID tokens versus 187.3 for Stim, causing 1,500/1,500 failed Rust rollouts to truncate at the 512-token cap while achieving 100% (7/7) accuracy on budget-fitting instances; on unconfounded OOD-Scale Stim circuits (100% <= 1,024 tokens), substructural Resource Violation Rate (RVR = 61.7%, or 90.2% of all failures) dominates failure, mirroring Python's 58.3% semantic error rate. Classical code pretraining (dolma1_7) yields positive early OOD-Scale transfer (35.0% vs. 15.0% at 3M tokens, p = 0.00183), while 10 iterations of Group Relative Policy Optimization (GRPO) suppress Stim OOD-Scale RVR by up to 18.3 percentage points (61.7% -> 43.3%) and Regime-Shift RVR by 10.0 points (26.7% -> 16.7%). Finally, residual-stream linear probes uncover a +72.7 pp representation-generation dissociation in Rust (81.7% Macro-F1 vs. 9.0% ID Pass@1), and qubit-permutation tests reveal 55.0%-100% relative shortcut gaps.",
+          "reason": "近 30 天；公司信号：Google；关键词：google, cs.LG。Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "google",
+            "cs.LG"
+          ],
+          "signal": 90,
+          "source": "Google/arXiv",
+          "publishedAt": "2026-12-14T18:40:46Z",
+          "url": "https://arxiv.org/abs/2612.22881",
+          "pdfUrl": "https://arxiv.org/pdf/2612.22881v1"
+        },
+        {
+          "id": "arxiv-2612.24831",
+          "title": "Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory",
+          "authors": [
+            "Yingming Mao",
+            "Siyuan Feng"
+          ],
+          "summary": "Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory architecture for hybrid recurrent-attention LLMs built on one principle: forgetting is affordable when information is recoverable. SpillKV bounds GPU memory and per-step cache reads to $O(1)$ across recent tokens (L0), a fixed recurrent summary (L1), and learned verbatim passages (L2), while mirroring the full transcript as host text (L3). Through frozen-prefill reinforcement learning over internal cache-status cues, the model learns to tell what it remembers from what has faded or overflowed--answering directly when facts fit in GPU memory, or searching L3 and re-reading excerpts without prefix recomputation. On Qwen3.5-9B and Qwen3.6-35B-A3B, SpillKV yields three findings: (i) general skill is preserved (comparable five-benchmark averages); (ii) forgetting stays recoverable across millions of tokens--reaching 8/9 boundary-exact (5/9 strict) paired 4M recall on 9B in flat GPU memory vs. 1/9 for 16x YaRN, and adaptively shifting 9B 1M lookups from 0% to 100% across 1--10,000 facts; and (iii) selective memory strengthens long-horizon agents, more than doubling 35B-A3B LongMemEval over a matched sliding-window agent (20.5 to 45.3 at $KV \\le 768$, ~130x smaller than 100K Full-GQA KV).",
+          "reason": "近 30 天；关键词：cs.LG, llm, prefill。Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "llm",
+            "prefill"
+          ],
+          "signal": 87,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T16:35:52Z",
+          "url": "https://arxiv.org/abs/2612.24831",
+          "pdfUrl": "https://arxiv.org/pdf/2612.24831v1"
+        },
+        {
+          "id": "arxiv-2612.23719",
+          "title": "Free-Energy-Inspired Tokenization of Antibody-Antigen Complexes",
+          "authors": [
+            "Junseok Lee",
+            "Yunhak Oh",
+            "Namkyeong Lee",
+            "Hyunchul Kim",
+            "Chanyoung Park"
+          ],
+          "summary": "Discrete structural representations provide a crucial foundation for applying modern machine learning frameworks, including language modeling and large multimodal models to protein structures and their integration with sequences and functional annotations. Despite the central role of antibodies in therapeutic development, effective tokenization of antibody-antigen complex structures remains a challenging problem. In particular, accurately capturing binding sites is difficult due to their high sensitivity to local geometric and energetic perturbations. To address this challenge, we propose a structure tokenization method that preserves binding-relevant compatibility signals during token-based reconstruction. Motivated by a free-energy decomposition of the antibody-antigen complex, we introduce two complementary consistency objectives: a sequence-compatibility term based on inverse-folding distributions and a structural-compatibility term based on distogram distributions. Both are obtained from decoder heads already present in the tokenizer, requiring no additional pretrained scoring model or architectural modification. We evaluate the proposed method on the Rosetta AntibodyDesign (RAbD) benchmark, demonstrating substantial improvements in Binding-lDDT and DockQ, reductions in I-RMSD, and transfer of the resulting tokens to downstream antibody modeling.",
+          "reason": "近 30 天；关键词：q-bio.BM, energy, multimodal。Discrete structural representations provide a crucial foundation for applying modern machine learning frameworks, including langua...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "q-bio.BM",
+            "energy",
+            "multimodal"
+          ],
+          "signal": 87,
+          "source": "arXiv",
+          "publishedAt": "2026-12-15T04:43:27Z",
+          "url": "https://arxiv.org/abs/2612.23719",
+          "pdfUrl": "https://arxiv.org/pdf/2612.23719v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "generatedAt": "2026-12-16T17:39:22.813507+08:00",
@@ -21919,295 +22173,6 @@
           "publishedAt": "2026-08-26T12:44:32Z",
           "url": "https://arxiv.org/abs/2608.26222",
           "pdfUrl": "https://arxiv.org/pdf/2608.26222v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-08-27",
-      "generatedAt": "2026-08-27T10:23:08.321147+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.26004",
-          "title": "AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs",
-          "authors": [
-            "Sheng Liang",
-            "Yongyue Zhang",
-            "Nathanael Brian",
-            "Hang Lv",
-            "Hao Wang",
-            "Chen Zhang",
-            "Yong Liu"
-          ],
-          "summary": "Agentic LLM pipelines face escalating inference costs as context accumulates across retrieval, tool use, and multi-turn interactions. To control latency, deployments routinely compress inputs, but this degrades task accuracy. Speculative decoding (SD) accelerates generation losslessly, yet it assumes the drafter and verifier share an identical context, preventing SD from resolving the accuracy-overhead trade-off. We propose AsymSpec, an asymmetric speculative decoding framework that breaks this symmetry: a lightweight drafter reads the full input while the large verifier operates on the compressed view. The drafter steers the verifier via a contrastive $δ$-fusion of logits, modulated by a divergence-aware acceptance gate that preserves verification stability and high draft acceptance rates. Evaluated across four agentic capabilities and two end-to-end agent benchmarks, AsymSpec reaches $\\approx 90\\%$ of full-context accuracy on average, delivering $1.3$--$1.7\\times$ throughput speedups at $0.2$--$0.3\\times$ the compute cost on isolated text capabilities. These results show that asymmetric context access yields substantial gains precisely when compression discards critical reasoning signals.",
-          "reason": "近 30 天；关键词：cs.AI, inference, latency。Agentic LLM pipelines face escalating inference costs as context accumulates across retrieval, tool use, and multi-turn interactio...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "inference",
-            "latency",
-            "llm",
-            "retrieval",
-            "speculative",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T16:50:02Z",
-          "url": "https://arxiv.org/abs/2608.26004",
-          "pdfUrl": "https://arxiv.org/pdf/2608.26004v1"
-        },
-        {
-          "id": "arxiv-2608.25683",
-          "title": "psRL: Efficient Training for Agentic AI via Training-Time Prefix Sharing",
-          "authors": [
-            "Mianjie Yu",
-            "Zizhao Mo",
-            "Huanyu Qu",
-            "Zhirong Qian",
-            "Huanle Xu",
-            "Cen Li",
-            "Zifeng Zhao",
-            "Zhi Zhou",
-            "Jinhua Zhou",
-            "Jun Xie",
-            "Chengzhong Xu"
-          ],
-          "summary": "In modern agentic AI training, the system bottleneck is shifting from rollout to update. Emerging sampling strategies such as tree-structured and step-wise RL greatly increase training sample volume while incurring relatively low marginal rollout cost, causing the update phase to dominate the end-to-end execution time. Crucially, this shift exposes a new optimization opportunity, as production traces reveal substantial prefix redundancy across training samples. In this paper, we propose psRL (prefix sharing for RL), a new training system for agentic AI designed to exploit prefix redundancy among training samples. Leveraging the global visibility and data immutability inherent to the update phase, psRL achieves efficient workload scheduling and memory management for distributed training. Specifically, psRL introduces two novel prefix-sharing mechanisms that enable flexible, fine-grained workload distribution across GPU workers, simultaneously optimizing prefix reuse and achieving load balancing. Moreover, psRL implements a new underlying KV cache manager that facilitates adaptable block-size allocation and dynamic KV caching, maximizing memory utilization while maintaining a high prefix hit rate. Evaluations using production traces demonstrate that psRL outperforms existing systems by up to 5.2x in throughput. The source code will be publicly available soon.",
-          "reason": "近 30 天；关键词：cs.DC, efficient, kv-cache。In modern agentic AI training, the system bottleneck is shifting from rollout to update. Emerging sampling strategies such as tree...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.DC",
-            "efficient",
-            "kv-cache",
-            "production",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T11:58:47Z",
-          "url": "https://arxiv.org/abs/2608.25683",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25683v1"
-        },
-        {
-          "id": "arxiv-2608.25523",
-          "title": "TOPAS: Workflow-Aware Prefix-State Scheduling for Multi-Agent LLM Serving",
-          "authors": [
-            "Hongqiu Ni",
-            "Han Tian",
-            "Chi Zhang",
-            "Guopeng Li",
-            "Haisheng Tan"
-          ],
-          "summary": "Prefix caching introduces a fundamental tradeoff in multi-agent large language model (LLM) serving: retaining a long system-prompt key-value (KV) cache for an agent accelerates future calls, yet it reduces the GPU memory available for batching concurrent requests. In multi-stage workflows, existing schedulers tend to prioritize either immediate prefix locality or overall workflow progress. However, under a shared KV cache budget, optimizing either objective in isolation can prolong tasklevel job completion time (JCT) through downstream delays or frequent prefix replacement. To strike a balance, we here propose TOPAS, a Task-Oriented Prefix-Aware Scheduler that jointly decides which agent prefixes to keep in the cache and which requests to schedule for execution. TOPAS scores candidate post-decision states by trading off the expected reduction in each task's longest remaining service path against the near-term benefit of downstream prefix reuse, accounting for the costs of prefix movement and preemption. A task-level aging mechanism is also incorporated to prevent starvation. We implement TOPAS within the SGLang framework and assess its performance on three synthetic DAGs and two MetaGPT software-development workflows. Compared with the best performing baseline for each workload and metric, TOPAS reduces the mean/p99 JCT by up to 39.8%/49.4% on the synthetic workloads, while lowering mean JCT by 9.8% on MetaGPT-SOP and mean/p99 JCT by 22.0%/26.6% on MetaGPT-TL.",
-          "reason": "近 30 天；关键词：cs.CL, batching, kv-cache。Prefix caching introduces a fundamental tradeoff in multi-agent large language model (LLM) serving: retaining a long system-prompt...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "batching",
-            "kv-cache",
-            "llm",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T08:33:10Z",
-          "url": "https://arxiv.org/abs/2608.25523",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25523v1"
-        },
-        {
-          "id": "arxiv-2608.25343",
-          "title": "GUIDE: Generative Unsupervised Chinese Query Correction via Phonetic and Visual Shared-ID Encoding",
-          "authors": [
-            "Lei Yang",
-            "Binbin Huang",
-            "Jiwei Tan",
-            "Xuhui Sui",
-            "Chang Tu",
-            "Yi Wang",
-            "Han Li"
-          ],
-          "summary": "Chinese query correction (CQC) is important for search and query recommendation on content platforms, but supervised methods rely on large annotated correction pairs that are costly to maintain as query vocabularies evolve. Unsupervised correction with language models is attractive, yet in the short-query setting, unconstrained generation often over-corrects ambiguous inputs toward high-frequency phrases, causing intent drift. We propose \\textsc{GUIDE}, a generative unsupervised framework for CQC based on a confuse-then-clarify paradigm. \\textsc{GUIDE} encodes phonetically or visually confusable characters with shared-IDs and reconstructs the original query with an encoder--decoder architecture, which constrains correction to plausible confusion neighborhoods while learning from unlabeled query streams. A time-decayed, query-frequency-weighted objective further supports adaptation to rapidly changing query vocabularies. Experiments on \\textit{QSpell 250K} and a large-scale real-world dataset (\\textit{KwaiSearch}) show that \\textsc{GUIDE} consistently outperforms strong baselines, while online A/B testing further confirms gains in correction quality and downstream engagement.",
-          "reason": "近 30 天；关键词：cs.CL, dataset, online-a/b。Chinese query correction (CQC) is important for search and query recommendation on content platforms, but supervised methods rely...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "dataset",
-            "online-a/b",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T03:54:26Z",
-          "url": "https://arxiv.org/abs/2608.25343",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25343v1"
-        },
-        {
-          "id": "arxiv-2608.25115",
-          "title": "Less can be More: Relieving RAG Bottlenecks via Evidence Frontloading and Pressure-Adaptive Budgeting",
-          "authors": [
-            "Weibin Cai",
-            "Reza Zafarani"
-          ],
-          "summary": "Existing methods for improving Retrieval-Augmented Generation (RAG) efficiency mainly optimize downstream LLM generation, such as context compression or serving optimization. However, RAG is an end-to-end system, and its bottleneck can shift between upstream reranking and downstream generation under different serving loads and reranking budgets.In this paper, we first empirically characterize this shifting-bottleneck behavior and show that upstream reranking can become the dominant bottleneck under high query rates or large reranking budgets. Reducing the reranking budget can relieve this bottleneck, but it may also drop supporting evidence and degrade recall. To address this problem, we propose \\textbf{\\textsf{PACE}} (\\textbf{P}rioritized \\textbf{A}daptive \\textbf{C}overage of \\textbf{E}vidence), a training-free framework that combines \\textit{evidence frontloading} with \\textit{pressure-adaptive budgeting}. \\textsf{PACE} first reorders candidates by marginal evidence coverage, prioritizing documents that are query-relevant, complementary, and useful for forming multi-hop evidence chains. We show that this objective is monotone submodular, giving greedy selection a $(1-1/e)$ approximation guarantee. \\textsf{PACE} then dynamically adjusts the reranking budget according to the relative pressure of the reranker and the LLM. Experiments on three multi-hop QA datasets and online serving simulations show that \\textsf{PACE} improves evidence recall, reduces p95 latency under ranking-heavy workloads. More importantly, the two components together reveal that \\textit{less can be more}: an evidence-dense top-ranked candidates enable higher final recall with fewer reranked documents.",
-          "reason": "近 30 天；关键词：cs.CL, dataset, latency。Existing methods for improving Retrieval-Augmented Generation (RAG) efficiency mainly optimize downstream LLM generation, such as...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "dataset",
-            "latency",
-            "llm",
-            "ranking",
-            "reranking",
-            "retrieval"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-25T20:10:06Z",
-          "url": "https://arxiv.org/abs/2608.25115",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25115v1"
-        },
-        {
-          "id": "arxiv-2608.25096",
-          "title": "Understanding the Energy Scaling of Large Language Model Inference Across Context Lengths and Attention Architectures",
-          "authors": [
-            "Molka Chkir",
-            "Syed Muhammad Danish",
-            "Jos Höll",
-            "Arghavan Asad"
-          ],
-          "summary": "The growing adoption of large language models (LLMs) has raised increasing concerns about the energy consumption and environmental impact of inference. This paper presents a systematic empirical study of decode-phase energy consumption across representative open-source LLMs employing Multi-Head Attention (MHA), Grouped Query Attention (GQA), and Grouped Query Attention with Sliding Window Attention (SWA) to characterize how attention architecture influences decode-phase energy consumption under varying inference workloads. We evaluate four models across different context lengths, batch sizes, and generation workloads while measuring GPU energy using NVIDIA hardware counters. We examine the effects of context length, attention mechanism, Key-Value (KV) cache growth, and batching on decode-phase energy consumption. Results show that attention mechanism is the primary factor governing how decode energy scales with context length. MHA models exhibit substantially steeper energy growth than GQA models, whereas GQA with SWA maintains nearly constant energy consumption. We further show that model size primarily determines absolute energy consumption, while batching reduces both energy per generated token and request latency by up to 87%. These findings provide practical guidance for selecting energy-efficient LLM architectures and inference configurations.",
-          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, batching。The growing adoption of large language models (LLMs) has raised increasing concerns about the energy consumption and environmental...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "nvidia",
-            "cs.LG",
-            "batching",
-            "efficient",
-            "energy",
-            "inference",
-            "latency"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-08-25T19:45:30Z",
-          "url": "https://arxiv.org/abs/2608.25096",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25096v1"
-        },
-        {
-          "id": "arxiv-2608.25053",
-          "title": "Hydra: Phase-Aware Workload Characterization of LLM Inference across Edge SoC Generations, Backends, and Quantization Levels",
-          "authors": [
-            "Amir Taherin",
-            "Sana Taghipour Anvari",
-            "Charles Amante",
-            "Yixiao Chen",
-            "Ruben Noroian",
-            "Zlatan Feric",
-            "Nicolas Bohm Agostini",
-            "Pu Zhao",
-            "José Cano",
-            "Bin Ren",
-            "Yanzhi Wang",
-            "David Kaeli"
-          ],
-          "summary": "Edge LLM deployment is shaped by more than model size and precision: inference backend, hardware platform, memory traffic, and power management all affect latency and efficiency. We present Hydra, a common-schema, phase-aware workload characterization framework for LLM inference on edge SoCs. Hydra instruments HuggingFace Transformers and llama.cpp with a shared per-prompt timing schema and fuses those records with hardware telemetry, enabling a multi-dimensional characterization of performance, system-resource utilization, and efficiency across prefill and decode phases. Using Hydra, we evaluate three consecutive edge System-on-Chip (SoC) generations (AGX Xavier, AGX Orin, and AGX Thor), 13 instruction-tuned LLMs from seven families, five execution formats, and consider input/output-length sensitivity. The resulting artifact contains roughly 107K per-prompt records and is publicly released with Hydra. Our analysis shows that aggregate latency alone hides key deployment effects: backend structure changes where latency is introduced, quantization reduces memory traffic and energy but does not predict power monotonically, and SoC generation changes how utilization and efficiency should be interpreted. By connecting phase-level timing with system-resource utilization and efficiency metrics, Hydra enables reproducible, phase-aware characterization of edge LLM inference. Hydra's source code and the collected per-prompt trace corpus are available open-source at: https://github.com/amirtaherin/hydra",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AR, energy。Edge LLM deployment is shaped by more than model size and precision: inference backend, hardware platform, memory traffic, and pow...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.AR",
-            "energy",
-            "inference",
-            "latency",
-            "llm",
-            "prefill"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-25T18:43:43Z",
-          "url": "https://arxiv.org/abs/2608.25053",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25053v1"
-        },
-        {
-          "id": "arxiv-2608.24973",
-          "title": "Resource-Efficient Pruning for Transformer via Low-Rank Importance Estimation",
-          "authors": [
-            "Peng Liu",
-            "Huibing Zeng",
-            "Yiqun Zhang",
-            "Yang Yi",
-            "Jigang Wu"
-          ],
-          "summary": "With the rapid development of large-scale pre-trained language models based on Transformer architectures, their high computational and memory costs have become a major obstacle to deployment, especially in resource-constrained environments. Traditional pruning methods typically depend on full gradient-based importance estimation, and they necessitate prior finetuning of the model to achieve satisfactory performance. This process often results in intolerable resource consumption. This paper proposes REP-LIE, a new approach to enable resource-efficient pruning during the process of finetuning. REP-LIE leverages the gradients of LoRA low-rank matrices to estimate the importance of weights without requiring full gradient computation. To address the inherent randomness in importance estimation, a stability score is introduced, serving as the basis for iterative pruning of unimportant model parameters. The pruned model is further finetuned through lightweight updates, eliminating the need for full-parameter optimization in the process of finetuning. Extensive experiments on both medium-scale encoder models and large-scale generative models (LLaMA-7B and Mistral-7B) demonstrate that REP-LIE still achieves competitive performance compared to existing approaches.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, efficient。With the rapid development of large-scale pre-trained language models based on Transformer architectures, their high computational...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.LG",
-            "efficient",
-            "lora",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-08-25T11:36:01Z",
-          "url": "https://arxiv.org/abs/2608.24973",
-          "pdfUrl": "https://arxiv.org/pdf/2608.24973v1"
-        },
-        {
-          "id": "arxiv-2608.24079",
-          "title": "RetrievalFormer: A Dual-Encoder Transformer for Efficient Approximate Nearest Neighbor Retrieval and Cold-Item Recommendation",
-          "authors": [
-            "Theodore Rogers",
-            "Joe Standerfer",
-            "Dmitrii Timoshenko",
-            "Haoxue Li",
-            "Zuhaib Akhtar",
-            "Soyoung Yang"
-          ],
-          "summary": "A shared search-and-recommendation index must score new items from features alone because search has no exploration slot. In a public log covering both surfaces over one catalog, $38.6\\%$ of held-out query-search impressions show an item never previously shown or visited. For user-cold engagements, the feature-based tower serves this demand without measurable loss against $99$ sampled negatives ($0.9595$ Recall@20 versus $0.9510$ warm). A lexical baseline reaches similar parity, while a full-catalog check remains statistically undecided. Dual-encoder retrieval therefore keeps the index \\emph{open} to new items, unlike an ID-softmax recommender that requires retraining. We price this openness on recommendation against six sequential baselines, each retrained and tuned through five rounds on corrected targets. A float32 timestamp bug had reordered leave-one-out targets for $19.7\\%$ of users. On MovieLens-1M, warm accuracy trails the strongest retrained baseline by $5.2\\%$ Recall@20 and $11.4\\%$ NDCG@20. On MIND, the gap narrows to $0.8$--$3.6\\%$ relative to the five strongest baselines, though the model ranks sixth of seven. Under strict zero-leakage cold-start evaluation, the content tower achieves $0.172 \\pm 0.006$ Recall@20, $1.4\\times$ the strongest retrained dedicated method ($0.124 \\pm 0.007$) and $3\\times$ a training-free floor, without cold-specific training. Exact full-softmax training raises Recall@20 by $54\\%$ on MIND-small and $6.9\\%$ on MovieLens-1M over sampled InfoNCE, but recomputes the full catalog each step and exhausts accelerator memory at $240$K items. Approximate nearest-neighbor search explains none of the remaining gap, serving cost does not regress against ID-softmax retrieval, and a history-window sweep explains half the post-recipe remainder. Exact-quality training at catalog scale remains the open problem.",
-          "reason": "近 30 天；关键词：cs.IR, efficient, lora。A shared search-and-recommendation index must score new items from features alone because search has no exploration slot. In a pub...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "efficient",
-            "lora",
-            "recommendation",
-            "recommender",
-            "retrieval",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-25T05:22:09Z",
-          "url": "https://arxiv.org/abs/2608.24079",
-          "pdfUrl": "https://arxiv.org/pdf/2608.24079v1"
-        },
-        {
-          "id": "arxiv-2608.23843",
-          "title": "PuzzleKV: Page-Wise Low-Rank Decomposition for KV Cache Compression",
-          "authors": [
-            "Zizhong Wang",
-            "Jieying Wang",
-            "Zhao Zhang",
-            "Jiajia Li"
-          ],
-          "summary": "Long-context inference in large language models (LLMs) is increasingly limited by the memory required for the key-value (KV) cache. KV cache compression addresses this problem by reducing the storage cost of previous tokens. Among existing approaches, low-rank compression is particularly attractive because it represents every token in reduced dimensions. Previous low-rank methods typically derive fixed projection spaces from model weights, construct fixed spaces from calibration activations, or construct a shared basis over a broad cache region. Such representations may not capture detailed but important information. We partition each per-head KV cache into fixed-length logical pages and observe substantial low-rank structure within individual pages. Based on this observation, we propose PuzzleKV, a training- and calibration-free method that treats each completed page as an independent compression unit. PuzzleKV decomposes pages within each layer and KV head, computes attention directly over dense and factorized pages, and incrementally compresses newly eligible pages during autoregressive decoding. Experiments across models, context lengths, and benchmarks demonstrate the effectiveness of PuzzleKV under matched storage budgets. At approximately 60% of the original KV cache storage, PuzzleKV achieves more than 96% of Full KV performance across both evaluated models and all benchmark settings, with substantial gains over Global SVD on RULER and competitive performance on LongBench. To achieve a more aggressive compression ratio, PuzzleKV can be further combined with quantization while retaining more than 93% of Full KV performance using only 18.7% of the original storage.",
-          "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Long-context inference in large language models (LLMs) is increasingly limited by the memory required for the key-value (KV) cache...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "inference",
-            "kv-cache",
-            "llm",
-            "quantization"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-08-24T21:30:11Z",
-          "url": "https://arxiv.org/abs/2608.23843",
-          "pdfUrl": "https://arxiv.org/pdf/2608.23843v1"
         }
       ]
     }
