@@ -1,253 +1,261 @@
 {
-  "generatedAt": "2026-12-17T09:57:59.377648+08:00",
+  "generatedAt": "2026-12-19T08:57:14.204135+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.23651",
-      "title": "DP-Prefix: Differentially Private Prefix Cache Sharing on LLM Serving Systems",
+      "id": "arxiv-2612.29397",
+      "title": "EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration",
       "authors": [
-        "Seokjin Hwang",
-        "Kiwan Maeng"
+        "Fanzhe Yan",
+        "An Wang",
+        "Hankun Dai",
+        "Ming Hu",
+        "Jiaqi Yu",
+        "Xuanyu Zheng",
+        "Kaiyu Jiang",
+        "Bin Wen",
+        "Lin Wang",
+        "Chengru Song"
       ],
-      "summary": "Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, reducing redundant prefill computation. When the prefix cache is shared across users, however, timing differences caused by cache hits can leak information about one user's query to another. Existing defenses either isolate users, forfeiting cross-user reuse, or rely on heuristics without formal privacy guarantees. We present DP-Prefix, a differentially private admission mechanism for shared prefix caches. DP-Prefix builds on sparse histogram mechanisms to bound the information of any individual query or user being leaked through the shared cache state, providing formal query- or user-level differential privacy guarantees. To improve utility under the noisy and limited signals exposed by the admission mechanism, DP-Prefix introduces several optimizations to prefix-cache management. Compared with isolating queries or users (private but inefficient), DP-Prefix improves cache utilization and reduces time-to-first-token (TTFT) by up to $31.61\\times$, even under a strong privacy setting of $\\varepsilon=1$ and $δ=N^{-1.1}$ for $N$ queries. Compared with unrestricted prefix sharing (efficient but not private), DP-Prefix keeps, on average, 78% of the cache hits that unrestricted sharing achieves on published traces while providing formal privacy guarantees. We further show that even an attacker with exact knowledge of the prefix-cache state cannot infer private information beyond what is permitted by the differential privacy guarantee.",
-      "reason": "近 30 天；关键词：cs.CR, efficient, llm。Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, red...",
+      "summary": "Long-video reinforcement learning (RL) is essential for advancing the visual understanding capabilities of vision-language models in tasks such as movie comprehension and video question answering. However, group-based RL algorithms such as GRPO generate and optimize multiple trajectories sharing the same visual prompts, incurring substantial computational redundancy across execution stages. Existing systems lack a unified approach to reusing computation across training trajectories, execution engines, and inference replicas. In this paper, we present EVidRL, a redundancy-aware execution framework that coordinates computation reuse throughout the RL pipeline. To this end, EVidRL introduces three complementary techniques: distributed shared-prefix training tailored to compressed attention under context parallelism; cross-engine visual feature reuse between rollout and training; and prompt-affinity routing to improve visual feature and prefix KV cache reuse. Long-horizon evaluations on a 305B-scale DeepSeek-V4-Flash-Vision model across two distinct experimental configurations demonstrate that EVidRL achieves end-to-end speedups of $2.94\\times$ and $2.90\\times$, respectively, over a verl 0.9.1 baseline.",
+      "reason": "近 30 天；关键词：cs.LG, efficient, inference。Long-video reinforcement learning (RL) is essential for advancing the visual understanding capabilities of vision-language models...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.CR",
+        "cs.LG",
         "efficient",
+        "inference",
+        "kv-cache"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-17T18:52:00Z",
+      "url": "https://arxiv.org/abs/2612.29397",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29397v1"
+    },
+    {
+      "id": "arxiv-2612.29390",
+      "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+      "authors": [
+        "Akshat Valse",
+        "Mahdi Samani",
+        "Ali Jannesari"
+      ],
+      "summary": "Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine's cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates. On SGLang and vLLM under FCFS scheduling above this rate, a 1-minute surge of 200 sessions triggered persistent KV-cache thrashing almost devoid of hits to run end (30/30 initial 7B/8B runs; 8/8 on a 48 GB A40), multiplying median session latency by at least $20.8$-$35.4\\times$ where reached and uncached prefill tokens by $9.5$-$25.9\\times$. Spreading those 200 sessions over 10 or 30 minutes still collapsed throughput across A100 and A40 runs, and on 4-GPU TP4 32B all 8 surge runs lost hits (5 meeting its queue-growth rule), whereas baselines kept hits. In an FCFS/LRU queueing model, we prove the stability threshold equals all-miss capacity regardless of hit cost: below it follow-ups hit; above it hits cease and queues grow linearly. Fine post-surge cuts on SGLang localize the received-load recovery boundary to $1.0055\\times$ the all-miss rate ($[0.9709, 1.0371]$), matching $1.019$ from measured deep-queue speed. Bounding concurrent sessions prevented thrashing via lossless queuing (30/30 runs) or shedding, and a mid-overload pausing cap restored hits across A100, A40, and 4/4 TP4 32B runs, while shedding and parking yielded higher on-time goodput. Under processor sharing in the model, a pool-sized non-pausing cap $n^*$ eliminates collapse at all rates and stabilizes queues below a closed-form rate. Across four A100 replicas, load-aware escape routing cascaded a 400-session surge to all 4 replicas (3/3), inflating median latency $13.7\\times$ and uncached prefill $7.8\\times$ over per-replica caps that kept hits cluster-wide (3/3); in our $R$-replica model, pooled per-replica $n^*$ gating eliminates collapse at all rates.",
+      "reason": "近 30 天；关键词：cs.LG, latency, llm。Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.LG",
+        "latency",
+        "llm",
+        "prefill",
+        "serving",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-17T18:50:32Z",
+      "url": "https://arxiv.org/abs/2612.29390",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29390v1"
+    },
+    {
+      "id": "arxiv-2612.29155",
+      "title": "Building Agentic Inference Platforms: The Case for Storage",
+      "authors": [
+        "Jonathan Terner",
+        "Lei Pan",
+        "Vasily Tarasov",
+        "Radu Stoica",
+        "Animesh Trivedi"
+      ],
+      "summary": "Agentic workloads have changed the memory profile of LLM inference: sessions persist across many turns and spend much of their wall-clock time waiting on tool calls and human input. The key-value state of a session that is not actively generating still has to be retained, and that working set can exceed the aggregate HBM and DRAM of the GPU fleet serving it. Scaling that capacity by adding GPU servers ties a memory problem to an accelerator purchase. A storage tier breaks that coupling, and a distributed one scales capacity and bandwidth without touching the compute footprint. This allows an existing fleet of GPU servers to better serve their existing load by eliminating redundant KV Cache prefills. We develop a first-order capacity model for agentic inference and analyze upper and lower bounds on the storage performance such a deployment can usefully leverage. We conclude that an external shared tier for inference state such as KV Cache, with capacity that scales independently of compute, belongs in inference platform design as a first-class resource.",
+      "reason": "近 30 天；关键词：cs.DC, inference, kv-cache。Agentic workloads have changed the memory profile of LLM inference: sessions persist across many turns and spend much of their wal...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.DC",
+        "inference",
+        "kv-cache",
         "llm",
         "prefill",
         "serving"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-15T03:22:55Z",
-      "url": "https://arxiv.org/abs/2612.23651",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23651v1"
+      "publishedAt": "2026-12-17T17:06:47Z",
+      "url": "https://arxiv.org/abs/2612.29155",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29155v1"
     },
     {
-      "id": "arxiv-2612.23532",
-      "title": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership",
+      "id": "arxiv-2612.28972",
+      "title": "Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing",
       "authors": [
-        "Zezhou Wang",
-        "Chenxingyu Zhao",
-        "Xiangyu Gao",
-        "Arvind Krishnamurthy"
+        "Ziqi Yin",
+        "Bowen Wan",
+        "Jiachen Shi",
+        "Bin Cui"
       ],
-      "summary": "Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reusing much of the KVCache state. Serving instances typically scale throughput through data-parallel attention. However, each data-parallel rank manages private KVCache, making KVCache access expensive and non-uniform: prefix loading from host memory or storage to GPU memory is limited to a single PCIe link, and cross-rank loading often leads to cache misses and goes through a slower memory tier. With all ranks executing in lockstep, KVCache loading delays stall the whole instance and force the scheduler to trade cache affinity against computation load balance. We present CoKV, cooperative KVCache, in which all data-parallel ranks of a serving instance jointly manage the KVCache. It decouples prefix directory lookup from page storage: every rank maintains the consistent prefix directory, while each KV page is assigned one owner that stores it across memory tiers and loads it to the GPU scale-up domain (e.g., NVLink) for fast redistribution. This pools the PCIe bandwidth of all GPUs, stores each shared prefix once, thus enabling flexible request load balancing without KVCache-affinity constraints. On eight NVIDIA B200 GPUs serving GLM-5.3 with real coding-agent traces, it achieves up to 37\\% higher prefill throughput and 5x lower 95th-percentile Time-To-First-Token (TTFT) than SGLang HiCache and emulated LMCache.",
-      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, llm。Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reus...",
+      "summary": "Although expert parallelism (EP) scales sparse Mixture-of-Experts (MoE) LLMs across GPUs, it remains bottlenecked by instantaneous straggler GPUs. Existing methods balance only the long-term average per-rank load, mitigating first-order mean skew while overlooking second-order fluctuations. In this study, we first decompose cross-rank load variance on real Inkling-FP8 and DeepSeek-V4.1-Flash serving traces, observing that the majority of total imbalance stems from second-order step-to-step fluctuation, i.e., co-activated experts on the same GPU fire together to create a straggler in one step, yet stay idle in another. To address this gap, we propose the Covariance-Aware Expert Parallel Load Bal- ancing (Cov-EPLB), which directly minimizes total cross-rank variance. First, during model loading, Cov-EPLB predicts expert correlations from checkpoint router weights via the shared cross-layer routing subspace and permutes expert weights with zero serving overhead. Second, Cov-EPLB performs online expert swapping, tracking co-activation cost and exchanging expert pairs across GPUs only when the variance reduction exceeds a statistical noise threshold. On 8 NVIDIA B200 GPUs, Cov-EPLB achieves near-oracle performance without extra memory overhead. This paper presents the full technical report accompanying vLLM PR #71797 and the vLLM blog post.",
+      "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, llm。Although expert parallelism (EP) scales sparse Mixture-of-Experts (MoE) LLMs across GPUs, it remains bottlenecked by instantaneous...",
       "area": "LLM 推理优化",
       "tags": [
         "nvidia",
         "cs.DC",
         "llm",
-        "prefill",
-        "serving",
-        "slo",
-        "throughput"
+        "serving"
       ],
       "signal": 99,
       "source": "NVIDIA/arXiv",
-      "publishedAt": "2026-12-15T01:21:19Z",
-      "url": "https://arxiv.org/abs/2612.23532",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23532v1"
+      "publishedAt": "2026-12-17T15:49:08Z",
+      "url": "https://arxiv.org/abs/2612.28972",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28972v1"
     },
     {
-      "id": "arxiv-2612.23488",
-      "title": "SPECTER3: Embeddings for Scientific Search and Patent Retrieval",
+      "id": "arxiv-2612.28884",
+      "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
       "authors": [
-        "Shriya Atmakuri",
-        "Dany Haddad",
-        "Varsha Kishore",
-        "Aryeh Tiktinsky",
-        "Doug Downey",
-        "Sergey Feldman",
-        "Amanpreet Singh"
+        "Zhenyu Zhang",
+        "Zhichao Cao"
       ],
-      "summary": "Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, released in 2023, is still one of the most popular models for these tasks, although embedding models built on large language models have since moved the field forward. We introduce SPECTER3, a family of embedding models for scientific papers and patents at 270M (small), 0.6B (base/late) and 4B (large) parameters, and SPECTER-Bench, with 11 training tasks, 28 development and 54 test sets sourced from Asta research-assistant usage logs, the Semantic Scholar paper and patent citation graphs, and public datasets. We add BM25 candidates to the mined hard negatives and remove likely false negatives with a learned cross-encoder (training sets) or relabeling with GPT-6.1 (evaluation sets). A recipe ladder including cross-encoder distillation, and ablations on the development sets measure what each training decision contributes. SPECTER3-base gains .065 nDCG@10 over its base model on the trained tasks and .033 on held-out tasks, and is .107 ahead of SPECTER2 overall. Our smaller models are on par with or better than larger general embedders: SPECTER3-base (.828) against Octen-Embedding-4B (.822), and SPECTER3-small (.802) against harrier-0.6B (.792). SPECTER3-large matches its teacher on the trained tasks (.843 vs .839) but lags on held-out tasks (.901 vs .934). In whole-corpus retrieval, SPECTER3-large (recall@100 .838) leads every embedder, and with Matryoshka training and quantization, SPECTER3-base's 1,024-bit binary codes (128 bytes per paper, .802) outperform the float embeddings of the model that serves Semantic Scholar's snippet search API (.774, 4 KB per paper). SPECTER3-late, a multi-vector model trained on the same data, rises from .771 to .824 nDCG@10, level with SPECTER3-base (.828). We release the models, the data, and the associated code.",
-      "reason": "近 30 天；关键词：cs.CL, dataset, quantization。Embedding-based retrieval of scientific documents powers literature search, recommendation, and reviewer matching. SPECTER2, relea...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CL",
-        "dataset",
-        "quantization",
-        "recommendation",
-        "retrieval"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-15T00:23:43Z",
-      "url": "https://arxiv.org/abs/2612.23488",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23488v1"
-    },
-    {
-      "id": "arxiv-2612.23325",
-      "title": "Resource-Constrained LLM Inference in Edge Computing Systems with Provable Guarantees",
-      "authors": [
-        "Shiqiang Wang",
-        "Jake B. Perazzone",
-        "Changchang Liu",
-        "Kevin Chan"
-      ],
-      "summary": "Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key challenge is that the resource consumption of such models can be high even at the inference stage. This problem becomes especially exacerbated in resource-constrained mobile edge computing systems. In this paper, we propose a novel approach for optimizing LLM inference on edge servers with resource budget constraints. By observing that similar input prompts usually generate similar LLM outputs in expressive LLM applications, our method caches representative input-output pairs. If a new input is close to a cached input prompt, the system directly returns the cached output without querying the LLM, thereby reducing the resource consumption while still being able to provide accurate results. We formulate a stochastic optimization problem to minimize the embedding distance between new and cached inputs subject to a given resource budget. The problem is solved using a novel way of integrating the Lyapunov drift-plus-penalty framework with resource cost estimation and caching. Our theoretical analysis shows provable upper bounds of both constraint satisfaction and optimality of the solution given by our proposed algorithm, while providing useful insights on the trade-off between them. In addition, our experiments with real datasets and models show an accuracy improvement of up to about 7 percentage points (up to roughly 23% relative) over the strongest fixed-rate similarity-caching baseline under the same resource budget.",
-      "reason": "近 30 天；关键词：cs.DC, dataset, inference。Large language models (LLMs) have become increasingly popular nowadays with a wide range of promising applications. However, a key...",
+      "summary": "Tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexed KV caches, and long-context prefill. Because routers and KV caches hash these IDs, a tokenizer must be bit-for-bit exact, sustain corpus-scale throughput, and encode megabyte prompts quickly. Existing tokenizers miss this triad: fast CPU engines saturate host memory channels, keep unbounded per-worker caches, and take milliseconds on megabyte prompts, while prior GPU tokenizers either alter regex splitting (changing IDs) or run slower than CPUs because hits and looping misses share lockstep warps. We present SieveTok, a stateless, bit-for-bit exact GPU tokenizer serving bulk batches and low-latency requests side by side. SieveTok builds on two observations: over 90% of regex-split pieces are already single vocabulary tokens found in one lookup, and skipping merges makes a GPU tokenize text three times faster than PCIe can feed it, leaving two-thirds of its SMs free for online requests. SieveTok splits text with bit-parallel regex masks, resolves hits in one offline-verified L2 lookup, deduplicates misses per batch for length-grouped warp merges, and harvests feed-idle SMs into request lanes isolated across SMs, work queues, and copy engines. SieveTok matches plain-text reference IDs bit-for-bit across six BPE families. Its kernels exceed 100 GB/s on modern GPUs (13.5-19.5x faster than the prior exact GPU kernel across seven GPU models), with sub-millisecond median latency up to 1 MiB prompts. An eight-GPU server delivers 195-326 GB/s (42-71 billion tokens/s) host-to-host (8.1-13.5x a 128-core CPU node), while isolated request lanes on one GPU serve ~40,000 4 KiB requests/s at sub-millisecond p99 beside a full-rate batch stream.",
+      "reason": "近 30 天；关键词：cs.DC, kv-cache, latency。Tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexe...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.DC",
-        "dataset",
-        "inference",
+        "kv-cache",
+        "latency",
         "llm",
+        "prefill",
+        "serving",
+        "slo"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-17T15:10:43Z",
+      "url": "https://arxiv.org/abs/2612.28884",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28884v1"
+    },
+    {
+      "id": "arxiv-2612.28716",
+      "title": "TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models",
+      "authors": [
+        "Can Xiao",
+        "Kangda Cui",
+        "Renpeng Zhang",
+        "Huage Deng",
+        "Bo Jiang",
+        "Lei Wang"
+      ],
+      "summary": "Offloading cold experts of Mixture-of-Experts (MoE) models to the CPU avoids PCIe transfers under tight VRAM budgets, yet standard CPU kernels differ subtly from GPU Tensor Core math, altering greedy trajectories and invalidating cached GPU prefixes. We ask whether a CPU can run cold experts at serving speed while matching a deployed GPU's pre-sampling logits bit-for-bit. We present TwinCore, which maps output channels onto AVX2 lanes to mirror native Tensor Core and fused-activation arithmetic, shares one host weight layout with the GPU to avoid duplication and repacking, and pairs an eligibility gate with in-place GPU recovery under the VRAM cap. On Qwen4-35B-A3B-FP8 and the BF16 text thinker of Qwen3-Omni-30B-A3B-Instruct, TwinCore matches native logits bit-for-bit on every eligible step. At batch 16 (15 GiB, FP8), it reaches 156.1 tok/s (2.10x over GPU staging), retains 97.8% of conventional hybrid throughput (159.7 tok/s), and improves online serving throughput (+45.78% median); on BF16 (23 GiB), it reaches 2.34x over staging. On shared-pool vLLM multi-turn chat (BF16, batch 8), TwinCore raises prefix reuse from 114 to 272 tokens/request, cutting time to first visible token by 41.81% (1.72x first-token throughput). End-to-end cache gains rely on shared native prefix pools and deterministic reference execution.",
+      "reason": "近 30 天；关键词：cs.DC, deployed, llm。Offloading cold experts of Mixture-of-Experts (MoE) models to the CPU avoids PCIe transfers under tight VRAM budgets, yet standard...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.DC",
+        "deployed",
+        "llm",
+        "serving",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-17T13:58:43Z",
+      "url": "https://arxiv.org/abs/2612.28716",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28716v1"
+    },
+    {
+      "id": "arxiv-2612.28692",
+      "title": "DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models",
+      "authors": [
+        "Zihan Chang",
+        "Shuibing He",
+        "Weixu Zong",
+        "Wenjiong Wang"
+      ],
+      "summary": "Scheduling large language model (LLM) training on decentralized GPU clusters is challenging under heterogeneous devices, nonuniform networks, and changing workloads. Existing schedulers adapt at high cost: optimization-based methods require heavy re-profiling, reinforcement learning incurs costly exploration, and LLM-assisted schedulers add high inference latency. Specialized decision models can select among bounded candidates without retraining and with much lower inference overhead than general-purpose LLMs, yet configuration complexity, non-trivial call latency, and uncertain performance gains prevent their direct use. We therefore propose DeciTrain, the first decision-model-assisted scheduler for decentralized LLM training, which makes specialized decision models practical through three systems mechanisms. Its constraint-preserving decision compiler narrows the search to a few feasible candidates and highlights their key differences. Its uncertainty-aware orchestrator uses two gates to decide when to invoke the model and when to accept its choice, avoiding wasted latency and harmful overrides. Its paired feedback calibrator combines live measurements with matched-load replays to update performance estimates and calibrate both gates as conditions shift. With separately budgeted calibration, DeciTrain reduces mean job completion time by 15.5% and 13.0% over SpiderFlow and Sia on communication-sensitive and dynamic workloads, respectively.",
+      "reason": "近 30 天；关键词：cs.DC, inference, latency。Scheduling large language model (LLM) training on decentralized GPU clusters is challenging under heterogeneous devices, nonunifor...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.DC",
+        "inference",
+        "latency",
+        "llm",
+        "lora",
         "serving"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-14T21:06:23Z",
-      "url": "https://arxiv.org/abs/2612.23325",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23325v1"
+      "publishedAt": "2026-12-17T13:45:31Z",
+      "url": "https://arxiv.org/abs/2612.28692",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28692v1"
     },
     {
-      "id": "arxiv-2612.23239",
-      "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+      "id": "arxiv-2612.28382",
+      "title": "WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation",
       "authors": [
-        "Pavlo Molchanov",
-        "Ali Taghibakhshi",
-        "Gongfan Fang",
-        "Yonggan Fu",
-        "Shih-Yang Liu",
-        "Jindong Jiang",
-        "Lexington Whalen",
-        "Ruisi Cai",
-        "Marianne Arriola",
-        "Pin-Jui Ku",
-        "Hao Guo",
-        "Chenhan Yu",
-        "Nicolai Oswald",
-        "Andrii Skliar",
-        "Jan Kautz"
+        "Dailiang Wen",
+        "Zhaocheng Lin",
+        "Yijun Liang",
+        "Zhaokai Liang"
       ],
-      "summary": "We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the attention layers: with it on, the model drafts a block bidirectionally in one forward pass; with it off, the same weights verify the block causally, preserving the output distribution. It needs no separate draft model, no extra KV cache (reuses from verifier), and adds up to 19x fewer parameters than released external drafters. SoloSpec introduces (1) a prediction carry that seeds each draft with the verifier's distributions on rejected tokens, (2) a new training objective that maximizes the expected accepted length, (3) LiteTree, a learned head that re-scores draft candidates for tree verification, (4) lossy drafting (lower precision, fewer experts, sparse attention) under exact verification, and (5) a one-pass variant that verifies one block while drafting the next in a single forward pass. Across seven dense, MoE, hybrid, looped, and diffusion-trained targets and three GPUs, it accepts 1.3-2.3x as many tokens per verification as the fastest released drafter and, at batch size one, is up to 3.7x as fast as AR and 1.5x as fast as DFlash.",
-      "reason": "近 30 天；关键词：cs.LG, kv-cache, llm。We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the atten...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.LG",
-        "kv-cache",
-        "llm",
-        "lora",
-        "serving",
-        "speculative"
-      ],
-      "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-14T19:38:30Z",
-      "url": "https://arxiv.org/abs/2612.23239",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23239v1"
-    },
-    {
-      "id": "arxiv-2612.22625",
-      "title": "BCA: Bidirectional Causal Attention",
-      "authors": [
-        "Bailin Wang",
-        "Chong Wang"
-      ],
-      "summary": "Causal attention makes generation efficient by computing each key once, from its left context, and reusing it from a frozen KV cache. But causality constrains only the query at each step, not the cache it reads: an earlier key may absorb its right context, the tokens observed after it up to the current query. We call this capability bidirectional decoding. Existing approaches either lack it or realize it only by re-encoding the prefix at every step. We introduce Bidirectional Causal Attention (BCA), which realizes it natively with a self-updating cache. BCA encodes each key's right context with a segmental linear attention, and linearity lets every key draw on the prefix states of a single causal scan. Attention folding rewrites the right-context contribution as a dot product of query and key features, so BCA is standard attention with a few extra dimensions: training is one scan followed by one attention pass, and decoding keeps the cache append-only. With dedicated kernels, BCA trains at step times comparable to standard attention on the same local-global backbone. On a compute-optimal ladder from 3e18 to 1e21 FLOPs, full attention needs 15-26% more compute to match BCA's loss; BCA also improves long-context performance on RULER up to 128K and mitigates the accuracy drop of standard causal attention on value-before-key retrieval.",
-      "reason": "近 30 天；关键词：cs.CL, efficient, kv-cache。Causal attention makes generation efficient by computing each key once, from its left context, and reusing it from a frozen KV cac...",
+      "summary": "We present WorldSeek-Embedding-Mini (MINI), a 0.44B-parameter text-image embedding model whose weights occupy 196.2 MB on disk. MINI is trained with grid-native distillation, which treats the low-bit deployment format as the training space rather than a post-hoc compression target: the student is optimized directly in its 3/4-bit storage format, learns the in-batch similarity rankings of much larger embedding teachers rather than their embeddings, and its training stages are combined by averaging their full-precision master weights without further training. Keeping the EmbeddingGemma 2 architecture unchanged with 99.7% of its parameters stored as 3- or 4-bit codes, MINI reaches, on the 36 image tasks of MMEB-V2, 60.8 mean Hit@1, +3.5 points above the published score of its bf16 source (57.3) at 22% of its storage, and the highest score among the open models below 2 GB that we compare. The gain comes from in-distribution tasks (+7.1), whose MMEB training splits we distill, while out-of-distribution tasks are on par (-1.0); at the stage that brings most of the gain, training on the same data without the teachers scores 6.8 points lower. On MMTEB (131 multilingual text tasks), MINI scores 57.8 Mean(Task), 2.7 points below its source evaluated with the same official recipe, while matching it on retrieval; the gap is already present after the stage that distills on MMEB-train, and the later stages narrow it by only about half a point (Sec. 9.1). The model is served by vLLM directly from its packed weights, and the same codes run on CPUs through ONNX Runtime; on the NPU of two recent Snapdragon phones we validate short English text queries (about 0.1 s each), while the NPU vision graph does not yet keep MINI's accuracy. Scores of our own runs are also reported on decontaminated test items, and the model is released under the Apache 2.0 license.",
+      "reason": "近 30 天；关键词：cs.CL, llm, multimodal。We present WorldSeek-Embedding-Mini (MINI), a 0.44B-parameter text-image embedding model whose weights occupy 196.2 MB on disk. MI...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.CL",
-        "efficient",
-        "kv-cache",
+        "llm",
+        "multimodal",
+        "ranking",
         "retrieval"
       ],
-      "signal": 98,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-14T16:27:51Z",
-      "url": "https://arxiv.org/abs/2612.22625",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22625v1"
+      "publishedAt": "2026-12-17T10:50:59Z",
+      "url": "https://arxiv.org/abs/2612.28382",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28382v1"
     },
     {
-      "id": "arxiv-2612.24497",
-      "title": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks",
+      "id": "arxiv-2612.28346",
+      "title": "PeekTok: Pre-Encoder Nested Tokenization for High-Resolution Transformers",
       "authors": [
-        "Muhan Xiao",
-        "Shijian Li"
+        "Othman Sbai"
       ],
-      "summary": "Looped Transformers scale effective depth by repeatedly applying a weight-shared stack. Even with Attention Residuals, uniform looping suffers diminishing returns after a few passes, with abrupt readout shifts at shared exits while completed blocks remain static once written. Inserting linear recurrent mixers inside shared layers lowers loss, but can severely degrade exact associative recall. We introduce HelixLoop, separating unshared prelude and coda layers around an intact standard-attention core with a lightweight Loop Transition Block at each pass exit. Alongside Attention Residuals, these updates form a read-write dual stream that uses each pass increment and trajectory summary to rescale completed blocks and refine the final block while keeping every entry individually readable. Comparing local and recurrent boundary kernels in fixed-depth training reveals a core-depth memory trade-off, as compact cores benefit from recurrent state whereas deeper cores let zero-state local updates match quality at lower latency. Across 140M and 370M pretraining, HelixLoop surpasses uniform looped baselines at comparable parameter counts, preserves 100% four-pass 2k Passkey recall, and at 370M its 36-layer local variant nearly matches the validation loss of our strongest 48-layer ARLoop-SW baseline while cutting FLOPs by 22.6%, KV cache by 25%, and optimized decode latency by 14.4%.",
-      "reason": "近 30 天；关键词：cs.LG, kv-cache, latency。Looped Transformers scale effective depth by repeatedly applying a weight-shared stack. Even with Attention Residuals, uniform loo...",
+      "summary": "Uniform patch grids drive high-resolution Transformers into prefill speed and memory walls. Existing token reducers either prune too late (running dense layers first, stalling batching, and dropping multi-turn context) or split too blind (blurring small targets, chasing texture, or running sequential crops). We introduce PeekTok, a pre-encoder nested tokenizer that separates where to look from how to spend tokens, packing mixed-scale square tiles into static batches. Avoiding the empty-sibling tax of standard quadtrees, one parameter-free rule overlays fine tiles onto retained coarse parents one token at a time without double-counting, retiring covered parents to fit 3x-7x more sparse targets in 2D-3D while halting at native pixel pitch and collapsing to even grids under an analytical contrast-to-noise law. Scale-aligned rotary position embeddings keep frozen 2D vision-language models (VLMs) compatible. Guided by a 0.53M head on frozen CLIP (or zero-training CLIP), PeekTok matches native-4K dense visual question answering (VQA) accuracy up to 26.8x faster on GPU prefill (3.5x multi-token), scales beyond dense memory limits, and holds across small crops, sparse scenes, and dense pages. It speeds up batch-32 serving up to 9.0x, reuses 77-84% of cached tiles across turns (0.0 pp Turn-3 drop), transfers zero-shot across five VLM families, adapts to documents from 110 box-free question-answer pairs with the frozen VLM as teacher, and trains 1D-3D Transformers from scratch.",
+      "reason": "近 30 天；关键词：cs.CV, batching, prefill。Uniform patch grids drive high-resolution Transformers into prefill speed and memory walls. Existing token reducers either prune t...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.LG",
-        "kv-cache",
-        "latency"
+        "cs.CV",
+        "batching",
+        "prefill",
+        "serving"
       ],
-      "signal": 93,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-15T13:52:06Z",
-      "url": "https://arxiv.org/abs/2612.24497",
-      "pdfUrl": "https://arxiv.org/pdf/2612.24497v1"
+      "publishedAt": "2026-12-17T10:27:52Z",
+      "url": "https://arxiv.org/abs/2612.28346",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28346v1"
     },
     {
-      "id": "arxiv-2612.22881",
-      "title": "Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors",
+      "id": "arxiv-2612.27857",
+      "title": "When Can We Trust LLM Personas? Stress-Testing Behavioral Validity Beyond a Single Scenario",
       "authors": [
-        "Kunjian Wang"
+        "Jiwoo Choi",
+        "In Ik Lee",
+        "Woo Sung Seo",
+        "Minho Lee",
+        "Yun Young Choi"
       ],
-      "summary": "Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-once ownership, and linear use-exactly-once quantum resource conservation -- is typically confounded by uneven pretraining exposure and non-isomorphic benchmarks. We compile canonical stabilizer directed acyclic graphs (ResourceFlowDAG) one-to-one into Structural Python, Affine Move-Only Rust (edition 2024), and Linear Stim QEC (evaluated strictly under the classical Stim stabilizer simulator rather than physical quantum hardware), paired with four-way formal verifiers and counterfactual anti-shortcut suites across zero-code, math-only, and code-pretrained 1B DataDecide models on TPU v5e. Controlling for tokenization and decode caps exposes a 3.9x substructural verbosity tax: affine Rust averages 736.1 estimated ID tokens versus 187.3 for Stim, causing 1,500/1,500 failed Rust rollouts to truncate at the 512-token cap while achieving 100% (7/7) accuracy on budget-fitting instances; on unconfounded OOD-Scale Stim circuits (100% <= 1,024 tokens), substructural Resource Violation Rate (RVR = 61.7%, or 90.2% of all failures) dominates failure, mirroring Python's 58.3% semantic error rate. Classical code pretraining (dolma1_7) yields positive early OOD-Scale transfer (35.0% vs. 15.0% at 3M tokens, p = 0.00183), while 10 iterations of Group Relative Policy Optimization (GRPO) suppress Stim OOD-Scale RVR by up to 18.3 percentage points (61.7% -> 43.3%) and Regime-Shift RVR by 10.0 points (26.7% -> 16.7%). Finally, residual-stream linear probes uncover a +72.7 pp representation-generation dissociation in Rust (81.7% Macro-F1 vs. 9.0% ID Pass@1), and qubit-permutation tests reveal 55.0%-100% relative shortcut gaps.",
-      "reason": "近 30 天；公司信号：Google；关键词：google, cs.LG。Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-...",
-      "area": "LLM 推理优化",
+      "summary": "Large language models (LLMs) are increasingly used to simulate persona-conditioned human behavior. However, whether behavioral fidelity observed in a single scenario transfers to new environments remains underexplored. We study this question in cold-start e-commerce advertising, using real Google Ads outcomes as ground truth for segment-level click behavior. Starting from a persona simulator developed on one product, we freeze its configuration and evaluate it under temporal and product shifts. Under a four-month temporal shift on the same product, the simulator remains relatively robust, achieving an MAE of 31.2, 53% lower than the best tested cold-start non-LLM baseline. In contrast, it fails to transfer reliably across two held-out products, producing errors approximately 16x and 1.8x those of their respective best non-LLM baselines. Additional stress tests show that reversing the injected behavioral cue substantially alters population ordering, prompt paraphrases can yield large performance variation, and calibration can fail across LLMs. These results show that strong in-scenario accuracy does not by itself establish behavioral validity, motivating evaluation across held-out scenarios, behavioral-prior interventions, prompts, and models.",
+      "reason": "近 30 天；公司信号：Google；推荐/排序/广告方向；关键词：google, cs.LG, advertising。Large language models (LLMs) are increasingly used to simulate persona-conditioned human behavior. However, whether behavioral fid...",
+      "area": "推荐算法",
       "tags": [
         "google",
-        "cs.LG"
-      ],
-      "signal": 90,
-      "source": "Google/arXiv",
-      "publishedAt": "2026-12-14T18:40:46Z",
-      "url": "https://arxiv.org/abs/2612.22881",
-      "pdfUrl": "https://arxiv.org/pdf/2612.22881v1"
-    },
-    {
-      "id": "arxiv-2612.24831",
-      "title": "Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory",
-      "authors": [
-        "Yingming Mao",
-        "Siyuan Feng"
-      ],
-      "summary": "Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory architecture for hybrid recurrent-attention LLMs built on one principle: forgetting is affordable when information is recoverable. SpillKV bounds GPU memory and per-step cache reads to $O(1)$ across recent tokens (L0), a fixed recurrent summary (L1), and learned verbatim passages (L2), while mirroring the full transcript as host text (L3). Through frozen-prefill reinforcement learning over internal cache-status cues, the model learns to tell what it remembers from what has faded or overflowed--answering directly when facts fit in GPU memory, or searching L3 and re-reading excerpts without prefix recomputation. On Qwen3.5-9B and Qwen3.6-35B-A3B, SpillKV yields three findings: (i) general skill is preserved (comparable five-benchmark averages); (ii) forgetting stays recoverable across millions of tokens--reaching 8/9 boundary-exact (5/9 strict) paired 4M recall on 9B in flat GPU memory vs. 1/9 for 16x YaRN, and adaptively shifting 9B 1M lookups from 0% to 100% across 1--10,000 facts; and (iii) selective memory strengthens long-horizon agents, more than doubling 35B-A3B LongMemEval over a matched sliding-window agent (20.5 to 45.3 at $KV \\le 768$, ~130x smaller than 100K Full-GQA KV).",
-      "reason": "近 30 天；关键词：cs.LG, llm, prefill。Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory a...",
-      "area": "LLM 推理优化",
-      "tags": [
         "cs.LG",
-        "llm",
-        "prefill"
+        "advertising",
+        "llm"
       ],
-      "signal": 87,
-      "source": "arXiv",
-      "publishedAt": "2026-12-15T16:35:52Z",
-      "url": "https://arxiv.org/abs/2612.24831",
-      "pdfUrl": "https://arxiv.org/pdf/2612.24831v1"
-    },
-    {
-      "id": "arxiv-2612.23719",
-      "title": "Free-Energy-Inspired Tokenization of Antibody-Antigen Complexes",
-      "authors": [
-        "Junseok Lee",
-        "Yunhak Oh",
-        "Namkyeong Lee",
-        "Hyunchul Kim",
-        "Chanyoung Park"
-      ],
-      "summary": "Discrete structural representations provide a crucial foundation for applying modern machine learning frameworks, including language modeling and large multimodal models to protein structures and their integration with sequences and functional annotations. Despite the central role of antibodies in therapeutic development, effective tokenization of antibody-antigen complex structures remains a challenging problem. In particular, accurately capturing binding sites is difficult due to their high sensitivity to local geometric and energetic perturbations. To address this challenge, we propose a structure tokenization method that preserves binding-relevant compatibility signals during token-based reconstruction. Motivated by a free-energy decomposition of the antibody-antigen complex, we introduce two complementary consistency objectives: a sequence-compatibility term based on inverse-folding distributions and a structural-compatibility term based on distogram distributions. Both are obtained from decoder heads already present in the tokenizer, requiring no additional pretrained scoring model or architectural modification. We evaluate the proposed method on the Rosetta AntibodyDesign (RAbD) benchmark, demonstrating substantial improvements in Binding-lDDT and DockQ, reductions in I-RMSD, and transfer of the resulting tokens to downstream antibody modeling.",
-      "reason": "近 30 天；关键词：q-bio.BM, energy, multimodal。Discrete structural representations provide a crucial foundation for applying modern machine learning frameworks, including langua...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "q-bio.BM",
-        "energy",
-        "multimodal"
-      ],
-      "signal": 87,
-      "source": "arXiv",
-      "publishedAt": "2026-12-15T04:43:27Z",
-      "url": "https://arxiv.org/abs/2612.23719",
-      "pdfUrl": "https://arxiv.org/pdf/2612.23719v1"
+      "signal": 99,
+      "source": "Google/arXiv",
+      "publishedAt": "2026-12-17T03:56:23Z",
+      "url": "https://arxiv.org/abs/2612.27857",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27857v1"
     }
   ]
 }
