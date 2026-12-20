@@ -1,7 +1,277 @@
 {
-  "generatedAt": "2026-12-19T08:57:14.204135+08:00",
+  "generatedAt": "2026-12-20T08:15:54.750177+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-20",
+      "generatedAt": "2026-12-20T08:15:54.750177+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.28330",
+          "title": "FaithKV: Diagnosing and Mitigating Faithfulness Collapse in Heterogeneous KV-Cache Collaboration",
+          "authors": [
+            "Ziming Dai"
+          ],
+          "summary": "Device-edge collaborative LLM inference under KV-only interfaces, where an on-device small language model shares precomputed key-value caches from long, noisy private histories with a stronger edge LLM while raw text remains local, has become an important paradigm for personalized assistants. Within this collaboration, directly transferring precomputed caches avoids redundant edge prefilling while keeping raw histories on-device. However, through disjoint-donor counterfactual tests and device-unique subset stratification, we reveal that existing cross-model KV baselines readily degenerate into content-insensitive soft prompts on noisy histories, a phenomenon we term faithfulness collapse, while device-edge KV collaboration also faces cross-hop retrieval blind spots and constrained wireless bandwidth. We propose FaithKV, a framework for frozen heterogeneous LLMs centered on restoring faithful, content-dependent KV collaboration. Asymmetric dual-view handshaking and bandwidth-adaptive sparse low-bit uploading deliver relevant cross-hop evidence within wireless budgets, while a manifold-locked anti-shortcut edge translator combining ridge warm-start, native-projection subspace locking, and donor-contrastive training promotes content-dependent reading of transferred states. Across two model families, three heterogeneous model pairs, and five benchmarks, FaithKV uses tens to a few hundred KiB of traffic to deliver the strongest counterfactual faithfulness $Δ_d$ across all open-ended and multiple-choice benchmarks and substantial accuracy gains on multi-hop QA and long-term memory, while clarifying binary-prior and cross-family boundaries.",
+          "reason": "近 30 天；关键词：cs.LG, inference, llm。Device-edge collaborative LLM inference under KV-only interfaces, where an on-device small language model shares precomputed key-v...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "llm",
+            "prefill",
+            "retrieval"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T10:17:18Z",
+          "url": "https://arxiv.org/abs/2612.28330",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28330v1"
+        },
+        {
+          "id": "arxiv-2612.28329",
+          "title": "Hiding the MoE All-Reduce Behind the CPU Experts: Early Reduction for Multi-GPU Tensor-Parallel Hybrid Inference",
+          "authors": [
+            "Siju Samuel"
+          ],
+          "summary": "Hybrid CPU--GPU inference serves a Mixture-of-Experts (MoE) model too large for GPU memory by computing some experts on the host CPU. With tensor parallelism, one GPU adds the CPU experts' output to its partial before the all-reduce of the partials, so the all-reduce waits for the CPU, the slowest party in small-batch decode; no hybrid system we know of takes it off that path without changing the layer's function. We all-reduce the GPU partials first, while the CPU experts run, and let the host write the CPU output and a completion word into each GPU's memory, where each GPU waits for and adds it; the decode step still records into one device graph, and an adaptive switch keeps today's order for large batches. In SGLang on four Intel Arc Pro B60 GPUs, decoding with Qwen3-235B-A22B in FP8 with 40 of each layer's 128 experts on the GPUs and recorded expert choices replayed so that every arm does the same expert work at every batch size, early reduction shortens the time per output token at batch size 1 by 3.6% in four balanced rounds, recovering 92% of the MoE all-reduce's cost, and the decode step with 2 and 4 requests by 2.5 and 1.5%; with 24 GPU experts and the model's own routing it shortens the token by 3.2%. For Qwen3-30B-A3B with 24 of 128 experts on four GPUs (an emulated split) on two Xeon hosts, it saves 4.3% and 5.9% of the token outside the CPU expert step. In a microbenchmark on two to six GPUs it saves 7.4--15.1 $μ$s per MoE layer for one token, while a broadcast of the CPU output between the GPUs saves nothing. Serving at 0.5 requests per second, early reduction shortens the median inter-token latency by 5.3% (4.5--6.4% over three rounds), while its 99th percentile was longer in each (by a median of 3.8%) for a reason we have not found; GSM8K scores are unchanged within the resolution of three runs.",
+          "reason": "近 30 天；关键词：cs.DC, inference, latency。Hybrid CPU--GPU inference serves a Mixture-of-Experts (MoE) model too large for GPU memory by computing some experts on the host C...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "inference",
+            "latency",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T10:17:04Z",
+          "url": "https://arxiv.org/abs/2612.28329",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28329v1"
+        },
+        {
+          "id": "arxiv-2612.28239",
+          "title": "Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training",
+          "authors": [
+            "Ming Li",
+            "Ziqi Shi",
+            "Jiaxin Lai",
+            "Juntao Huang",
+            "Qiang Wang",
+            "Shaohuai Shi"
+          ],
+          "summary": "Reinforcement learning (RL)-based post-training has become an important approach for improving multimodal models but incurs substantial overhead due to its iterative, multi-stage workflow. Existing systems primarily organize model execution around algorithmic stages. This stage-bounded execution model limits both computation reuse and I/O-compute overlap. In vision-intensive open-loop vision-language-action (VLA) post-training, different stages repeatedly encode the same visual inputs, resulting in substantial computational redundancy. Meanwhile, I/O operations, including input preparation, inter-stage data transfer, and output post-processing, incur substantial overhead. Stage-local pipelining overlaps these operations with computation within each RL stage, but cannot fully hide their latency. We present a system for efficient VLA RL post-training that organizes model computation and I/O across stage boundaries according to reuse relationships and task dependencies. Our design introduces two complementary mechanisms. First, version-aware encoder reuse shares visual representations across stages while preserving parameter-version consistency and gradient propagation. Second, a graph-based I/O-compute orchestrator integrates an offline planner and an event-driven runtime. Its planner uses profiled costs to choose task granularity and execution order, while its runtime uses the resulting plan to overlap I/O and model computation across stages. Across dense and MoE models, visual input lengths, and cluster sizes, our system achieves end-to-end speedups of up to 2.80x over VERL with TransferQueue and 2.17x over RLinf.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, latency。Reinforcement learning (RL)-based post-training has become an important approach for improving multimodal models but incurs substa...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "latency",
+            "multimodal",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T09:17:52Z",
+          "url": "https://arxiv.org/abs/2612.28239",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28239v1"
+        },
+        {
+          "id": "arxiv-2612.28236",
+          "title": "RouteSizer: Sizing Wide Expert Parallelism from Routing Statistics in Mixture-of-Experts Inference",
+          "authors": [
+            "Dezhen Lu",
+            "Runguo Li",
+            "Zixiang Ni",
+            "Yuchen Tang",
+            "Jiaxing Yang"
+          ],
+          "summary": "Mixture-of-experts serving spreads experts over many GPUs and sets redundancy, statistics windows and width by empirical constants. We present RouteSizer, which predicts from routing statistics the load of the busiest rank, on which every layer waits, and the number of experts a rank touches, and bounds replication; we validate it on recorded routes of Qwen3-30B-A3B, OLMoE-1B-7B and gpt-oss-20b over three corpora and on an inference engine. The main result is the busiest rank. A Monte Carlo estimate over the calibration routing distribution gives its excess load within a few percent on a split-half check, and frozen checks of this load held on five further model-corpus pairs of two models and on all three corpora of a third. This needs calibration and served traffic from the same corpus: calibrating on one corpus and serving another stayed within the frozen band on only 3 of 18 ordered pairs. The distinct experts a rank touches are predicted within 2% in every cell of the five pairs, but not on one corpus of the third model. It bounds the redundant experts needed for balance from both sides and quantifies the extra redundancy that the even splitting of engines needs. It suggests that statistics windows count documents more than steps (longer documents also help, more than a frozen rule assumed), and the occupancy forms transfer to the engine. A table maps each deployed constant to the routing statistic it depends on; width selection and the rearrangement period need more than route statistics. A fixed replication margin failed on code prompts for two of the three models, and the cross-node transfer of the step-time law remains open; a ledger reports every criterion with its outcome, including failures.",
+          "reason": "近 30 天；关键词：cs.DC, deployed, inference。Mixture-of-experts serving spreads experts over many GPUs and sets redundancy, statistics windows and width by empirical constants...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "deployed",
+            "inference",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T09:16:01Z",
+          "url": "https://arxiv.org/abs/2612.28236",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28236v1"
+        },
+        {
+          "id": "arxiv-2612.28043",
+          "title": "PROPEL: Global Evolutionary Latents for Autoregressive Protein Language Models",
+          "authors": [
+            "Jingbang Chen",
+            "Chunhe Wang",
+            "Edouardo Honig",
+            "Deqian Kong",
+            "Jianwen Xie",
+            "Ying Nian Wu"
+          ],
+          "summary": "Autoregressive protein language models capture rich sequence regularities, but represent protein family information implicitly through shared model parameters and token-level hidden states. We introduce PROPEL (Protein Retargeting by Optimized Posterior over Evolutionary Latents), an autoregressive protein language model with a compact global representation of evolutionary context that complements local autoregressive modeling. A target-specific latent state is shared across the sequence and injected into every decoder layer through cross-attention, separating persistent family-level information from token-level sequence computation. The latent is inferred through iterative variational optimization without an encoder, while the backbone remains frozen at inference time. This representation provides a reusable interface for incorporating both unlabelled homologs and limited fitness supervision, while preserving a single autoregressive model for variant scoring and sequence generation. Across 217 ProteinGym substitution assays, increasing posterior optimization from 16 to 128 steps improves grouped Spearman correlation from 0.209 to 0.360 without fitness labels or backbone updates. With limited experimental supervision, refining the same representation enables parameter-efficient adaptation and improved fitness prediction beyond the labelled sequence neighborhood. These results demonstrate the potential of explicit global representations for inference-time refinement and efficient target adaptation in autoregressive protein language models.",
+          "reason": "近 30 天；关键词：cs.LG, efficient, inference。Autoregressive protein language models capture rich sequence regularities, but represent protein family information implicitly thr...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "efficient",
+            "inference",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T06:54:07Z",
+          "url": "https://arxiv.org/abs/2612.28043",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28043v1"
+        },
+        {
+          "id": "arxiv-2612.28028",
+          "title": "Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs",
+          "authors": [
+            "Sukmin Cho",
+            "Seungjae Lim",
+            "Sangjin Choi",
+            "Hyunsu Ye",
+            "Wooseok Gwak",
+            "Sumin Lee",
+            "Youngjin Kwon"
+          ],
+          "summary": "Test-time search improves an LLM's answers by running many units, each generating and judging a candidate step or solution, and aggregating completed solutions into a final answer. A larger search budget answers correctly more often but takes longer. Under a quality-aware SLO requiring correct answers by a deadline, no fixed budget fits every load. Larger budgets can improve accuracy at light load but miss deadlines at high load. Existing systems for test-time search set each search's budget without regard to the load. We present Weir, a practical serving layer that adapts every search's budget as the load changes, without changing the search program or the serving engine. As the load rises, Weir cuts each search by its program's own ranking of its units, without using judge scores as values or offline labeled calibration. It evaluates cuts by fidelity, the overlap between served answer distributions and those of the program running alone. A served answer can turn wrong only where it departs from the program's own; thus the SLO attainment that load can cost is at most the share of answers that change. Across four search programs and six policy--judge pairs, Weir attains up to twice the SLO attainment of existing systems under load and serves programs they do not support. Under time-varying load, Weir exceeds the best fixed budget in hindsight by 1.7 points when the rate changes (95% CI: 0.0 to 3.3). When the work per request changes, it gains 2.2 points (0.6 to 3.7).",
+          "reason": "近 30 天；关键词：cs.OS, deadline, llm。Test-time search improves an LLM's answers by running many units, each generating and judging a candidate step or solution, and ag...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.OS",
+            "deadline",
+            "llm",
+            "ranking",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T06:43:35Z",
+          "url": "https://arxiv.org/abs/2612.28028",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28028v1"
+        },
+        {
+          "id": "arxiv-2612.28004",
+          "title": "Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices",
+          "authors": [
+            "Difan Tan",
+            "Hua Wang",
+            "Changlin Wan",
+            "Ke Zhou"
+          ],
+          "summary": "Personal AI environments increasingly co-serve interactive tool-calling agents and deferrable background tasks on a shared local large language model (LLM) engine, making external tool waits natural windows for background backfilling. In a characterization trace on a fanless laptop, continuous backfilling inflates foreground post-tool time-to-first-token (TTFT) by 41.5%, with 72% occurring after GPU handoff due to thermal clock throttling. Although brief GPU idling restores prefill speed, resumed backfilling quickly reheats the die and erases the gain, making tool waits perishable thermal slack that must be preserved right before tool return. We present CoolFill, an unprivileged user-space co-serving layer that harvests early wait capacity and schedules tail cooling holds online via conditional survival estimation, in-band speed sensing, and erasure-consistent tail control. In a held-out session replay, CoolFill reduces median and mean Post-Tool TTFT by 19.2% and 7.9% over Full Backfill, reclaiming 66.1% and 33.2% of co-serving slowdown above isolated execution while retaining 91.5% of background delivery latency reduction.",
+          "reason": "近 30 天；关键词：cs.OS, latency, llm。Personal AI environments increasingly co-serve interactive tool-calling agents and deferrable background tasks on a shared local l...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.OS",
+            "latency",
+            "llm",
+            "prefill",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T06:21:40Z",
+          "url": "https://arxiv.org/abs/2612.28004",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28004v1"
+        },
+        {
+          "id": "arxiv-2612.28002",
+          "title": "What Tokens per Second Hides: Load, Energy, and Goodput in LLM Serving on a Consumer GPU",
+          "authors": [
+            "Yichen Li",
+            "Zhenyu Qi",
+            "Jiajie Wang",
+            "Haotang Li",
+            "Xudong Yu",
+            "Zhihao Deng",
+            "Yutong Zhao",
+            "Sen He"
+          ],
+          "summary": "Benchmarks of self-hosted large language model (LLM) serving commonly report output throughput and energy per token, which do not show whether requests meet latency requirements or how client settings affect the measurements. We examine both issues in 57 runs on a single NVIDIA RTX 4090, serving Qwen2.5 models with vLLM and llama.cpp across loads, quantization formats, model sizes, and HTTP connection settings. Two synthetic workloads with random-token prompts provide controlled measurements: short (512 input and 128 output tokens) and long (2,048 input and 256 output tokens). Energy per token is lowest under overload, where requests fail a latency service-level objective (SLO) of 1 s to first token and 10 s end to end. Among the tested loads, meeting the SLO costs 2.34 times the minimum energy per token for the long workload and 5.6% more for the short workload, a value from one run near the feasibility boundary; none of 20 tested latency threshold pairs makes the minimum-energy load feasible. In one measurement session, the comparison of vLLM (AWQ quantization) and llama.cpp (GGUF quantization) also differed between HTTP connection settings: with one request at a time, llama.cpp delivered 2.35 times the throughput of vLLM under connection reuse, and the two were nearly tied when each request opened a new connection. Whether this effect recurs, and its cause, remain open. These findings motivate reporting SLO attainment, energy per SLO-compliant token (total energy divided by the output tokens of compliant requests), and HTTP connection handling alongside conventional metrics.",
+          "reason": "近 30 天；公司信号：Meta, NVIDIA；关键词：meta, nvidia, cs.PF。Benchmarks of self-hosted large language model (LLM) serving commonly report output throughput and energy per token, which do not...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "nvidia",
+            "cs.PF",
+            "energy",
+            "latency",
+            "llm",
+            "quantization"
+          ],
+          "signal": 99,
+          "source": "Meta/NVIDIA/arXiv",
+          "publishedAt": "2026-12-17T06:19:58Z",
+          "url": "https://arxiv.org/abs/2612.28002",
+          "pdfUrl": "https://arxiv.org/pdf/2612.28002v1"
+        },
+        {
+          "id": "arxiv-2612.27994",
+          "title": "ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents",
+          "authors": [
+            "Haojie Lei",
+            "Yu Zhao",
+            "Xingye Pan",
+            "Boyu Liu",
+            "Zaige Fei",
+            "Junxue Zhang"
+          ],
+          "summary": "LLM agents alternate model inference with tool execution, leaving reusable key-value (KV) caches competing for GPU memory during long and variable waits. Retaining these caches limits memory available to other requests, while offloading them can delay the agent's next model turn. We present ToolKV, a serving system for programmatic tool calling, where agents compose tool invocations into executable programs. ToolKV uses the evolving program to estimate when cached state will be needed and the newly appended prompt tokens to determine how much restoration can overlap computation. It updates arrival forecasts as tools execute and combines them with recovery and queueing costs to manage KV placement across CPU and GPU memory. Its two-stage restoration supports partial bulk prefetch during tool execution and layerwise transfer during suffix prefill. Implemented in vLLM and LMCache, ToolKV reduces mean model-serving time by 34.1-47.9% relative to Continuum across four arrival rates.",
+          "reason": "近 30 天；关键词：cs.DC, inference, llm。LLM agents alternate model inference with tool execution, leaving reusable key-value (KV) caches competing for GPU memory during l...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "inference",
+            "llm",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-17T06:13:40Z",
+          "url": "https://arxiv.org/abs/2612.27994",
+          "pdfUrl": "https://arxiv.org/pdf/2612.27994v1"
+        },
+        {
+          "id": "arxiv-2612.27983",
+          "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
+          "authors": [
+            "Minyoung Go",
+            "Taehyeong Park",
+            "MinJae Suh",
+            "Soeun Uhm",
+            "Jinkyu Lee",
+            "Yongjun Park"
+          ],
+          "summary": "Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of which compete for compute, memory, and thermal headroom. On a Galaxy S25 running Qwen2.5-1.5B with a commercial 3D game, the game's frame rate drops from 90 FPS to as low as 28 FPS, while LLM decode latency increases by 3.5x. Under severe memory pressure, the OS often terminates one of the processes. Existing LLM inference engines (e.g., llama.cpp) rely on fixed policies and are unaware of co-runners. To address this challenge, we present a general-purpose runtime framework that dynamically adjusts the LLM's GPU and KV cache usage to mitigate this contention. To prevent context-dependent quality degradation, our framework dynamically selects a compression policy using a Quality Cost Function (QCF) that predicts the quality retained at runtime. It further employs QCF gating to refuse compression when severe quality loss is predicted even with the best policy. On the same Galaxy S25 setup running the 3D game alongside LLM inference, our framework maintains the game frame rate at 95.6% or more of its standalone level, whereas llama.cpp allows it to drop to 41.9% at an 8K context. Furthermore, under memory pressure scenarios where the OS would otherwise terminate a running process, our framework prevents such out-of-memory (OOM) terminations. With an overhead of at most 0.5% of decode time, QCF retains at least 91% of the best policy's accuracy across all evaluated models and benchmarks, whereas a static policy retains as little as 3% in the worst case. QCF gating with a threshold of 0.20 refuses compression for 26% of requests (83% on BFCL) and further improves accuracy by 12.1 pp on average (48.1 pp on BFCL).",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.AI, inference。Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vis...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.AI",
+            "inference",
+            "kv-cache",
+            "latency",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-17T06:03:48Z",
+          "url": "https://arxiv.org/abs/2612.27983",
+          "pdfUrl": "https://arxiv.org/pdf/2612.27983v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "generatedAt": "2026-12-19T08:57:14.204135+08:00",
@@ -21976,181 +22246,6 @@
       "generatedAt": "2026-08-30T07:40:49.043561+08:00",
       "source": "curated industry radar + arXiv API",
       "papers": []
-    },
-    {
-      "date": "2026-08-29",
-      "generatedAt": "2026-08-29T11:24:49.728558+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2608.25977",
-          "title": "When Personality Meets Quantization: A Layer-wise MBTI Analysis of Quantized LLMs",
-          "authors": [
-            "Yao Fu",
-            "Lijia Huang",
-            "Xiaomin Li",
-            "Runchao Li",
-            "Yu Yin",
-            "Kenneth A. Loparo"
-          ],
-          "summary": "Personality is increasingly important in large language models (LLMs), as it shapes users' trust, engagement, and emotional experiences. While the Myers--Briggs Type Indicator (MBTI) has emerged as a common framework for assessing LLMs' personality, existing studies focus primarily on full-precision models and evaluate only final outputs. They overlook the widespread deployment of quantized LLMs requiring low memory footprints, whose personality traits remain underexplored. In this work, we present a systematic MBTI analysis of open-source LLMs across multiple precisions, including mainstream 4-bit methods (GPTQ, AWQ) and extreme 2-bit settings (AQLM variants). Beyond output-level evaluation, we examine how personality emerges across layers through option-level entropy and confidence-gap dynamics, and introduce Uncertainty-Amplified Layer Decoding (UALD) to study decoding-induced personality drift at inference time. Our results reveal a key insight: LLMs' personality is not a static property, but an emergent, layer-dependent decision process sensitive to quantization, prompting, and decoding. Specifically, we find that (1) ENFJ remains dominant across model families and precisions; (2) 4-bit quantization largely preserves coarse personality structure, while 2-bit quantization disrupts fine-grained prompt consistency and cross-precision agreement; (3) personality decisions emerges in upper layers, following substantial ambiguity in early layers; and (4) inference decoding can shift personality, while personality-aligned conditioning improves robustness. These findings provide a new perspective on the behavioral reliability of quantized LLMs and highlight the importance of considering internal dynamics and inference strategies in personality-sensitive chatbot applications.",
-          "reason": "近 30 天；关键词：cs.CL, inference, llm。Personality is increasingly important in large language models (LLMs), as it shapes users' trust, engagement, and emotional experi...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "inference",
-            "llm",
-            "quantization"
-          ],
-          "signal": 97,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T16:32:50Z",
-          "url": "https://arxiv.org/abs/2608.25977",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25977v1"
-        },
-        {
-          "id": "arxiv-2608.25276",
-          "title": "Groundhog Bit-Flip Attack: Seeding Infinite Generation Loops in Mixture-of-Experts LLMs through Bit Flips",
-          "authors": [
-            "Huakang Lin",
-            "Tiancheng Zheng",
-            "Mingxuan Sun",
-            "Tianhong Xu",
-            "Fan Zhang",
-            "Yunsi Fei",
-            "Ruyi Ding"
-          ],
-          "summary": "Mixture-of-Experts (MoE) architectures enable scalable and efficient large language models (LLMs) by selectively activating expert sub-networks through a routing mechanism. However, this adaptive design introduces a new attack surface: specific experts become disproportionately correlated with certain tokens (e.g., end-of-sequence), allowing adversaries to manipulate model behavior via lightweight perturbations. In this work, we present \\textbf{Groundhog Bit-Flip Attack (GBFA)}, the first bit-flip-based \\textit{ Denial-of-Wallet availability attack} against MoE-based LLMs. By identifying and flipping routing-layer bits associated with related expert activations, we demonstrate that GBFA substantially extends the decoding token usage across three different LLM modes: conversational, reasoning, and agentic tasks, while largely preserving semantic fidelity. Across four main real-world MoE-based LLMs, manually deactivating on average fewer than \\textbf{4 experts} drives average output inflation to $\\mathbf{5912\\%}$, with the majority of test samples reaching max tokens. These results reveal a robustness vulnerability of MoE architectures to bit flip, and highlight the potential of GBFA as an availability attack against LLMs.",
-          "reason": "近 30 天；关键词：cs.CL, efficient, llm。Mixture-of-Experts (MoE) architectures enable scalable and efficient large language models (LLMs) by selectively activating expert...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "efficient",
-            "llm",
-            "serving"
-          ],
-          "signal": 97,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T01:23:01Z",
-          "url": "https://arxiv.org/abs/2608.25276",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25276v1"
-        },
-        {
-          "id": "arxiv-2608.26580",
-          "title": "Visual Information-Guided Parallel Decoding for Diffusion Multimodal Large Language Models",
-          "authors": [
-            "Insu Lee",
-            "Wooje Park",
-            "Wonseok Shin",
-            "Jinwoo Son",
-            "Byonghyo Shim"
-          ],
-          "summary": "Diffusion multimodal large language models (dMLLMs) have recently emerged as a new decoding paradigm for multimodal generation. Starting from a fully masked sequence, dMLLMs progressively decode the sequence by unmasking a subset of the remaining masked positions at each step. Since the selected tokens serve as the prediction context for subsequent steps, deciding which tokens to decode is crucial to the quality of the final output. The most common strategy prioritizes tokens based on a certainty measure that tends to favor tokens frequently observed in the training data. Recent approaches instead order tokens according to their influence on subsequent predictions, but do not explicitly account for the input image. We propose the Visual Information-Guided Sampler (VIG-Sampler), which prioritizes tokens based on their attention to image tokens. We further impose a constraint that penalizes candidate tokens whose image-attention distributions are similar to those of previously selected tokens, thereby increasing the information gain of the decoded subset. Extensive experiments on 7 captioning and VQA benchmarks with 3 open-source dMLLMs demonstrate the effectiveness of VIG-Sampler, which outperforms the Info-Gain Sampler by an average of 19.3 CIDEr points across the captioning benchmarks and surpasses it on COCO Caption while using only half as many decoding steps.",
-          "reason": "近 30 天；关键词：cs.CV, llm, multimodal。Diffusion multimodal large language models (dMLLMs) have recently emerged as a new decoding paradigm for multimodal generation. St...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CV",
-            "llm",
-            "multimodal"
-          ],
-          "signal": 85,
-          "source": "arXiv",
-          "publishedAt": "2026-08-27T03:46:27Z",
-          "url": "https://arxiv.org/abs/2608.26580",
-          "pdfUrl": "https://arxiv.org/pdf/2608.26580v1"
-        },
-        {
-          "id": "arxiv-2608.26462",
-          "title": "Diff Mining: Logit Differences Reveal Finetuning Objectives",
-          "authors": [
-            "Greg Kocher",
-            "Robert West",
-            "Clément Dumas",
-            "Julian Minder"
-          ],
-          "summary": "Finetuning has become the gold standard for refining existing behaviors and inducing new ones in language models, yet it often remains unclear exactly which behaviors emerge during this process. As models grow ever more capable, understanding finetuning better becomes increasingly important, particularly since unwanted behaviors may arise during finetuning. In this paper, we introduce Diff Mining, a simple yet effective framework for identifying what a finetuned model has learned by comparing its logits to those of its base model. Diff Mining effectively surfaces salient tokens that are amplified in the finetuned model, serving as a fingerprint of its training -- even on text unrelated to the finetuning domain. Unlike many existing model diffing methods which require model internals, Diff Mining only needs access to output logits and scales to large models. The framework consists of two modular stages: (i) extracting per-context logit differences between the finetuned and base models on a reference corpus, and (ii) aggregating the resulting signals to construct an interpretable token set representing the finetune. For aggregation, we explore both a simple Top-K frequency method and a Non-negative Matrix Factorization (NMF)-based approach for disentangling multiple finetuning objectives into distinct token clusters. Empirically, Diff Mining succeeds across diverse settings: on finetune domain detection, it significantly outperforms state-of-the-art model diffing methods both in identifying relevant tokens and in downstream performance when an interpretability agent is given access to the extracted token set; on models with injected biases, it identifies more than one third of the biases without targeted probing. Overall, our framework shows promise in developing auditing tools to detect finetuning objectives.",
-          "reason": "近 30 天；关键词：cs.LG, serving。Finetuning has become the gold standard for refining existing behaviors and inducing new ones in language models, yet it often rem...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "serving"
-          ],
-          "signal": 82,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T23:33:18Z",
-          "url": "https://arxiv.org/abs/2608.26462",
-          "pdfUrl": "https://arxiv.org/pdf/2608.26462v1"
-        },
-        {
-          "id": "arxiv-2608.25927",
-          "title": "Code World Model: Coding Agent as World Brain",
-          "authors": [
-            "Yiwen Chen",
-            "Guosheng Lin",
-            "Chi Zhang"
-          ],
-          "summary": "World models aim to simulate how complex environments evolve under actions and events, yet existing video-based world models primarily learn dynamics from visual observations, which reveal outcomes rather than the underlying knowledge, rules, and mechanisms governing world evolution. This makes it difficult to maintain persistent consequences and support coherent, open-ended evolution. We introduce Code World Model, a framework that separates world evolution from visual realization by combining the reasoning and coding capabilities of language models with the generative priors of video models. A coding agent serves as the world brain, reasoning about events and their consequences and generating executable code to maintain persistent world state and perform rule-consistent evolution. To connect executable state with visual generation, we introduce a proxy representation that encodes frame-wise spatiotemporal constraints and is compiled into a proxy video, which conditions a video model to render high-fidelity visual observations. We further develop data pipelines for constructing aligned proxy-observation pairs from gameplay and real-world videos. After fine-tuning on paired gameplay data, MiniMax-H3 follows proxy-based spatiotemporal specifications from simple interactive worlds built by the coding agent while preserving rich visual details and dynamics. These results demonstrate the potential of combining code for persistent world evolution with video models for flexible visual realization, providing a new path toward open-ended world models.",
-          "reason": "近 30 天；关键词：cs.CV, serving。World models aim to simulate how complex environments evolve under actions and events, yet existing video-based world models prima...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CV",
-            "serving"
-          ],
-          "signal": 82,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T15:37:33Z",
-          "url": "https://arxiv.org/abs/2608.25927",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25927v1"
-        },
-        {
-          "id": "arxiv-2608.26319",
-          "title": "When Is Noise Response Universal? Tokenization as the Hidden Variable in Language Models",
-          "authors": [
-            "Yefan Tao",
-            "Gerald Friedland",
-            "Luyang Kong"
-          ],
-          "summary": "The performance of textual neural models often degrades when their inputs are corrupted by noise such as typos, OCR errors, or dropped words. We study the degradation rate across neural models, both sentence embeddings and decoder-only LLMs, and find that how consistent it is depends on the scale of the noise: under word-level noise, models with very different architectures decline along nearly the same curve, while under character-level noise they separate. We further identify the determining factor to be the training objective, not the architecture: eight encoders spanning six pretraining paradigms are scattered initially, and collapse onto a common curve after a short contrastive training recipe. We trace the word/character split to tokenization: a single character edit forces the tokenizer to re-segment the surrounding word, disturbing the token sequence far more than dropping a whole word does. This finding and its underlying mechanism provide a practical means to predict a model's robustness to noise without any noisy evaluation, and to install robustness at a chosen noise scale through noise-augmented training.",
-          "reason": "近 30 天；关键词：cs.CL, llm。The performance of textual neural models often degrades when their inputs are corrupted by noise such as typos, OCR errors, or dro...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "llm"
-          ],
-          "signal": 77,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T18:51:51Z",
-          "url": "https://arxiv.org/abs/2608.26319",
-          "pdfUrl": "https://arxiv.org/pdf/2608.26319v1"
-        },
-        {
-          "id": "arxiv-2608.25574",
-          "title": "Generative vs. Encoder Large Language Models for ASR Evaluation: A Comparative Study",
-          "authors": [
-            "Thibault Bañeras-Roux",
-            "Shashi Kumar",
-            "Driss Khalil",
-            "Sergio Burdisso",
-            "Petr Motlicek",
-            "Shiran Liu",
-            "Mickael Rouvier",
-            "Jane Wottawa",
-            "Richard Dufour"
-          ],
-          "summary": "Automatic Speech Recognition (ASR) is typically evaluated using Word Error Rate (WER), which poorly reflects semantic similarity. While embedding-based metrics correlate better with human judgments, the respective roles of encoder and decoder-based Large Language Models (LLMs) remain underexplored. This paper presents a comparative study of both families for ASR evaluation. We analyze BERTScore and SemDist across different LLMs, layers, and pooling strategies, showing that both metrics can achieve strong correlation with human judgments when properly configured. For decoder models, we investigate generative LLMs in two settings: pairwise hypothesis selection via prompting and direct qualitative error classification. Our results show that encoder-based metrics remain highly competitive, while generative LLMs perform strongly in hypothesis comparison and improve the interpretability of ASR evaluation.",
-          "reason": "近 30 天；关键词：cs.CL, llm。Automatic Speech Recognition (ASR) is typically evaluated using Word Error Rate (WER), which poorly reflects semantic similarity....",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "llm"
-          ],
-          "signal": 77,
-          "source": "arXiv",
-          "publishedAt": "2026-08-26T09:36:48Z",
-          "url": "https://arxiv.org/abs/2608.25574",
-          "pdfUrl": "https://arxiv.org/pdf/2608.25574v1"
-        }
-      ]
     }
   ]
 }
