@@ -1,7 +1,280 @@
 {
-  "generatedAt": "2026-12-24T10:01:20.098834+08:00",
-  "source": "curated industry radar",
+  "generatedAt": "2026-12-25T09:57:59.125446+08:00",
+  "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-25",
+      "generatedAt": "2026-12-25T09:57:59.125446+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.39729",
+          "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+          "authors": [
+            "Chihan Cui",
+            "Yang Zhou",
+            "Ming Liu"
+          ],
+          "summary": "The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources. In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, latency。The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems ove...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "latency",
+            "llm",
+            "prefill",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T18:48:25Z",
+          "url": "https://arxiv.org/abs/2612.39729",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39729v1"
+        },
+        {
+          "id": "arxiv-2612.39676",
+          "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+          "authors": [
+            "Zheng Wei Lim",
+            "Ivan Titov"
+          ],
+          "summary": "Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead. Yet shorter messages can impose greater reasoning demands on their recipients, and messages of equal length can incur different decoding costs. We propose Efficient Linguistic Protocols for Agent Communication (ELPAC), a lightweight framework that accounts for three dimensions of communication efficiency: sender output length, receiver processing effort, and architecture-specific decoding efficiency. Through curriculum-based reflective optimization, ELPAC learns human-readable communication protocols across multiple tasks without updating model parameters. Across five communication-intensive tasks and five model configurations, ELPAC reduces output token usage by 64% on average while maintaining comparable overall task performance. Our ablations suggest that receiver reasoning feedback can improve cross-task generalization or token efficiency, depending on the model, even when reasoning is disabled at inference time. Beyond token savings, ELPAC increases the number of tokens generated per denoising step by 74% for DiffusionGemma and the mean number of tokens accepted per verification round by 8--22% for speculative decoding models. Together, our work highlights the potential of natural language protocols for efficient and human-auditable multi-agent communication.",
+          "reason": "近 30 天；关键词：cs.CL, efficient, inference。Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead. Yet...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "efficient",
+            "inference",
+            "llm",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T18:26:43Z",
+          "url": "https://arxiv.org/abs/2612.39676",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39676v1"
+        },
+        {
+          "id": "arxiv-2612.39579",
+          "title": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+          "authors": [
+            "Zhuofan Zhao",
+            "Yang Xu",
+            "Hongli Xu",
+            "Yonghai Gong"
+          ],
+          "summary": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLang recompute missing KV state, but a blocking read can still fetch pages the server discards. Even pages fetched in time may be evicted from DRAM before use. Hit rates and aggregate read amplification mask this distinction. On a Mooncake workload dominated by transfer discards, stopping slow reads yields higher goodput than prioritizing ready requests. The opposite holds when evictions dominate on a second workload. This reversal motivates us to develop SluiceKV , a control plane that coordinates storage I/O and GPU admission for requests with different TTFT targets. In SluiceKV , its Page Lifecycle Ledger distinguishes transfer discards from evictions before use. SluiceKV considers advancing ready requests only after observing such evictions. It limits these promotions based on urgent request's wait times. When a read threatens a deadline and recomputation appears faster, StreamRelease coordinates early stopping across tensor-parallel ranks. The ranks retain the longest contiguous prefix they all confirm. SluiceKV splits background writes so reads can proceed between chunks. We evaluate SluiceKV on three models. With Llama 3.1 8B on a SATA SSD, SluiceKV raises mean TTFT target attainment from 91.46% under SGLang's native write-through policy to 94.38%. Disk read volume falls by 37.4%. Write volume increases, as does the 95th percentile of each request's longest inter-token gap.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.DC, deadline。Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.DC",
+            "deadline",
+            "kv-cache",
+            "llm",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-23T17:32:51Z",
+          "url": "https://arxiv.org/abs/2612.39579",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39579v1"
+        },
+        {
+          "id": "arxiv-2612.39491",
+          "title": "TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving",
+          "authors": [
+            "Jiaxiang Zou",
+            "Yonghao Chen",
+            "Rui Meng",
+            "Ruilong Wu",
+            "Xinyu Chen"
+          ],
+          "summary": "Low-bit LLM serving increasingly targets W4A8 execution, where 4-bit weights reduce memory traffic while 8-bit activations retain a high-throughput Tensor Core path. NVFP4 is an attractive checkpoint format for this regime because its E2M1 payloads and group-16 E4M3 scales preserve accuracy better than coarse integer W4 formats. However, deployed GPUs without native NVFP4 Tensor Core support cannot execute these checkpoints as stored. Keeping these checkpoints on such GPUs falls back to A16 execution and misses the FP8 Tensor Core path. Converting them offline to FP8 or integer W4A8 recovers that path, but either doubles weight traffic or gives up NVFP4's accuracy advantage. This paper presents TensorBridge, a software-defined NVFP4A8 execution path for native NVFP4 checkpoints on Hopper GPUs. TensorBridge treats NVFP4-to-FP8 translation as register-level WGMMA operand construction rather than checkpoint conversion or expanded-weight materialization. Because Hopper's CUDA cores lack FP8 multipliers, it exploits floating-point multiplication approximation (FPMA) to turn E2M1-by-E4M3 scaling into CUDA-core integer shift-and-add operations. These CUDA-core operations construct FP8-compatible operands directly in registers, so Tensor Cores stay dedicated to FP8 WGMMA. TensorBridge reaches 71.98% average zero-shot accuracy, only 0.28 points below BF16 and 0.59 points above W4A8. It outperforms vLLM CUTLASS W4A8 by 1.15$\\times$ and NVFP4A16 Marlin by 2.62$\\times$ geometric mean. TensorBridge is open-sourced at https://github.com/CLab-HKUST-GZ/atc26-tensorbridge.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, conversion。Low-bit LLM serving increasingly targets W4A8 execution, where 4-bit weights reduce memory traffic while 8-bit activations retain...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "conversion",
+            "deployed",
+            "llm",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-23T16:50:37Z",
+          "url": "https://arxiv.org/abs/2612.39491",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39491v1"
+        },
+        {
+          "id": "arxiv-2612.39343",
+          "title": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+          "authors": [
+            "YongShun Wang",
+            "Yong Ma"
+          ],
+          "summary": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read latency fully exposed on the decode critical path. While continued pre-training systems hide SSD latency via a 1.5-layer post-attention (2-M) lookahead window and an 18 B/tok/layer single shared key head, we find that distilling such cross-head-collapsed keys onto a 100% frozen dense GQA backbone triggers a severe Minority Spike-Head Starvation Paradox: achieving 82.44% mean diffuse attention-mass recall while collapsing RULER-32K multi-needle retrieval to 46.0%. We propose FlashAdapter-KV, which flips the compression axis to head-preserving cross-M-layer group-shared INT4 anchor latent keys, paired with zero-initialized Pre-RoPE signed w=4 soft-probe pooling, Complex Reduced-Rank Regression warm-started single-layer-graph Mass-KL distillation (50M tokens, zero backbone weight updates), and a GIL-free 4 KiB-aligned io_uring + O_DIRECT asynchronous SSD engine. On frozen Qwen3-8B, FlashAdapter-KV matches the exact 18.0 B (M=4) and 34.0 B/tok/layer (M=2) resident index budgets while restoring 32K MK3 to 90.0% and 92.0%, leading all sparse baselines on RULER-128K (68.77%) and 32K Long-CoT AIME 2024/2025 (75.00% mean, suppressing 32K infinite-loop derailment), and scaling physical NVMe decoding to 81.38 tok/s at 128K B=32 (4.58x over SparDA-dagger) past the HBM OOM wall.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, latency。Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "latency",
+            "retrieval",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T15:26:31Z",
+          "url": "https://arxiv.org/abs/2612.39343",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39343v1"
+        },
+        {
+          "id": "arxiv-2612.39325",
+          "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+          "authors": [
+            "Kashyap Manjusha",
+            "Murali Emani"
+          ],
+          "summary": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements. Our results show modeling fidelity can fundamentally change architectural conclusions. The estimated same-generation advantage of the best heterogeneous configuration drops from 34% under a simplified evaluator to just 1.3% under the full model. Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform. Benefits of heterogeneity are workload-dependent. Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GPU prefill with wafer-scale decoding improves LLM serving by 1-4%. In contrast, training and FP64-intensive kernels perform best on homogeneous systems using their most suitable accelerator. Sensitivity analysis identifies per-layer wafer-scale decoding latency as critical: large wafer-scale partitions can deliver 19% gain or incur 10% loss. Across 118 LLM agent runs and three stochastic baselines, strong planners identify configurations within 1% of the homogeneous optimum in fewer than 50 evaluations, matching Bayesian optimization, while weaker planners terminate prematurely. These findings highlight the importance of workload-aware, constraint-aware modeling for evaluating heterogeneous AI-HPC architectures.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.AR, latency。AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.AR",
+            "latency",
+            "llm",
+            "lora",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-23T15:17:34Z",
+          "url": "https://arxiv.org/abs/2612.39325",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39325v1"
+        },
+        {
+          "id": "arxiv-2612.39169",
+          "title": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+          "authors": [
+            "Shijie Lian",
+            "Dongnan Gui",
+            "Bin Yu",
+            "Zhaolong Shen",
+            "Xiaopeng Lin",
+            "Zheng Chang",
+            "Jiazhen He",
+            "Changti Wu",
+            "Yao Zhang",
+            "Haishan Liu",
+            "Kai Hu",
+            "Yichao Du",
+            "Mao Zhang",
+            "Zhirui Zhang",
+            "Laurence Tianruo Yang",
+            "Jingdong Wang",
+            "Kai Chen"
+          ],
+          "summary": "Multimodal large language models (MLLMs) have shown great potential for learning robot manipulation skills directly from expert demonstrations. However, scaling this approach across embodiments presents several challenges, including heterogeneous action spaces, redundant supervision in dense trajectories, and the computational cost of autoregressive action generation. We introduce MARPLE, a unified framework for learning robot policies through next-waypoint prediction. MARPLE uses synchronous Euclidean distance (SED) to select waypoints that preserve the timing of demonstrated motions. By expressing absolute end-effector poses and joint targets as numerical text, MARPLE can learn jointly from robot demonstrations and vision-language data using the model's native vocabulary and language modeling head. At inference, Previous-Action Drafting (PAD) reuses tokens from the previous action for speculative decoding without additional training or a separate draft model. After three epochs of joint fine-tuning, a single 27B model achieves success rates of 93.5% on LIBERO, 76.4% on RoboTwin Clean, and 55.8% on RoboCasa-GR1. PAD accelerates action generation by up to $8.95\\times$. At 9B, a jointly trained policy outperforms specialists on all five evaluations, with a mean gain of 2.1 percentage points. Adding 3B tokens of real-world demonstrations and vision-language data improves all five scores further, bringing the mean gain over specialists to 4.3 points.",
+          "reason": "近 30 天；关键词：cs.RO, inference, llm。Multimodal large language models (MLLMs) have shown great potential for learning robot manipulation skills directly from expert de...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.RO",
+            "inference",
+            "llm",
+            "multimodal",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T14:13:09Z",
+          "url": "https://arxiv.org/abs/2612.39169",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39169v1"
+        },
+        {
+          "id": "arxiv-2612.38937",
+          "title": "Beyond Fixed Budgets: Efficient KV Cache Eviction via Adaptive Top-p (ATP)",
+          "authors": [
+            "Yael Baron",
+            "Eran Shachar",
+            "Shai Rozenberg",
+            "Ran Zilberstein",
+            "Yonatan Geifman"
+          ],
+          "summary": "Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-value (KV) cache grows linearly with the input, so memory, not model quality, is often what bounds the context a deployment can afford. KV cache eviction reduces that cost by retaining only part of the cache, but most methods fix the retained budget, or a cumulative-attention target, before the prompt is seen. We propose using attention statistics produced during prefill as runtime signals for deciding how much each layer should retain. We introduce Adaptive Top-p (ATP), a training-free method that sets a cumulative-mass target for each layer and prompt from two prefill statistics, attention concentration and adjacent-layer stability, and retains tokens up to that target under a hard per-layer capacity cap. Retained cache size thus becomes an output of the prompt. Under a 50% KV cache budget cap, ATP keeps only about 25% of the full KV cache, at an accuracy cost of 0.25 points on RULER at 128K context length on Qwen3-30B-A3B, and on LongBench it stays within one point of full-cache accuracy on all four models evaluated. Its benefit is input-adaptive sizing under a fixed provisioning ceiling: memory a fixed budget would reserve is left unallocated.",
+          "reason": "近 30 天；关键词：cs.CL, efficient, kv-cache。Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "efficient",
+            "kv-cache",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T12:01:04Z",
+          "url": "https://arxiv.org/abs/2612.38937",
+          "pdfUrl": "https://arxiv.org/pdf/2612.38937v1"
+        },
+        {
+          "id": "arxiv-2612.38927",
+          "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+          "authors": [
+            "Euijun Chung",
+            "Jae Hyung Ju",
+            "Junhyeok Park",
+            "Moinuddin Qureshi",
+            "Hyesoon Kim"
+          ],
+          "summary": "Efficiently provisioning GPUs for LLM serving requires understanding how much additional load a server can sustain while meeting service-level objectives (SLOs). However, serving performance is highly sensitive to even small fluctuations in request load near the capacity limit. In this paper, we investigate this sensitivity. For non-agentic serving, we develop an analytical model of decoding performance and show that active key-value (KV) cache demand grows superlinearly with request load. Consequently, a server can approach its capacity limit even when its GPU memory utilization is low. For agentic serving, we identify a more severe failure mode: metastability. We find that a temporary arrival burst can push the server to its KV storage capacity limit, triggering a performance collapse as prefix KV eviction forces subsequent calls to recompute their KV. The performance collapse can remain long after the burst ends due to a positive feedback loop. To prevent the metastability, we propose RampMeter. RampMeter estimates the expected KV demand for open sessions and controls the admission of new sessions to prevent KV storage capacity from being exhausted. Evaluations using two production agentic traces show that RampMeter prevents metastable collapse, restoring almost 90% of calls within their SLOs.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, llm。Efficiently provisioning GPUs for LLM serving requires understanding how much additional load a server can sustain while meeting s...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "llm",
+            "production",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T11:53:49Z",
+          "url": "https://arxiv.org/abs/2612.38927",
+          "pdfUrl": "https://arxiv.org/pdf/2612.38927v1"
+        },
+        {
+          "id": "arxiv-2612.38926",
+          "title": "Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations",
+          "authors": [
+            "Daichi Watanabe"
+          ],
+          "summary": "Serving a frozen 552B sparse Mixture-of-Experts (MoE) model at batch size 1 with cold prompts and strict tail guarantees (slowest 5% of 1s windows, p05) exposes bottlenecks hidden by aggregate benchmarks. On a dual-socket DDR4 host (448 GiB RAM; 107.6 GB/s measured single-node, 145.5 GB/s theoretical dual-socket) with two Tesla P40 GPUs (48 GB VRAM) and a 1 GbE TCP external-table server, we run a pre-registered falsification campaign under 0 bit-diff gates, same-day ABBA timing, and 13-gram-deduplicated evaluation sets. We establish three empirical facts. First, after cutting external-table latency from 129.7 to 0.685 ms/token via batched TCP (lifting p05 decode from 3.95 to 11.49 tok/s at 0 bit-diff), exact batch-1 MoE serving hits a memory-bandwidth wall: oracle 8-token speculative verification saturates at 16.0-16.5 tok/s (13.275 GB/step at 107.6 GB/s), and 128-token prefill takes 10.07-10.29 s (routed 5.58 s, attention 4.04 s). Parallelizing the indexer with O(1) epoch membership yields a 14.5-16.3x speedup at 0 bit-diff (14.5-15.3x without gate fusion), while BF16 gate fusion regresses GPU wait by +53%. Second, zero-read linear surrogates fail: neither shared-expert activations (R=0.909-0.966) nor all 384 router logits (R=0.887-0.960) recover >11% of routed-sum variance at layers 20 and 32, and pruned causal circuits underperform equal-read baselines while exposing late-body dominance at layer 36 (12/12 vs. 0/12 under swapped injection). Third, structured approximations succeed: restoring compressed long-range state reaches code KL 0.0486 (125/128 top-1), a LogSumExp gradient surface cuts layer-20 time by 15.1-28.5% (code top-1 99.22%, +1 hit; Japanese -6 hits), and a 4-layer causal core with one 128-strided head breaks the 509-token barrier at 0.9625 ms/token (dummy weights, core only; p05 1,043 tok/s). All code, raw logs, and negative results are public.",
+          "reason": "近 30 天；关键词：cs.LG, latency, prefill。Serving a frozen 552B sparse Mixture-of-Experts (MoE) model at batch size 1 with cold prompts and strict tail guarantees (slowest...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "latency",
+            "prefill",
+            "serving",
+            "slo",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T11:53:33Z",
+          "url": "https://arxiv.org/abs/2612.38926",
+          "pdfUrl": "https://arxiv.org/pdf/2612.38926v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "generatedAt": "2026-12-24T10:01:20.098834+08:00",
@@ -22348,301 +22621,6 @@
           "publishedAt": "2026-09-02T00:42:54Z",
           "url": "https://arxiv.org/abs/2609.01962",
           "pdfUrl": "https://arxiv.org/pdf/2609.01962v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-09-03",
-      "generatedAt": "2026-09-03T07:40:10.440926+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2609.01587",
-          "title": "The Structure of Quantization Damage in LLMs: Why the Next Bit Should Be Spent Globally",
-          "authors": [
-            "Jundong Hu",
-            "Shekar Ramachandran"
-          ],
-          "summary": "Post-training quantization (PTQ) is widely used to reduce the cost of serving large language models (LLMs), but its accuracy cost is uneven and is often tuned per model. We study where quantization damage occurs and how to allocate a small additional precision budget. Using causal mixed-precision intervention as ground truth (raise each layer to 8-bit in turn and measure the accuracy it recovers) across 9 open-weight models in 4 architecture families, we test 3 intuitive hypotheses: that quantization damage lives in task circuits, where the model computes, or in weight statistics. None of them predicts which layers benefit from restored precision. Recovery is instead diffuse: for 8 of 9 models, recovering 75% of the gap takes roughly half the layers; the lone exception, Qwen3-8B, is sharply concentrated. At a matched precision budget, spending it globally on finer quantization granularity beats locally repairing the most recoverable layers for all 8 group-128-compatible models (all but OpenLLaMA, whose width rules out group-128), by 21-52 points, including the concentrated Qwen3-8B. We report 2 secondary findings: the residual is budget-limited (8-bit is near-lossless in our evaluation across RTN, GPTQ, and AWQ), and the location of peak recovery correlates with architecture within a family, though not across families. Within this budget setting, global granularity is a better default than selectively protecting critical layers. More broadly, cheap signals that correlate with quantization damage do not necessarily identify where restoring precision improves accuracy; this must be tested with causal intervention.",
-          "reason": "近 30 天；关键词：cs.LG, llm, quantization。Post-training quantization (PTQ) is widely used to reduce the cost of serving large language models (LLMs), but its accuracy cost...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "llm",
-            "quantization",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T17:53:41Z",
-          "url": "https://arxiv.org/abs/2609.01587",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01587v1"
-        },
-        {
-          "id": "arxiv-2609.01572",
-          "title": "From Production Traffic to Post-Training: Building a Self-Hosted LLM That Covers the Corporate Request Mix",
-          "authors": [
-            "Olga Tsymboi",
-            "Dmitrii Stoianov",
-            "Ramil Latypov",
-            "Danil Taranets",
-            "Daniil Dryabin",
-            "Mikhail Gashkov",
-            "Viktor Zelenkovskiy",
-            "Aleksandr Fida",
-            "Gleb Alektorov",
-            "Nikita Gulyakov",
-            "Arthur Babkin",
-            "Aleksandr Medvedev",
-            "Pavel Gein",
-            "Anatolii Potapov"
-          ],
-          "summary": "Data-residency constraints force enterprises to self-host LLMs, but continuous adoption of newer models without decommissioning their predecessors expands the serving fleet, fragmenting a finite GPU pool. We consolidate traffic from over 200 internal applications onto a single model by closing quality gaps identified through production error analysis along three axes: instruction following, function-calling, and internal task distribution. Quality is tracked by offline benchmarks stratified to production traffic and scored by deterministic verifiers or calibrated LLM judges. Rather than optimising all objectives jointly, which introduces cross-domain reward interference, we train a separate GRPO expert per axis and merge them via two-stage SLERP. Each expert's reward exposes a distinct failure mode, namely semantic collapse, over-calling, and verbosity hacking, each requiring a domain-specific fix. In non-reasoning mode the recipe surpasses a ${\\sim}7\\times$ larger by total parameters baseline on the in-house Arena with 69.6 to 65.8, instruction following with 0.85 to 0.83, and function-calling with 0.79 to 0.77, while lifting general dialogue benchmarks. The model absorbs 50% of platform traffic, 116M requests per month, at a fraction of the serving cost.",
-          "reason": "近 30 天；关键词：cs.CL, llm, production。Data-residency constraints force enterprises to self-host LLMs, but continuous adoption of newer models without decommissioning th...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "llm",
-            "production",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T17:39:26Z",
-          "url": "https://arxiv.org/abs/2609.01572",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01572v1"
-        },
-        {
-          "id": "arxiv-2609.01338",
-          "title": "mzCache: On-Device LLM Memory Management under Multitasking",
-          "authors": [
-            "Hongseung Yu",
-            "Minsung Kim",
-            "Jongseok Park",
-            "Kyunghan Lee"
-          ],
-          "summary": "On-device mobile Large Language Model (LLM) inference is gaining significant attention. However, mobile devices operate in highly dynamic multitasking environments where users frequently switch between applications. This creates memory pressure, forcing LLM memory (model weights and KV cache) to be evicted by the operating system. When a new inference request arrives, the inference system must restore the evicted memory through slow storage reads or recompute the entire KV cache, severely degrading responsiveness. To address this, we present mzCache, an on-device LLM inference system with specialized memory management for multitasking environments. Under unpredictable memory pressure, mzCache elastically evicts LLM memory and leverages the unified memory of mobile SoCs to enable zero-wait inference on the GPU with concurrent CPU-side restoration. mzCache realizes this through restoration-oriented memory management: LLM memory is partitioned into fine-grained shared buffers to enable partial eviction and restoration with concurrent cross-processor access, while hybrid swap and backward-out eviction policies ensure low-latency restoration from any eviction state. Implemented on llama.cpp and deployed as an Android application, mzCache achieves 2.1-5.5$\\times$ reduction in Time-to-First-Token compared to storage-backed partial offload and demonstrates its effectiveness in real multitasking scenarios.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.OS, deployed。On-device mobile Large Language Model (LLM) inference is gaining significant attention. However, mobile devices operate in highly...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.OS",
-            "deployed",
-            "inference",
-            "kv-cache",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-09-01T14:49:20Z",
-          "url": "https://arxiv.org/abs/2609.01338",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01338v1"
-        },
-        {
-          "id": "arxiv-2609.01335",
-          "title": "Bandits in Prod: Hyperparameter Optimization at Inference Time",
-          "authors": [
-            "Louis Abraham",
-            "Tuan-Anh Nguyen",
-            "Nicolas Devatine"
-          ],
-          "summary": "Many production systems can assess a configuration only by using it on live requests and observing noisy feedback. Modern agentic systems are a prominent example, with inference-time choices such as model selection, retrieval depth, prompting strategy, and decoding temperature, yet often with no representative validation data. We formalize this setting as Online Hyperparameter Optimization (OHPO) and cast it as an infinitely many-armed bandit over mixed and conditional search spaces. We introduce IMABO, a general framework that combines any bandit policy for choosing among already sampled configurations with any oracle for proposing new ones. We instantiate it with IMOSS, a restart-free anytime policy whose active set grows as $t^β$, and prove an expected cumulative quantile-regret bound of $O(p_ρ^{-1/β} + T^{(1+β)/2})$, where $β\\in(0,1)$ controls active-set growth and $p_ρ$ lower-bounds the probability that a proposed configuration falls in the top-$ρ$ fraction of the search space. We combine IMOSS with three practical oracles: a Tree-structured Parzen Estimator, an incumbent-mutation oracle driven by a per-coordinate bandit, and a pretrained tabular foundation model, all three improving over the uniform random oracle baseline. IMABO obtains the lowest cumulative regret across diverse OHPO settings, from tuning classical machine-learning models to configuring LLM-based agents.",
-          "reason": "近 30 天；关键词：cs.LG, inference, llm。Many production systems can assess a configuration only by using it on live requests and observing noisy feedback. Modern agentic...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "inference",
-            "llm",
-            "production",
-            "retrieval",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T14:48:08Z",
-          "url": "https://arxiv.org/abs/2609.01335",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01335v1"
-        },
-        {
-          "id": "arxiv-2609.01316",
-          "title": "MIDR: Enrichment-Augmented Indexing for Multimodal Document Retrieval",
-          "authors": [
-            "Debanjan Mahata",
-            "Atharva Tendle",
-            "Daniel Preotiuc-Pietro",
-            "Yong Zhuang",
-            "Ozan Irsoy"
-          ],
-          "summary": "Retrieval over visually rich documents has a representation problem: important content often lives in tables, charts, figures, and layout relations that plain OCR linearizes, corrupts, or omits. ColPali-family visual retrievers address this with patch-level multi-vector indexes and late-interaction scoring, keeping image-derived retrieval on the query-time serving path. We introduce MIDR (Multimodal Indexing for Document Retrieval), a training-free framework for enrichment-augmented indexing that shifts multimodal reasoning to index time. During ingestion, a multimodal LLM converts rendered pages into verified textual fields that are indexed with BM25F and optionally fused with dense retrieval, enabling text-centric serving over multimodally grounded evidence. On ViDoRe V3, MIDR Hybrid achieves 0.6219 average nDCG across five English domains, a 23.0% relative gain over BM25, remaining competitive with ColQwen2.5. On two French-document domains, enrichment bridges English queries and French page text, lifting BM25 from 0.1532 to 0.5448 nDCG and outperforming ColQwen2.5. Across all seven domains, MIDR leads ColQwen2.5 on four while using approximately 9x smaller index memory and approximately 2x lower query latency. These results establish index-time multimodal reasoning as a compelling accuracy-deployment alternative to serving-time visual late interaction.",
-          "reason": "近 30 天；关键词：cs.IR, latency, llm。Retrieval over visually rich documents has a representation problem: important content often lives in tables, charts, figures, and...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "latency",
-            "llm",
-            "multimodal",
-            "retrieval",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T14:38:39Z",
-          "url": "https://arxiv.org/abs/2609.01316",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01316v1"
-        },
-        {
-          "id": "arxiv-2609.01240",
-          "title": "From Language to Behavior: Scaling Sequence Transformers for Industrial Recommendation Ranking with Rec-Native Designs",
-          "authors": [
-            "Jie Chen",
-            "Xiangqian Yu",
-            "Yanchao Lian",
-            "Tan Lu",
-            "Run Yang",
-            "Zhengchun Shang",
-            "Xing Wang",
-            "Cheng Chen",
-            "Ke Hu",
-            "Qiang Li",
-            "Tianjiu Yin",
-            "Xiaobing Liu"
-          ],
-          "summary": "Scaling Transformers has driven large gains in language modeling, but transplanting this to behavior-sequence modeling in production ranking is challenging: recommendation differs in signal quality, where behavior sequences are noisy, temporally irregular, and sparsely supervised, and in computation asymmetry, where each request scores many candidates against one shared user history under tight latency budgets. We propose ReST, a recommendation-native Transformer scaling framework. For signal quality, it introduces a sequence encoder with dual-gated attention, rotary positional and temporal embedding, stabilized residual normalization, and training-only auxiliary objectives. For computation asymmetry, it factorizes ranking into a heavy reusable encoder and a lightweight cross decoder with projection-free KV attention and token-specific parameterization, coupling user-level shared-prefix training with shared-prefix serving for compute-once, decode-many-times ranking. Across industrial and public benchmarks, ReST achieves higher accuracy and scales more consistently along sequence length, depth, and width, where LLM-style Transformer blocks saturate. A one-week online A/B test on a production advertising platform improves online AUC by 1.31% and lifts a core revenue metric by 11.93% within a 50 ms P99 budget; ReST has since been fully deployed in production, showing that behavior-sequence scaling remains a promising, under-exploited axis for production ranking.",
-          "reason": "近 30 天；关键词：cs.IR, advertising, deployed。Scaling Transformers has driven large gains in language modeling, but transplanting this to behavior-sequence modeling in producti...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "advertising",
-            "deployed",
-            "industrial",
-            "latency",
-            "llm",
-            "online-a/b"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T13:40:36Z",
-          "url": "https://arxiv.org/abs/2609.01240",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01240v1"
-        },
-        {
-          "id": "arxiv-2609.01068",
-          "title": "OUTLETS: Output-Length Prediction from Speculative Decoding Backbones",
-          "authors": [
-            "Weihuang Wen",
-            "Yingying Liu",
-            "Yichuan Liu",
-            "Wenqi Zeng",
-            "Li Zhou",
-            "Chumin Sun",
-            "Jie Sun",
-            "Tianshu Yu"
-          ],
-          "summary": "The heavy-tailed distribution of output lengths in Large Language Model (LLM) serving poses major challenges for resource provisioning and cluster scheduling. Although output-length prediction can mitigate these issues, existing approaches have key drawbacks: external proxy models add substantial latency and often have limited fidelity, whereas internal state-based methods are efficient but rely on shallow probes of current model states. We identify a structural connection between speculative decoding (SD) and length prediction: latent representations produced by the draft decoder in advanced frameworks (e.g., EAGLE-3) encode signals that are predictive of generation length. Building on this insight, we introduce OUTLETS (Output-Length Prediction from Speculative Decoding Backbones), which repurposes the speculative backbone as a trajectory-aware length predictor. When its draft representations are already computed for speculative decoding, OUTLETS adds only a lightweight regression head and achieves lower MAE than the evaluated methods. Under saturated disaggregated serving, OUTLETS predictions enable standard scheduling policies to prioritize shorter requests and distribute requests more evenly across decoding instances, reducing short-request P99 latency by 34.8%.",
-          "reason": "近 30 天；关键词：cs.CL, efficient, latency。The heavy-tailed distribution of output lengths in Large Language Model (LLM) serving poses major challenges for resource provisio...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "efficient",
-            "latency",
-            "llm",
-            "serving",
-            "speculative"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T11:00:39Z",
-          "url": "https://arxiv.org/abs/2609.01068",
-          "pdfUrl": "https://arxiv.org/pdf/2609.01068v1"
-        },
-        {
-          "id": "arxiv-2609.00993",
-          "title": "AInfer-PD: Communication-Safe In-Place Prefill-Decode Multiplexing for Distributed MoE Rollouts",
-          "authors": [
-            "Guowei Wang",
-            "Chaokun Yang",
-            "Zhenxuan Pan",
-            "Yuhong Guo",
-            "Minghua Zhu",
-            "Zhechuan Zhang",
-            "Shuo Wan",
-            "Xiaowei Zhu"
-          ],
-          "summary": "Rollout inference often dominates the wall-clock time of large-scale reinforcement learning (RL). In agentic RL, each trajectory alternates between model generation and environment interaction over multiple turns. Asynchronous trajectories consequently introduce new prefill (P) work while other trajectories remain in decode (D), making P/D coexistence a persistent property of the rollout rather than a one-time prompt-ingestion event. On shared accelerators, persistent P/D coexistence can make prefill interfere with latency-sensitive decode and prolong rollout completion. P/D disaggregation avoids this co-location but requires separate device pools and KV-cache transfers. In-place multiplexing retains shared devices and KV state, but existing designs lack the communication isolation needed for large MoE deployments that combine attention TP/DP with distributed expert execution. In practical implementations, P and D can issue intersecting collectives in inconsistent cross-rank orders; DeepEP's P and D paths also share mutable protocol state. We present AInfer-PD, which extends in-place P/D multiplexing to distributed MoE rollouts. AInfer-PD coordinates P/D collective order across ranks and gives the two DeepEP paths independent communication state, making crossed ADP/ATP and DeepEP paths safe for concurrent P/D execution. The design retains shared model weights and KV storage while coordinating P and D on the same devices. Across repeated single-node prefill-intensive workloads, AInfer-PD reduces fixed-workload rollout completion time by 7.1-22.5% relative to the same AInfer engine with P/D multiplexing disabled and by 24.8-32.9% relative to SGLang. On two nodes, the reductions are 18.0-35.3% and 18.3-31.8%, respectively. In a same-engine ablation, fine-grained boundaries reduce completion time by a further 8.6-19.8% over whole-epoch asynchronous enqueue.",
-          "reason": "近 30 天；关键词：cs.DC, inference, latency。Rollout inference often dominates the wall-clock time of large-scale reinforcement learning (RL). In agentic RL, each trajectory a...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.DC",
-            "inference",
-            "latency",
-            "prefill"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-01T09:44:40Z",
-          "url": "https://arxiv.org/abs/2609.00993",
-          "pdfUrl": "https://arxiv.org/pdf/2609.00993v1"
-        },
-        {
-          "id": "arxiv-2609.00986",
-          "title": "TGR: Advancing Industrial Recommendation from Generative-Paradigm Ranking toward Unified Generation and Reasoning",
-          "authors": [
-            "TGR Team",
-            "Lei Cheng",
-            "Haonan Hu",
-            "Beibei Kong",
-            "Yudong Li",
-            "Zang Li",
-            "Yunsheng Pang",
-            "Hongyang Su",
-            "Jianchao Tu",
-            "Yunlong Wang",
-            "Bing Wen",
-            "Junzhang Zhu",
-            "Shaojie Zhu",
-            "Chengxiang Zhuo"
-          ],
-          "summary": "Industrial recommender systems typically rely on cascaded retrieval, pre-ranking, ranking, and reranking stages, whose separately optimized models limit scaling, fragment decision making, and lack semantic knowledge and reasoning. We present TGR (Tencent Generative Recommendation), an industrial framework that advances recommendation toward the generative paradigm along three coupled directions. TGR-GenRank upgrades ranking through CCFormer, which combines unified feature tokenization, a scalable Transformer backbone, feature-field separated cross attention, subspace token mixing, and hierarchical sequence compression while retaining per-item multi-task outputs. TGR-GenRec explores end-to-end generation under two paradigms: BARGE bridges item-boundary loss and semantic drift in hierarchical semantic-ID generation through item context-aware attention, hierarchical path reranking, and orthogonal dual-path decoding; HiGR performs whole-slate generation with prefix-structured semantic IDs, coarse-to-fine decoding, and listwise multi-objective alignment. TGR-Reason injects offline-generated semantic-ID reason tokens into online decoding, providing reasoning without request-time rollout. TGR is deployed across Tencent production surfaces serving hundreds of millions of users. CCFormer delivers significant gains in five A/B-tested scenarios and is fully launched in two, including +3.57% CTR and +1.71% advertising revenue. BARGE improves Hit@5 by 10.2-16.9% and yields +0.60% CTR and +1.70% reading time after full rollout. HiGR improves offline slate quality by 15.9-21.3% with a 5x inference speedup and achieves up to +1.22% watch time and +1.73% video views. TGR-Reason raises cold-start new-user Hit@1 by 477.8% and delivers +1.75% effective consumption and +13.09% new-user exposure-to-conversion online.",
-          "reason": "近 30 天；公司信号：Microsoft, Tencent；推荐/排序/广告方向；关键词：microsoft, tencent, cs.IR。Industrial recommender systems typically rely on cascaded retrieval, pre-ranking, ranking, and reranking stages, whose separately...",
-          "area": "推荐算法",
-          "tags": [
-            "microsoft",
-            "tencent",
-            "cs.IR",
-            "advertising",
-            "alignment",
-            "conversion",
-            "deployed"
-          ],
-          "signal": 99,
-          "source": "Microsoft/Tencent/arXiv",
-          "publishedAt": "2026-09-01T09:41:26Z",
-          "url": "https://arxiv.org/abs/2609.00986",
-          "pdfUrl": "https://arxiv.org/pdf/2609.00986v1"
-        },
-        {
-          "id": "arxiv-2609.00165",
-          "title": "Two-Sided State-Space Models for Sequential Recommendation with Non-Random Multimodal Review Feedback",
-          "authors": [
-            "Ziwen Pan",
-            "Zihan Liang",
-            "Ruoxuan Xiong"
-          ],
-          "summary": "Two-sided digital platforms are inherently dynamic: user preferences shift, item popularity evolves, and reviews both reflect and drive these changes. Yet most sequential recommendation systems treat reviews as passive signals for updating user states, leaving two aspects underexplored. First, review generation is nonrandom, depending on evolving latent states of both users and items. Second, reviews can reshape item states, induce spillover across related items, and influence future user decisions. To address these gaps, we propose a two-sided state-space model (TS-SSM) for event-conditioned sequential recommendation. TS-SSM consists of three components: (1) a modality-missing-not-at-random fusion module that encodes review content and informative observation patterns; (2) user-state evolution with temporal variation and local graph message passing that uses related item states to refine user preferences; and (3) item-state evolution with asymmetric carryover of positive and negative review feedback. In experiments across six Amazon categories, TS-SSM increases Recall@20 over BSARec by 14.8%--18.8% and exceeds HM4SR by 11.7% on average. On Goodreads Fantasy, Recall@20 improves HM4SR from .5191 to .5847. Ablations highlight distinct contributions of observation patterns, local propagation, and item dynamics.",
-          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, multimodal。Two-sided digital platforms are inherently dynamic: user preferences shift, item popularity evolves, and reviews both reflect and...",
-          "area": "推荐算法",
-          "tags": [
-            "amazon",
-            "cs.IR",
-            "multimodal",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "Amazon/arXiv",
-          "publishedAt": "2026-08-31T18:00:49Z",
-          "url": "https://arxiv.org/abs/2609.00165",
-          "pdfUrl": "https://arxiv.org/pdf/2609.00165v1"
         }
       ]
     }
