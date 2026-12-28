@@ -1,7 +1,245 @@
 {
-  "generatedAt": "2026-12-27T09:05:29.606364+08:00",
+  "generatedAt": "2026-12-28T09:48:16.802510+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-28",
+      "generatedAt": "2026-12-28T09:48:16.802510+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.39965",
+          "title": "Magnet: Cache-Aware Push&Pull Scheduling for Serverless Inference Services",
+          "authors": [
+            "Valerio Besozzi",
+            "Marcin Copik",
+            "Tiancheng Chen",
+            "Patrizio Dazzi",
+            "Marco Danelutto",
+            "Torsten Hoefler"
+          ],
+          "summary": "Serverless computing offers elastic scaling and resource efficiency, making it an attractive execution model for highly variable and bursty cloud applications. However, its rigid event-driven invocation model limits its viability for modern, complex, and compute-intensive applications that benefit from state-aware scheduling. To bridge this gap, we present Magnet, a novel scheduling framework built on workload-agnostic primitives. Magnet introduces a hybrid push&pull scheduling model to maximize continuous resource utilization, alongside a pluggable cache-affinity routing abstraction that enables fine-grained, state-aware request routing. Because these primitives are workload-agnostic, they can be applied to diverse applications. We first specialize Magnet for Large Language Model (LLM) inference, a highly demanding use case that exposes the scheduling limitations and cache inefficiencies of standard Function-as-a-Service (FaaS) platforms. We further demonstrate its generality by evaluating Magnet on two additional stateful workloads. Our evaluation demonstrates that Magnet reduces time-to-first-token by up to 26.55% over a specialized LLM router, cuts end-to-end latency by 91.5% at 100 req/s over push-only invocation in a serverless coordination service, and improves cache-hit ratio by 1.6-2.7x in a social network microservice, all while preserving standard FaaS semantics.",
+          "reason": "近 30 天；关键词：cs.DC, inference, latency。Serverless computing offers elastic scaling and resource efficiency, making it an attractive execution model for highly variable a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "inference",
+            "latency",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T21:00:25Z",
+          "url": "https://arxiv.org/abs/2612.39965",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39965v1"
+        },
+        {
+          "id": "arxiv-2612.38845",
+          "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+          "authors": [
+            "Ting Liu"
+          ],
+          "summary": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090.",
+          "reason": "近 30 天；关键词：cs.CL, energy, serving。Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserv...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "energy",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T11:10:40Z",
+          "url": "https://arxiv.org/abs/2612.38845",
+          "pdfUrl": "https://arxiv.org/pdf/2612.38845v1"
+        },
+        {
+          "id": "arxiv-2612.38796",
+          "title": "Locating the Errors That Matter in a Quantized KV Cache",
+          "authors": [
+            "Wei Song",
+            "Hongzhe Zhang",
+            "Yanming Zhu",
+            "Hui Tian",
+            "Jie Hao",
+            "Yuxin Cao"
+          ],
+          "summary": "Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 math problems. We isolate the difference on Qwen2.5-7B by rounding only first-layer keys and running that layer's attention in FP32. A shared offset cancels in exact attention but changes how eight-bit floating point (FP8) rounds each key. Removing the error along this offset eliminates just 5.44% of prompt key error energy and raises accuracy from 6% to 89%, while random corrections of equal energy average 5.3%. In a separate experiment, we restore one layer's keys in an otherwise FP8 cache for 512 extra bytes per token. The layer with the largest centered relative error yields eight correct answers on 200 unseen problems, while the first layer yields 169. Our vLLM implementation, KeepL0, protects only first-layer keys and retains 98.25% of FP8 capacity. Median decoding throughput stays within 1% of FP8 on all four tested workloads.",
+          "reason": "近 30 天；关键词：cs.DC, energy, kv-cache。Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 ma...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "energy",
+            "kv-cache",
+            "llm",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T10:36:34Z",
+          "url": "https://arxiv.org/abs/2612.38796",
+          "pdfUrl": "https://arxiv.org/pdf/2612.38796v1"
+        },
+        {
+          "id": "arxiv-2612.40324",
+          "title": "SIEVE: Estimate-Aware Clustering in the Query-Induced Space for Sparse Attention",
+          "authors": [
+            "Bao Nguyen",
+            "Dimitris Tsaras",
+            "Hieu Trung Nguyen",
+            "Ruifeng She",
+            "Xiaojin Fu",
+            "Mingxuan Yuan"
+          ],
+          "summary": "Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate groups of keys through their centroids. Existing methods cluster keys by angular similarity, even though attention depends on the inner products between keys and decoding queries. Keys that are close in angle can therefore induce very different logits, causing important keys to be diluted in both retrieval and estimation. We introduce SIEVE, which clusters keys in the score space induced by the query distribution. Its objective minimizes residual logit error under a robust query-induced metric and places additional weight on keys that are likely to become important retrieval targets. We show that this objective controls the errors of the attention estimate and the probability that important keys are not retrieved. On long-context benchmarks, SIEVE outperforms training-free sparse-attention baselines at equal budget and remains close to full attention while using only a small fraction of the KV cache. On long-reasoning benchmarks, it shows no significant difference from full attention in mean accuracy and retains more multi-sample coverage than the sparse baselines. Code is available at \\url{https://github.com/nguyenngocbaocmt02/SIEVE}.",
+          "reason": "近 30 天；关键词：cs.LG, kv-cache, retrieval。Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate group...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "kv-cache",
+            "retrieval"
+          ],
+          "signal": 90,
+          "source": "arXiv",
+          "publishedAt": "2026-12-24T05:13:39Z",
+          "url": "https://arxiv.org/abs/2612.40324",
+          "pdfUrl": "https://arxiv.org/pdf/2612.40324v1"
+        },
+        {
+          "id": "arxiv-2612.39974",
+          "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It",
+          "authors": [
+            "Yi-Jen Shih",
+            "Haohe Liu",
+            "Puyuan Peng",
+            "David Harwath",
+            "Abdelrahman Mohamed"
+          ],
+          "summary": "Recent speech LLMs can both listen and speak, typically by adapting a text LLM to speech representations. However, this adaptation demands substantial paired data and training compute, and often degrades the underlying text LLM's capabilities. We instead ask whether speech can be represented solely in plain text so that any frozen text LLM can process it directly. We propose SpeechReader, whose encoder describes an utterance's spectrogram in SpectroText, a plain-text sequence of phones annotated with their duration, pitch, loudness, and spectral shape in physical units. A decoder trained via reconstruction synthesizes speech from any SpectroText, preserving linguistic content, timing, and most acoustic properties. A frozen text LLM can then read, edit, and generate speech through SpectroText, guided by a syntax definition, and optionally few-shot examples or a learned skill. Evaluated across speech understanding, editing, and voice cloning, frontier text LLMs that have never heard audio perform strongly on most tasks even zero-shot, with few-shot prompting and learned skills yielding further gains. They achieve up to 83.7% accuracy on the speech questions of MMAU test-mini, outperforming every open speech LLM that we evaluate, and surpass the best closed-weight and open speech LLMs on compositional edits in SpeechEditBench by 6.9 and 10.4 points, while a learned skill reduces voice-cloning word error rate on Seed-TTS-eval from 28.6% to 5.4%. SpeechReader also unlocks new capabilities, such as multi-turn feedback speech editing. Finally, our analyses show that an LLM's acoustic-phonetic knowledge predicts its performance with SpectroText, suggesting that SpeechReader will naturally improve as text LLMs advance. The entire pipeline, from the SpectroText representation to the learned skills, remains human-readable and interpretable.",
+          "reason": "近 30 天；关键词：eess.AS, llm, serving。Recent speech LLMs can both listen and speak, typically by adapting a text LLM to speech representations. However, this adaptation...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "eess.AS",
+            "llm",
+            "serving"
+          ],
+          "signal": 89,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T21:08:37Z",
+          "url": "https://arxiv.org/abs/2612.39974",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39974v1"
+        },
+        {
+          "id": "arxiv-2612.39943",
+          "title": "Inference-Time Attention Manipulation",
+          "authors": [
+            "Saleh Zare Zade",
+            "Xiangyu Zhou",
+            "Hui Zhu",
+            "Mohammad Amin Roshani",
+            "Prashant Khanduri",
+            "Dongxiao Zhu"
+          ],
+          "summary": "Open-weight language models expose their internal computation at inference time, creating a safety surface that is not captured by robustness to adversarial prompts alone. We introduce a novel white-box threat model based on region-level attention manipulation, which tests refusal behavior by steering or cutting attention between semantic regions of a conversation. Under this threat model, each manipulation modifies inference-time attention while holding model parameters fixed, requiring neither training nor adversarial prompt optimization. Attention cutting from the decision region to the harmful request can bypass refusal in several models without modifying the prompt or forcing a prefill, while some models resist this manipulation. For models that resist, attention manipulation during continuation can still bypass refusal, suggesting that attention dynamically maintains refusal beyond the response opening. We further show that attention steering toward a supplied harmful prefill increases attack success across most evaluated model families, although stronger interventions do not consistently produce larger effects. Together, these results show that refusal depends not only on what appears in the context but also on where and when the model allocates attention during generation. Safety evaluations of open-weight models should therefore test attention-level interventions both at the decision region and during continuation. Project repository: https://github.com/Salehzz/inference-time-attention-manipulation",
+          "reason": "近 30 天；关键词：cs.AI, inference, prefill。Open-weight language models expose their internal computation at inference time, creating a safety surface that is not captured by...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AI",
+            "inference",
+            "prefill"
+          ],
+          "signal": 89,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T20:36:36Z",
+          "url": "https://arxiv.org/abs/2612.39943",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39943v1"
+        },
+        {
+          "id": "arxiv-2612.39087",
+          "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+          "authors": [
+            "Kai Syun Hou",
+            "James Kwok"
+          ],
+          "summary": "Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific because they condition on the hidden states of the target LLM. Training a new drafter from scratch for every target is costly, while new LLMs are released frequently. We therefore propose DraftPort, a simple method that reuses trained DFlash drafters for new targets. With a small calibration set, DraftPort learns an affine map from the new target's hidden states to those the drafter was trained on. It also supports targets with a different tokenizer by pairing the tokens that end at the same character. This simple method is enough to transfer a drafter across model families. A DFlash drafter trained for Qwen3-4B accelerates Ministral-3-14B by 2.3-2.6x on average without further training. Training a drafter from scratch requires about 87x the compute of our adaptation to reach the same speedup. On targets that already have their own DFlash drafters, the reused drafters nearly match the speedups of these dedicated drafters.",
+          "reason": "近 30 天；关键词：cs.CL, llm, speculative。Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific beca...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "llm",
+            "speculative"
+          ],
+          "signal": 88,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T13:30:18Z",
+          "url": "https://arxiv.org/abs/2612.39087",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39087v1"
+        },
+        {
+          "id": "arxiv-2612.40750",
+          "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+          "authors": [
+            "Zihao He",
+            "Songhua Liu"
+          ],
+          "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\\times$ on NPU (and across all 3D routes on A800) with native compositing.",
+          "reason": "近 30 天；关键词：cs.CV, alignment, lora。Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in sin...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CV",
+            "alignment",
+            "lora"
+          ],
+          "signal": 87,
+          "source": "arXiv",
+          "publishedAt": "2026-12-24T10:51:34Z",
+          "url": "https://arxiv.org/abs/2612.40750",
+          "pdfUrl": "https://arxiv.org/pdf/2612.40750v1"
+        },
+        {
+          "id": "arxiv-2612.41054",
+          "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
+          "authors": [
+            "Deyu Kong",
+            "Ping Yu"
+          ],
+          "summary": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recurrent architectures. We present \\textbf{DualGate}, an adaptive early-stopping framework that separates redundancy detection from correctness prediction through selective key-value (KV) cache probing. The first gate monitors representation drift, relative KV norm, and page-level cache similarity for sustained signs of redundancy; only then does the second gate activate a learned, read-only probe that queries the KV cache of full-attention layers to predict whether stopping would yield a correct answer. DualGate ends reasoning only when both gates agree, avoiding trial decoding and state rollback. In offline replay on Qwen3.5-9B (using checkpoints subsampled by completed trace length), the three-probe ensemble saves 72.1\\%, 43.1\\%, and 13.8\\% of total tokens on GSM8K, MATH-500, and AIME, with paired 95\\% accuracy-delta lower bounds exceeding $-1$ percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, DualGate yields a $1.59\\times$ speedup.",
+          "reason": "近 30 天；关键词：cs.CL, kv-cache。Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctn...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "kv-cache"
+          ],
+          "signal": 83,
+          "source": "arXiv",
+          "publishedAt": "2026-12-24T14:30:06Z",
+          "url": "https://arxiv.org/abs/2612.41054",
+          "pdfUrl": "https://arxiv.org/pdf/2612.41054v1"
+        },
+        {
+          "id": "arxiv-2612.39352",
+          "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
+          "authors": [
+            "Aravind S",
+            "Harsh Kasyap"
+          ],
+          "summary": "Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent's actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determines its catch rate in four of our five seeds, and code-mixing has no consistent effect, so a multilingual defense rests on its normalizer. Of three mitigations (also checking the original, serving the checked text, or a translation engine that ignores instructions), checking both texts recovers most lost detections, not all. We release the corpus, harness, and procedure.",
+          "reason": "近 30 天；关键词：cs.CR, serving。Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instru...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CR",
+            "serving"
+          ],
+          "signal": 82,
+          "source": "arXiv",
+          "publishedAt": "2026-12-23T15:31:48Z",
+          "url": "https://arxiv.org/abs/2612.39352",
+          "pdfUrl": "https://arxiv.org/pdf/2612.39352v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "generatedAt": "2026-12-27T09:05:29.606364+08:00",
@@ -22450,217 +22688,6 @@
           "publishedAt": "2022-08-15T17:59:08Z",
           "url": "https://arxiv.org/abs/2208.07339",
           "pdfUrl": "https://arxiv.org/pdf/2208.07339"
-        }
-      ]
-    },
-    {
-      "date": "2026-09-06",
-      "generatedAt": "2026-09-06T07:26:22.614387+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2609.02293",
-          "title": "SEAL: Reinforcing Global Safety in Mixture-of-Experts through Shared Expert ALignment",
-          "authors": [
-            "Qingyu Meng",
-            "Yiwei Zha",
-            "Jiahuan Pei",
-            "Koen Hindriks",
-            "Herbert Bos",
-            "Min Chen"
-          ],
-          "summary": "Mixture-of-Experts (MoE) is a scaling architecture for large language models that activates only a small subset of expert modules per token, enabling massive parameter growth with nearly constant computation. Recent Hybrid MoE architecture adds \\textit{shared experts} to capture consistently useful representations, further improving stability and generalization. MoE now powers many flagship open-source and commercial models, yet remains vulnerable to adversarial attacks. Specifically, sparse routing introduces a structural vulnerability: MoE safety hinges on which experts are activated, and adversaries can subvert this selection through jailbreak prompts, malicious fine-tuning, and weight-level pruning of safety-critical neurons. Existing defenses primarily focus on hardening the router, but an adversary may still manipulate or bypass the routing trajectory due to the routing process's nondeterministic nature, thereby collapsing the defense. To cope with this problem, we first identify theoretically and empirically that shared expert, an always-activated component containing a small proportion of safety-critical neurons, can overcome the uncertainty of sparsely activated routing path and serve as a router-independent anchor to enhance global safety alignment. Based on this insight, we propose SEAL, a training-time parameter-efficient defense that produces a plug-and-play adapter attached to shared expert, and SEAL++, a variant that adds an orthogonal constraint preserving pre-existing safety subspaces during training. We evaluate SEAL and SEAL++ across six attack scenarios that combine three adversarial inputs (harmful prompting, jailbreak, malicious fine-tuning) with and without neuron pruning. SEAL reduces attack success rate (ASR) by up to 60\\%, at a capability cost of at most 1.4\\% on a five-benchmark average. Additionally, SEAL can seamlessly integrate with router-level ......",
-          "reason": "近 30 天；关键词：cs.LG, alignment, efficient。Mixture-of-Experts (MoE) is a scaling architecture for large language models that activates only a small subset of expert modules...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "alignment",
-            "efficient",
-            "serving"
-          ],
-          "signal": 98,
-          "source": "arXiv",
-          "publishedAt": "2026-09-02T08:40:19Z",
-          "url": "https://arxiv.org/abs/2609.02293",
-          "pdfUrl": "https://arxiv.org/pdf/2609.02293v1"
-        },
-        {
-          "id": "arxiv-2609.02796",
-          "title": "DiscoSign: Discourse-Aware Text to Sign Language Gloss Translation",
-          "authors": [
-            "Vasileios Baltatzis",
-            "Mert Inan",
-            "Connor Gillis",
-            "Raja Kushalnagar",
-            "Lorna Quandt",
-            "Leah Findlater",
-            "Colin Lea"
-          ],
-          "summary": "Sign language processing systems have traditionally operated at the sentence level, ignoring critical discourse phenomena fundamental to sign language comprehension. We introduce DiscoSign, a computational approach for discourse-aware text to sign language gloss translation grounded in linguistic research. We address three key phenomena within our modular Large Language Model (LLM)-based translation framework: (i) spatial coreference resolution, where entities maintain consistent spatial locations throughout discourse; (ii) Question-Answer Clauses (QACs), pseudocleft structures serving specific discourse functions; and (iii) concept-gloss consistency, ensuring stable mappings between English concepts and American Sign Language (ASL) signs. Traditional translation metrics fail to capture discourse-level quality, so we introduce a suite of novel evaluation metrics designed to assess each dimension of discourse coherence addressed by our framework. Experiments on sentence-level and discourse-level datasets show that our approach for discourse-aware processing significantly improves spatial consistency and entity tracking relative to sentence-only translation, while maintaining competitive single-sentence gloss translation quality. Our work establishes the first systematic framework for discourse-level text to sign language gloss translation with corresponding evaluation methodology.",
-          "reason": "近 30 天；关键词：cs.CL, dataset, llm。Sign language processing systems have traditionally operated at the sentence level, ignoring critical discourse phenomena fundamen...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "dataset",
-            "llm",
-            "serving"
-          ],
-          "signal": 96,
-          "source": "arXiv",
-          "publishedAt": "2026-09-02T16:31:39Z",
-          "url": "https://arxiv.org/abs/2609.02796",
-          "pdfUrl": "https://arxiv.org/pdf/2609.02796v1"
-        },
-        {
-          "id": "arxiv-2609.02292",
-          "title": "SCX Router: Streaming Zero-Shot Model Selection with a Decoder-KV Classifier and a Real-World Task Ontology",
-          "authors": [
-            "Ihor Stepanov",
-            "Aleksandr Smechov",
-            "Mykhailo Shtopko",
-            "Dmytro Vodianytskyi",
-            "Oleksandr Lukashov"
-          ],
-          "summary": "The rapid proliferation of large language models (LLMs) and the growing diversity of their applications presents a unique optimization opportunity: selecting the right model for the task, while optimizing for speed, cost, and quality at a per-task level. However, inference endpoints can vary widely in quality, price, latency, context support, tool use, domain expertise, and reasoning behavior. This heterogeneity makes manual heuristics difficult to maintain and unlikely to achieve consistently favorable speed--cost--quality trade-offs on their own. We introduce \\router{}, a lightweight GLiClass-based router that assigns a suitability score to each inference-time model label without autoregressive generation. The released 0.6B-parameter checkpoint combines a Qwen3 decoder with a shallow bidirectional scorer. Its decoder-KV execution path preserves a text-only key--value cache across a session, encodes only new dialogue turns, and evaluates transient candidate-label tokens without adding them to the persistent cache. The same checkpoint also predicts task type, difficulty, reasoning mode, and expected output length, and supports custom zero-shot labels. For task generation, we construct a task ontology with 23 families, 115 task types, 345 routable subtypes, 1,173 synthetic examples, and an orthogonal axis of 30 domains. Using this structure, we generate 150,000 verifier-scored tasks and 15,000 open-ended tasks. We then train the Qwen3 decoder on these tasks, while explicitly separating learned request prediction from per-task policies for attributes such as eligibility, cost, cache reuse, safety, and sovereignty. Across six LiveBench subsets, the router outperforms the mean candidate; on the selected 1,000-task subset, it achieves an aggregate top-1 score of 0.707 versus 0.696 for the strongest fixed model, with benchmark-dependent gains.",
-          "reason": "近 30 天；关键词：cs.AI, inference, latency。The rapid proliferation of large language models (LLMs) and the growing diversity of their applications presents a unique optimiza...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "inference",
-            "latency",
-            "llm"
-          ],
-          "signal": 96,
-          "source": "arXiv",
-          "publishedAt": "2026-09-02T08:40:07Z",
-          "url": "https://arxiv.org/abs/2609.02292",
-          "pdfUrl": "https://arxiv.org/pdf/2609.02292v1"
-        },
-        {
-          "id": "arxiv-2211.17192",
-          "title": "Fast Inference from Transformers via Speculative Decoding",
-          "authors": [
-            "Yaniv Leviathan",
-            "Matan Kalman",
-            "Yossi Matias"
-          ],
-          "summary": "Uses a small draft model to propose tokens and a larger model to verify them, reducing autoregressive decoding latency while preserving the target model distribution under the algorithm assumptions.",
-          "reason": "LLM 推理经典轮换：speculative decoding 是解码加速的核心路线，适合和 Medusa、EAGLE、lookahead decoding 对照。",
-          "area": "LLM 推理优化",
-          "tags": [
-            "classic",
-            "speculative-decoding",
-            "draft-model",
-            "latency",
-            "serving"
-          ],
-          "signal": 96,
-          "source": "Google/arXiv",
-          "publishedAt": "2022-11-30T17:15:06Z",
-          "url": "https://arxiv.org/abs/2211.17192",
-          "pdfUrl": "https://arxiv.org/pdf/2211.17192"
-        },
-        {
-          "id": "arxiv-2305.13245",
-          "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
-          "authors": [
-            "Joshua Ainslie",
-            "James Lee-Thorp",
-            "Michiel de Jong",
-            "Yury Zemlyanskiy",
-            "Federico Lebron"
-          ],
-          "summary": "Studies grouped-query attention as a practical middle ground between multi-head attention quality and multi-query attention inference efficiency, reducing KV cache pressure in decoder-only models.",
-          "reason": "LLM 推理经典轮换：GQA/MQA 是理解现代 decoder KV cache 和吞吐取舍的结构入口。",
-          "area": "LLM 推理优化",
-          "tags": [
-            "classic",
-            "gqa",
-            "mqa",
-            "kv-cache",
-            "attention"
-          ],
-          "signal": 95,
-          "source": "Google/arXiv",
-          "publishedAt": "2023-05-22T19:00:42Z",
-          "url": "https://arxiv.org/abs/2305.13245",
-          "pdfUrl": "https://arxiv.org/pdf/2305.13245"
-        },
-        {
-          "id": "arxiv-2609.02548",
-          "title": "Learn from Whoever Is Right: Answer-Verified Multi-Teacher Distillation for Multi-Domain LLMs",
-          "authors": [
-            "Xixiang He",
-            "Xingming Li",
-            "Baiqi Wu",
-            "Qiyao Sun",
-            "Xuanyu Ji",
-            "Ao Cheng",
-            "Qingyong Hu"
-          ],
-          "summary": "Modern large language models (LLMs) rely on reinforcement learning to build strong capabilities in individual domains, but integrating those capabilities into a single deployable model remains challenging. By routing each sample to the teacher whose domain matches it, existing approaches let a domain label decide which teacher provides supervision. However, domain expertise holds only on average: the matched teacher is not always correct on a given sample, while a teacher from another domain sometimes is. The reliable teacher therefore has to be identified per sample, not per domain. In this paper, we introduce Multi-Teacher Self-Distillation Policy Optimization (MT-SDPO), an on-policy distillation method that unifies several frozen teachers into one student model. MT-SDPO consists of three components: (1) self-anchors, where a rollout is supervised by a correct rollout from its own group; (2) answer-verified eligibility, where a teacher may supervise a sample only if its own answer passes a verifier; and (3) privileged distillation, which merges the anchor and all verified feedback into one context that an exponential moving average self-teacher reads and the student does not, thereby keeping one policy at deployment. Across five students from three model families, MT-SDPO lifts the weakest domain of Qwen3-8B by 14.79 points and narrows its domain gap by 74.7%, a better balance than serving one matched teacher per domain. Verified reliability, not domain membership, should decide who teaches. Code is available at https://github.com/hexixiang/MT-SDPO.",
-          "reason": "近 30 天；关键词：cs.LG, llm, serving。Modern large language models (LLMs) rely on reinforcement learning to build strong capabilities in individual domains, but integra...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "llm",
-            "serving"
-          ],
-          "signal": 89,
-          "source": "arXiv",
-          "publishedAt": "2026-09-02T13:00:45Z",
-          "url": "https://arxiv.org/abs/2609.02548",
-          "pdfUrl": "https://arxiv.org/pdf/2609.02548v1"
-        },
-        {
-          "id": "arxiv-2609.02264",
-          "title": "Codebook Agent: Amortized Topology Design for LLM Multi-Agent Systems",
-          "authors": [
-            "Jinxi Yu",
-            "Yubei Li",
-            "Eric Hanchen Jiang",
-            "Zhi Zhang",
-            "Dong Liu",
-            "Wenxiao Zhao",
-            "Levina Li",
-            "Kai-Wei Chang",
-            "Ying Nian Wu"
-          ],
-          "summary": "Adapting the communication topology of an LLM multi-agent system to each query improves both accuracy and efficiency, yet current designers treat this as conditional graph generation: a variational, autoregressive, or diffusion decoder searches the $N \\times N$ adjacency space, and a graph-network proxy trained on utility and a structural cost such as edge count ranks the sampled candidates. We argue that this formulation is misaligned with the problem. Empirically, topologies that survive a reward filter collapse to about six distinct graphs even when the codebook capacity grows from 8 to 64; edge count is negatively correlated with measured token consumption (Pearson $r \\approx -0.4$), so sparsifying the graph makes inference more expensive; and a message-passing scorer over agent-profile nodes is adjacency-invariant whenever agents share a profile---the default configuration of published benchmarks---so it cannot rank candidates at all in that regime. These three facts motivate Codebook Agent: a vector-quantized autoencoder compresses successful topologies into a query-independent 16-entry codebook; a reward-weighted MLP maps the query embedding to a distribution over codes; and an MLP proxy that reads the flattened adjacency, regressed on measured utility and per-task normalized token cost, reranks the top decoded candidates in a single batched forward pass. With no iterative search and no message passing at test time, Codebook Agent is the most accurate method on all six benchmarks we compare (84.6 average against 83.0 for the strongest prior designer), emits a topology in 2.4 ms, and uses 21.9--33.2% fewer LLM tokens.",
-          "reason": "近 30 天；关键词：cs.AI, inference, llm。Adapting the communication topology of an LLM multi-agent system to each query improves both accuracy and efficiency, yet current...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AI",
-            "inference",
-            "llm"
-          ],
-          "signal": 86,
-          "source": "arXiv",
-          "publishedAt": "2026-09-02T08:10:22Z",
-          "url": "https://arxiv.org/abs/2609.02264",
-          "pdfUrl": "https://arxiv.org/pdf/2609.02264v1"
-        },
-        {
-          "id": "arxiv-2609.03322",
-          "title": "How Perturbations Propagate: A Multi-Level Analysis of Robustness in Large Language Models",
-          "authors": [
-            "Dun Li Chan",
-            "Emily Liu",
-            "Niyathi Allu",
-            "Christian Hoang"
-          ],
-          "summary": "Language models encounter typos, corrupted text, altered words, and disrupted token order, yet robustness is usually evaluated only through output behavior. We study how six naturalistic and synthetic input perturbations propagate through decoder-only language models at three levels: output behavior, hidden-state geometry, and attention-head function. We evaluate behavioral effects across four GPT-2 and two Qwen2.5 checkpoints by analyzing layerwise geometry using centered kernel alignment and intrinsic dimension, and examine attention-head responses in GPT-2. Perturbation types produce distinguishable metric profiles that are not fully captured by output measures and are only partly consistent across the tested checkpoints. Copying scores are especially associated with activation-patching recovery under token substitution and shuffling. Gradient-guided HotFlip perturbations also cause stronger behavioral and representational disruption than rate-matched random token substitutions in GPT-2; their behavioral effects are consistent across all six tested checkpoints. Our results show that robustness claims based on a single behavioral or representational metric can be misleading, and motivate multi-level evaluation of how perturbations alter language-model computation.",
-          "reason": "近 30 天；关键词：cs.CL, alignment。Language models encounter typos, corrupted text, altered words, and disrupted token order, yet robustness is usually evaluated onl...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "alignment"
-          ],
-          "signal": 78,
-          "source": "arXiv",
-          "publishedAt": "2026-09-03T03:17:25Z",
-          "url": "https://arxiv.org/abs/2609.03322",
-          "pdfUrl": "https://arxiv.org/pdf/2609.03322v1"
         }
       ]
     }
