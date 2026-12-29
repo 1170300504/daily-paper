@@ -1,237 +1,324 @@
 {
-  "generatedAt": "2026-12-28T09:48:16.802510+08:00",
+  "generatedAt": "2026-12-29T12:03:27.279908+08:00",
   "source": "curated industry radar + arXiv API",
   "papers": [
     {
-      "id": "arxiv-2612.39965",
-      "title": "Magnet: Cache-Aware Push&Pull Scheduling for Serverless Inference Services",
+      "id": "arxiv-2612.42955",
+      "title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
       "authors": [
-        "Valerio Besozzi",
-        "Marcin Copik",
-        "Tiancheng Chen",
-        "Patrizio Dazzi",
-        "Marco Danelutto",
-        "Torsten Hoefler"
+        "Jon Saad-Falcon",
+        "Avanika Narayan",
+        "Catherine Deng",
+        "Ravenor Davion",
+        "Elliot Slusky",
+        "Amirreza Zeinali",
+        "Matthew Hart",
+        "John Hennessy",
+        "Azalia Mirhoseini",
+        "Christopher Ré"
       ],
-      "summary": "Serverless computing offers elastic scaling and resource efficiency, making it an attractive execution model for highly variable and bursty cloud applications. However, its rigid event-driven invocation model limits its viability for modern, complex, and compute-intensive applications that benefit from state-aware scheduling. To bridge this gap, we present Magnet, a novel scheduling framework built on workload-agnostic primitives. Magnet introduces a hybrid push&pull scheduling model to maximize continuous resource utilization, alongside a pluggable cache-affinity routing abstraction that enables fine-grained, state-aware request routing. Because these primitives are workload-agnostic, they can be applied to diverse applications. We first specialize Magnet for Large Language Model (LLM) inference, a highly demanding use case that exposes the scheduling limitations and cache inefficiencies of standard Function-as-a-Service (FaaS) platforms. We further demonstrate its generality by evaluating Magnet on two additional stateful workloads. Our evaluation demonstrates that Magnet reduces time-to-first-token by up to 26.55% over a specialized LLM router, cuts end-to-end latency by 91.5% at 100 req/s over push-only invocation in a serverless coordination service, and improves cache-hit ratio by 1.6-2.7x in a social network microservice, all while preserving standard FaaS semantics.",
-      "reason": "近 30 天；关键词：cs.DC, inference, latency。Serverless computing offers elastic scaling and resource efficiency, making it an attractive execution model for highly variable a...",
+      "summary": "Language model inference is shifting toward agentic tasks that run for hundreds of model turns, so deployments should be evaluated per completed task rather than per model query. Completing a task spans the models that run, the middleware that serves them, and the machines they run on. We call this decision space the Intelligence Control Plane and one instantiation within it an Intelligence System, and we measure completed-task cost in dollars and joules across 18 model tiers on TerminalBench V2.1, SWE-bench Verified, GAIA, and Terminal-Bench 4.0. We find that a simple structure, local-first escalation, performs strongly: a local model attempts every task, and only its observed failures escalate, first to an open-weight model on owned accelerators and then to a provider model. On TerminalBench V2.1 this Intelligence System keeps 75.1% of tasks on a laptop and sends 7.6% to a closed-source provider, reaching 86.3% at $53\\times$ lower cost than the Claude Fable 5.1 anchor on owned hardware, and on that basis no single model we measure is both more accurate and cheaper. The laptop draws more joules per solved task than a datacenter accelerator serving sixteen agents, but the deployment owns it rather than renting it, so each task is charged only for electricity. Local-first escalation repeats its result on SWE-bench Verified but not on GAIA, where local failures are hard to observe, or Terminal-Bench 4.0, where the local model rarely succeeds; there the most accurate system starts from the open-weight model. Which system is cheapest depends on the accuracy target and on whether accelerators are owned or rented, so a deployment should fix a strategy rather than a configuration and re-select models, middleware, and machines as new ones become available",
+      "reason": "近 30 天；公司信号：Anthropic；关键词：anthropic, cs.CL, inference。Language model inference is shifting toward agentic tasks that run for hundreds of model turns, so deployments should be evaluated...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.DC",
+        "anthropic",
+        "cs.CL",
         "inference",
-        "latency",
-        "llm",
         "serving"
       ],
       "signal": 99,
-      "source": "arXiv",
-      "publishedAt": "2026-12-23T21:00:25Z",
-      "url": "https://arxiv.org/abs/2612.39965",
-      "pdfUrl": "https://arxiv.org/pdf/2612.39965v1"
+      "source": "Anthropic/arXiv",
+      "publishedAt": "2026-12-26T17:47:36Z",
+      "url": "https://arxiv.org/abs/2612.42955",
+      "pdfUrl": "https://arxiv.org/pdf/2612.42955v1"
     },
     {
-      "id": "arxiv-2612.38845",
-      "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+      "id": "arxiv-2612.42842",
+      "title": "PinForge-QuasiQuant: GPU-Native DC-Centered Hadamard Lloyd-Max KV-Cache, Live 4K-16K transformers.Cache, and 36/36-Win Vector Compression",
       "authors": [
-        "Ting Liu"
+        "Dico Angelo"
       ],
-      "summary": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090.",
-      "reason": "近 30 天；关键词：cs.CL, energy, serving。Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserv...",
+      "summary": "Key-value (KV) caches dominate memory capacity and bandwidth during long-context LLM decoding. On real WikiText-2 prose, we identify an extreme static channel bias in Layer 0 keys of both Qwen/Qwen2.5-1.5B (99.95% DC mean energy vs 53.04% median) and Qwen/Qwen2.5-7B-Instruct (99.78% in NF4 and native BF16 vs 47.63% median), and prove that subtracting the per-channel mean mu_K before orthogonal rotation reduces expected rotated key MSE by (1-f_DC)^-1 (450x-2,000x at Layer 0). We present PinForge-QuasiQuant, a strictly byte-packed, zero-training KV-cache codec pairing prompt-local FP16 mu_K subtraction (2 B/head/ch, half of KIVI's 4 B metadata), two-round staggered FWHT, Panter-Dite Gaussian Lloyd-Max quantization, and per-token FP16 MMSE scaling, accelerated by PyTorch MPS/CUDA, single-launch K-tiled Triton CUDA, and fused Apple MLX Metal kernels inside drop-in PinForgeKVCache(transformers.Cache). On live NVIDIA A100-SXM4-40GB with full native BF16 Qwen2.5-7B-Instruct weights, fused Triton CUDA achieves bit-exact packed parity across FP16/BF16 and processes 16,384 tok x 28 layers in 22.90 ms at 4-bit (4.48x vs PyTorch CUDA) and 24.10 ms at 2-bit (1.96x). Live native-BF16 PinForgeKVCache scales from 4K to 16,384 tokens, shrinking KV bytes from 899.45 MB to 233.17 MB (4-bit, 3.86x) and 120.96 MB (2-bit, 7.44x, saving 776.1 MB peak VRAM at 86.1% BF16 speed) with 5/5 (100%) live Passkey NIAH at 4K and 8K. On 8K native-BF16 WikiText-2, PinForge beats NeurIPS 2024 KVQuant-1%-Sparse at both bit widths using 8.5%-15.3% less RAM (4-bit KL -46.6%, p=1.21e-5; 2-bit PPL 3.72 vs 3.77) and cuts PolarQuant* KL by -52.9% (p=5.38e-17). We also report Tesla T4 7B (6.70x Triton), Apple MLX (101.4x, 75.0% vs 68.8% 2-bit RULER), 36/36 vector wins, a 0.908 ms live 16x index over 28,187 vectors, honest caveats, and six Ed25519 + RFC 6962 Merkle receipts.",
+      "reason": "近 30 天；公司信号：Alibaba, Apple, NVIDIA；关键词：alibaba, apple, nvidia。Key-value (KV) caches dominate memory capacity and bandwidth during long-context LLM decoding. On real WikiText-2 prose, we identi...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "alibaba",
+        "apple",
+        "nvidia",
+        "cs.LG",
+        "energy",
+        "llm",
+        "quantization"
+      ],
+      "signal": 99,
+      "source": "Alibaba/Apple/arXiv",
+      "publishedAt": "2026-12-26T14:32:00Z",
+      "url": "https://arxiv.org/abs/2612.42842",
+      "pdfUrl": "https://arxiv.org/pdf/2612.42842v1"
+    },
+    {
+      "id": "arxiv-2612.42290",
+      "title": "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation",
+      "authors": [
+        "Haohui Zhang",
+        "Keyu Chen",
+        "Bo Ke",
+        "Yuchen Shi",
+        "Jianfeng He",
+        "Dahu Feng",
+        "Wei Wen",
+        "Di Yin",
+        "Bo Jiang",
+        "Ruizhi Qiao",
+        "Zhifeng Shen",
+        "Wensheng Lu",
+        "Taian Guo",
+        "Longhui Zhang",
+        "Qiang Liu",
+        "Jiahao Wang",
+        "Shuhao Chen",
+        "Zhenglei Zhou",
+        "Xinpeng Zhang",
+        "Junru Lu",
+        "Lingfeng Qiao",
+        "Zihan Xu",
+        "Mengdan Zhang",
+        "Peixian Chen",
+        "Sihan Liu",
+        "Pengcheng Yang",
+        "Xiaoqian Ma",
+        "Ke Li",
+        "Weibo Gu",
+        "Fan Ye"
+      ],
+      "summary": "Modern hybrid foundation models combine sparse or windowed attention caches with fixed-size recurrent linear states, creating two bottlenecks for parallel block speculative decoding. On the memory side, dedicated sliding-window attention (SWA) draft caches add serving overhead, complicate prefill-decode (PD) disaggregation, and degrade sharply on distant context-retrievable tokens, whereas drafters that share only target attention caches miss the query-resolved representations written into target linear states as the target processes the prompt. On the coordination side, parallel draft slots either lack intra-trunk interaction or pass post-FFN low-rank codes that blur token identity. We present DSpine2, a parallel block drafter built around Dual-Path Memory, which pairs shared target attention caches for direct prefix lookup with parallel continuation of target linear states carrying query-resolved context, and Token Spine, which passes sparse token expectations in native embedding space before the upper feed-forward layers ahead of Fused Readout. Across Qwen4-35B-A3B, Qwen3.5-9B, and GLM-5.3-Flash, DSpine2 outperforms SWA and shared-KV baselines across every evaluated domain and delivers up to $3.65\\times$ end-to-end decoding speedup in SGLang. Scaling training to a 261B-token 128K corpus further lifts Qwen4-35B-A3B acceptance from 4.25 to 4.74 Mean Accepted Length (+11.6%) and leads our unified SpecDiag evaluation and token-level diagnostic framework, while transferring cleanly to DeepSeek-V4.1-Flash.",
+      "reason": "近 30 天；关键词：cs.CL, prefill, serving。Modern hybrid foundation models combine sparse or windowed attention caches with fixed-size recurrent linear states, creating two...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.CL",
-        "energy",
+        "prefill",
         "serving",
-        "slo"
+        "slo",
+        "speculative"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-23T11:10:40Z",
-      "url": "https://arxiv.org/abs/2612.38845",
-      "pdfUrl": "https://arxiv.org/pdf/2612.38845v1"
+      "publishedAt": "2026-12-25T17:10:36Z",
+      "url": "https://arxiv.org/abs/2612.42290",
+      "pdfUrl": "https://arxiv.org/pdf/2612.42290v1"
     },
     {
-      "id": "arxiv-2612.38796",
-      "title": "Locating the Errors That Matter in a Quantized KV Cache",
+      "id": "arxiv-2612.42006",
+      "title": "Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems",
       "authors": [
-        "Wei Song",
-        "Hongzhe Zhang",
-        "Yanming Zhu",
-        "Hui Tian",
-        "Jie Hao",
-        "Yuxin Cao"
+        "Jing Gao",
+        "Zhi Cai",
+        "Ji-ao Zhang",
+        "Fangyuan Luo",
+        "Heng Deng",
+        "Fuzhen Li",
+        "Zhixiang Yang",
+        "Youru Li"
       ],
-      "summary": "Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 math problems. We isolate the difference on Qwen2.5-7B by rounding only first-layer keys and running that layer's attention in FP32. A shared offset cancels in exact attention but changes how eight-bit floating point (FP8) rounds each key. Removing the error along this offset eliminates just 5.44% of prompt key error energy and raises accuracy from 6% to 89%, while random corrections of equal energy average 5.3%. In a separate experiment, we restore one layer's keys in an otherwise FP8 cache for 512 extra bytes per token. The layer with the largest centered relative error yields eight correct answers on 200 unseen problems, while the first layer yields 169. Our vLLM implementation, KeepL0, protects only first-layer keys and retains 98.25% of FP8 capacity. Median decoding throughput stays within 1% of FP8 on all four tested workloads.",
-      "reason": "近 30 天；关键词：cs.DC, energy, kv-cache。Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 ma...",
+      "summary": "Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a noise-tolerant interest-chain distillation framework for LLM-based recommendation systems. Specifically, a Heterogeneous Evidence Profiling method is developed to organize interaction histories into temporal stages by jointly considering temporal, semantic, and feedback cues. Furthermore, a Noise-tolerant Interest-Chain Distillation method is proposed to decouple stage-specific interest inference from inter-stage evolution reasoning, while employing recommendation-guided assessment and uncertainty-aware local refinement to obtain reliable interest chains. Moreover, a Lightweight Interest-Chain Reasoning module is designed to distill the teacher LLM's reasoning capabilities into compact state and edge generators, enabling efficient interest-chain generation without repeated teacher reasoning. Extensive experiments and further analyses on MovieLens-1M and Amazon-Book demonstrate consistent improvements over existing competitive baselines.",
+      "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.LG, efficient。Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Mea...",
+      "area": "推荐算法",
+      "tags": [
+        "amazon",
+        "cs.LG",
+        "efficient",
+        "inference",
+        "llm",
+        "recommendation"
+      ],
+      "signal": 99,
+      "source": "Amazon/arXiv",
+      "publishedAt": "2026-12-25T09:52:52Z",
+      "url": "https://arxiv.org/abs/2612.42006",
+      "pdfUrl": "https://arxiv.org/pdf/2612.42006v1"
+    },
+    {
+      "id": "arxiv-2612.41966",
+      "title": "Minimizing Queueing Externality for Prefill Routing in Disaggregated LLM Serving",
+      "authors": [
+        "Zhenzheng Li",
+        "Lianchen Jia",
+        "Shaoyuan Huang",
+        "Jiazuo Yu",
+        "Lian Liu",
+        "Yudian Zhang",
+        "Peng Du",
+        "Wen Hu"
+      ],
+      "summary": "In disaggregated LLM serving, prefill routing selects a prefill instance per request, trading cache affinity against load balance to minimize total Time To First Token (TTFT). Existing policies incur high TTFT, primarily from long queueing time. This queueing time arises because every request acts as both a victim and a culprit of queueing delay. Once routed, a request waits behind the backlog left by earlier decisions, while its uncached tokens enlarge that backlog and delay later requests, creating a queueing externality. These policies, however, treat each request only as a victim, ignoring this externality. We present QuadDrift, a parameter-free prefill routing policy that treats each request as a culprit to minimize its modeled queueing externality. Specifically, QuadDrift selects the instance where the sum of squared backlogs increases the least, without predicting future arrivals. We prove that QuadDrift is throughput-optimal under a given cache state. Compared with baselines at their best per-workload settings, QuadDrift reduces P90 TTFT by up to 92.6% on GPU testbeds and serves 1.23x higher load or meets a 2.9x tighter SLO. In production across hundreds of GPUs, QuadDrift reduces P50, P90, and P99 TTFT by 28%, 49%, and 42% relative to the previous router.",
+      "reason": "近 30 天；关键词：cs.DC, llm, prefill。In disaggregated LLM serving, prefill routing selects a prefill instance per request, trading cache affinity against load balance...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.DC",
-        "energy",
-        "kv-cache",
         "llm",
+        "prefill",
+        "production",
+        "serving",
+        "slo",
         "throughput"
       ],
       "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-23T10:36:34Z",
-      "url": "https://arxiv.org/abs/2612.38796",
-      "pdfUrl": "https://arxiv.org/pdf/2612.38796v1"
+      "publishedAt": "2026-12-25T09:02:05Z",
+      "url": "https://arxiv.org/abs/2612.41966",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41966v1"
     },
     {
-      "id": "arxiv-2612.40324",
-      "title": "SIEVE: Estimate-Aware Clustering in the Query-Induced Space for Sparse Attention",
+      "id": "arxiv-2612.41953",
+      "title": "InvisiViT: Disaggregated VLM Pretraining at Near-LLM Speed",
       "authors": [
-        "Bao Nguyen",
-        "Dimitris Tsaras",
-        "Hieu Trung Nguyen",
-        "Ruifeng She",
-        "Xiaojin Fu",
-        "Mingxuan Yuan"
+        "Fan Zhang",
+        "Yuheng He",
+        "Shaoxun Zeng",
+        "Yang Yu",
+        "Xinyu Gao",
+        "Youmin Chen",
+        "Feifei Zhang",
+        "Jijun Chi",
+        "Xuyang Ao",
+        "Laiyi Li",
+        "Shaohong Fu",
+        "Wenteng Liang",
+        "Yinuo Zhao",
+        "Yuwen Chen"
       ],
-      "summary": "Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate groups of keys through their centroids. Existing methods cluster keys by angular similarity, even though attention depends on the inner products between keys and decoding queries. Keys that are close in angle can therefore induce very different logits, causing important keys to be diluted in both retrieval and estimation. We introduce SIEVE, which clusters keys in the score space induced by the query distribution. Its objective minimizes residual logit error under a robust query-induced metric and places additional weight on keys that are likely to become important retrieval targets. We show that this objective controls the errors of the attention estimate and the probability that important keys are not retrieved. On long-context benchmarks, SIEVE outperforms training-free sparse-attention baselines at equal budget and remains close to full attention while using only a small fraction of the KV cache. On long-reasoning benchmarks, it shows no significant difference from full attention in mean accuracy and retains more multi-sample coverage than the sparse baselines. Code is available at \\url{https://github.com/nguyenngocbaocmt02/SIEVE}.",
-      "reason": "近 30 天；关键词：cs.LG, kv-cache, retrieval。Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate group...",
+      "summary": "Existing VLM training systems face an undesirable trade-off between the operational simplicity of disaggregation and the execution efficiency of co-location. We present InvisiViT, a disaggregated VLM pretraining system that brings VLM training close to the execution efficiency of LLM training. The key insight behind InvisiViT is that two intrinsic asymmetries of VLMs can be exploited to eliminate vision-induced bubbles: first, the vision model (e.g., ViT) can cheaply reconstruct its activations from raw inputs, allowing InvisiViT to break the memory-induced dependencies of 1F1B scheduling and advance visual feature production independently of backward progress; second, text-only sequences are inherently independent of vision computation, allowing InvisiViT to repack and reorder microbatches to hide vision computation at both update boundaries. InvisiViT also exploits media reuse to minimize redundant cross-datacenter data transfers. On a cluster with up to 272 GPUs running dense and MoE Qwen3.5 models, InvisiViT achieves 1.23$\\times$--1.56$\\times$ the throughput of disaggregated baselines and 1.03$\\times$--1.22$\\times$ that of the co-located baseline.",
+      "reason": "近 30 天；关键词：cs.DC, llm, production。Existing VLM training systems face an undesirable trade-off between the operational simplicity of disaggregation and the execution...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.DC",
+        "llm",
+        "production",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-25T08:45:54Z",
+      "url": "https://arxiv.org/abs/2612.41953",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41953v1"
+    },
+    {
+      "id": "arxiv-2612.41918",
+      "title": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+      "authors": [
+        "Qize Yang",
+        "Siran Liu",
+        "Donghua Jiang",
+        "Chuwen Zhang",
+        "Theo Tang",
+        "Guancheng Du",
+        "Wei Liu",
+        "Kai Liu",
+        "Jianchen Zhu",
+        "Yang Hu",
+        "Shouyi Yin"
+      ],
+      "summary": "In prefill-decode disaggregated LLM serving, decode-side KV memory limits batch size and throughput, particularly for agentic workloads. During the prefill-to-decode handoff, this capacity is wasted both before and after allocation. Before allocation, first-in-first-out (FIFO) admission blocks subsequent requests whenever the queue head exceeds available memory, leaving free blocks idle. After allocation, early reservations occupy decode blocks throughout prefill and KV transfer without supporting token generation. Therefore, we present MemStretch, a disaggregated serving system that minimizes non-decoding memory loss across three coordinated handoff decisions. ReadyFirst uses readiness-aware backfilling to prioritize requests ready to decode while protecting skipped requests from repeated bypassing. To reduce pre-decode occupancy, FlexPush defers allocation based on prefill progress while preserving opportunities to overlap KV delivery with computation. Under asymmetric parallelism, RailGather distributes KV traffic across decode-side network interfaces and overlaps RDMA KV transfer with NVLink gathering through bounded relay buffers. We implement MemStretch in vLLM. On production and public traces across four models, MemStretch reduces wasted decode KV capacity by 69% on average relative to vLLM-Push. This reclaimed capacity increases average request throughput by 29.2% and reduces mean TTFT by 30.8%.",
+      "reason": "近 30 天；关键词：cs.DC, kv-cache, llm。In prefill-decode disaggregated LLM serving, decode-side KV memory limits batch size and throughput, particularly for agentic work...",
+      "area": "LLM 推理优化",
+      "tags": [
+        "cs.DC",
+        "kv-cache",
+        "llm",
+        "prefill",
+        "production",
+        "serving",
+        "throughput"
+      ],
+      "signal": 99,
+      "source": "arXiv",
+      "publishedAt": "2026-12-25T08:09:53Z",
+      "url": "https://arxiv.org/abs/2612.41918",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41918v1"
+    },
+    {
+      "id": "arxiv-2612.41870",
+      "title": "Where Does the Adapter Go? Disentangling Sub-Step Deletion from Group-Scale Collateral Damage in Quantized LoRA Merging via Subspace-Compensated Folding",
+      "authors": [
+        "Sandeep Kunkunuru",
+        "Madhulatha Mandarapu"
+      ],
+      "summary": "Low-rank adaptation (LoRA and QLoRA) trains a rank-$r$ update $Δ= (α/r) B A$ over group-quantized weights $W_0 \\in \\mathcal{Q}_{b,G}$, yet deployment forces a trade-off: an unmerged floating-point sidecar adds 27.7%-31.4% batch-1 latency on embedded models, whereas naive dequantize-merge-requantize (DMR) into 3-4-bit weights degrades accuracy. Prior work conflates sub-step entrywise deletion with scale-perturbation drift on untouched base weights and lacks a calibration-free fix for unconstrained adapters. We close both gaps. First, an eight-arm counterfactual protocol with a No-Adapter Requantization Control snaps $W_0$ onto DMR's post-merge scales before attaching exact $Δ$, proving via the Sub-Step Deletion Law $p_{\\mathrm{del}}(κ_g) = \\mathrm{erf}((2\\sqrt{2}κ_g)^{-1})$ (0.05 pp MAE across 34 configurations) that 98%-100% of 3-4-bit LoRA entries vanish inside half a grid step while weight Frobenius error anticorrelates with KL divergence ($ρ_{\\mathrm{Spearman}} = -0.83$ to $-0.91$). Second, Subspace-Compensated Folding (SCF-Merge) pairs Scale-Aware Grid Optimization (SAGO) with Woodbury $O(d_{\\mathrm{in}} r^2)$ Cholesky error feedback on a Rayleigh-normalized Adapter-Gramian $H_{\\mathrm{free}} = I + η\\tilde{F}^\\top \\tilde{F}$. Using zero calibration data and zero extra runtime bytes, SCF-Merge cuts 4-bit post-merge KL divergence by 75.7%-87.9% (95.1%-97.3% calibrated) across Qwen2.5-1.5B, SmolLM2-1.7B, and Pythia-1.4B (5 seeds) and by 82.2%-95.8% on production Shoonya-350M Rank-64 specialists.",
+      "reason": "近 30 天；关键词：cs.LG, latency, llm。Low-rank adaptation (LoRA and QLoRA) trains a rank-$r$ update $Δ= (α/r) B A$ over group-quantized weights $W_0 \\in \\mathcal{Q}_{b,...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.LG",
-        "kv-cache",
-        "retrieval"
-      ],
-      "signal": 90,
-      "source": "arXiv",
-      "publishedAt": "2026-12-24T05:13:39Z",
-      "url": "https://arxiv.org/abs/2612.40324",
-      "pdfUrl": "https://arxiv.org/pdf/2612.40324v1"
-    },
-    {
-      "id": "arxiv-2612.39974",
-      "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It",
-      "authors": [
-        "Yi-Jen Shih",
-        "Haohe Liu",
-        "Puyuan Peng",
-        "David Harwath",
-        "Abdelrahman Mohamed"
-      ],
-      "summary": "Recent speech LLMs can both listen and speak, typically by adapting a text LLM to speech representations. However, this adaptation demands substantial paired data and training compute, and often degrades the underlying text LLM's capabilities. We instead ask whether speech can be represented solely in plain text so that any frozen text LLM can process it directly. We propose SpeechReader, whose encoder describes an utterance's spectrogram in SpectroText, a plain-text sequence of phones annotated with their duration, pitch, loudness, and spectral shape in physical units. A decoder trained via reconstruction synthesizes speech from any SpectroText, preserving linguistic content, timing, and most acoustic properties. A frozen text LLM can then read, edit, and generate speech through SpectroText, guided by a syntax definition, and optionally few-shot examples or a learned skill. Evaluated across speech understanding, editing, and voice cloning, frontier text LLMs that have never heard audio perform strongly on most tasks even zero-shot, with few-shot prompting and learned skills yielding further gains. They achieve up to 83.7% accuracy on the speech questions of MMAU test-mini, outperforming every open speech LLM that we evaluate, and surpass the best closed-weight and open speech LLMs on compositional edits in SpeechEditBench by 6.9 and 10.4 points, while a learned skill reduces voice-cloning word error rate on Seed-TTS-eval from 28.6% to 5.4%. SpeechReader also unlocks new capabilities, such as multi-turn feedback speech editing. Finally, our analyses show that an LLM's acoustic-phonetic knowledge predicts its performance with SpectroText, suggesting that SpeechReader will naturally improve as text LLMs advance. The entire pipeline, from the SpectroText representation to the learned skills, remains human-readable and interpretable.",
-      "reason": "近 30 天；关键词：eess.AS, llm, serving。Recent speech LLMs can both listen and speak, typically by adapting a text LLM to speech representations. However, this adaptation...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "eess.AS",
+        "latency",
         "llm",
-        "serving"
+        "lora",
+        "production",
+        "quantization"
       ],
-      "signal": 89,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-23T21:08:37Z",
-      "url": "https://arxiv.org/abs/2612.39974",
-      "pdfUrl": "https://arxiv.org/pdf/2612.39974v1"
+      "publishedAt": "2026-12-25T07:19:30Z",
+      "url": "https://arxiv.org/abs/2612.41870",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41870v1"
     },
     {
-      "id": "arxiv-2612.39943",
-      "title": "Inference-Time Attention Manipulation",
+      "id": "arxiv-2612.41824",
+      "title": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
       "authors": [
-        "Saleh Zare Zade",
-        "Xiangyu Zhou",
-        "Hui Zhu",
-        "Mohammad Amin Roshani",
-        "Prashant Khanduri",
-        "Dongxiao Zhu"
+        "Chengwu Long",
+        "Weizhong Huang",
+        "Yue Zhang",
+        "Zhipiao Liu",
+        "Xutao Weng",
+        "Yiwu Yao",
+        "Zhixiang Ren",
+        "Yan Zhang"
       ],
-      "summary": "Open-weight language models expose their internal computation at inference time, creating a safety surface that is not captured by robustness to adversarial prompts alone. We introduce a novel white-box threat model based on region-level attention manipulation, which tests refusal behavior by steering or cutting attention between semantic regions of a conversation. Under this threat model, each manipulation modifies inference-time attention while holding model parameters fixed, requiring neither training nor adversarial prompt optimization. Attention cutting from the decision region to the harmful request can bypass refusal in several models without modifying the prompt or forcing a prefill, while some models resist this manipulation. For models that resist, attention manipulation during continuation can still bypass refusal, suggesting that attention dynamically maintains refusal beyond the response opening. We further show that attention steering toward a supplied harmful prefill increases attack success across most evaluated model families, although stronger interventions do not consistently produce larger effects. Together, these results show that refusal depends not only on what appears in the context but also on where and when the model allocates attention during generation. Safety evaluations of open-weight models should therefore test attention-level interventions both at the decision region and during continuation. Project repository: https://github.com/Salehzz/inference-time-attention-manipulation",
-      "reason": "近 30 天；关键词：cs.AI, inference, prefill。Open-weight language models expose their internal computation at inference time, creating a safety surface that is not captured by...",
+      "summary": "Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with context length. To mitigate this bottleneck, KV retrieval preserves the complete historical cache for later access and dynamically selects a subset of KV pairs at each decode step. However, many existing retrieval methods reduce per-head selection cost by grouping tokens into pages and ranking pages rather than individual positions. We instead reduce full-history scoring along the head dimension. We find that each KV head can reuse token indices from one of a few source KV heads, yielding outputs closer to those under its own token-level top-$b$ indices than those from page-level proxies. Based on this observation, we propose SourceKV, which performs one-time offline calibration to select source heads and target-to-source routes. During decoding, only the selected source heads perform token-level scoring over the complete history; each KV head reuses its routed source indices and computes attention with its own retrieved KV pairs. Experiments on four long-context benchmarks and six models spanning dense, MoE, and hybrid-attention architectures show that SourceKV matches or outperforms all evaluated KV cache compression baselines while remaining close to FullKV, with 17.7% lower decode latency than FreeKV on an A800 GPU at 128K context.",
+      "reason": "近 30 天；关键词：cs.LG, efficient, inference。Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with...",
       "area": "LLM 推理优化",
       "tags": [
-        "cs.AI",
+        "cs.LG",
+        "efficient",
         "inference",
-        "prefill"
-      ],
-      "signal": 89,
-      "source": "arXiv",
-      "publishedAt": "2026-12-23T20:36:36Z",
-      "url": "https://arxiv.org/abs/2612.39943",
-      "pdfUrl": "https://arxiv.org/pdf/2612.39943v1"
-    },
-    {
-      "id": "arxiv-2612.39087",
-      "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
-      "authors": [
-        "Kai Syun Hou",
-        "James Kwok"
-      ],
-      "summary": "Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific because they condition on the hidden states of the target LLM. Training a new drafter from scratch for every target is costly, while new LLMs are released frequently. We therefore propose DraftPort, a simple method that reuses trained DFlash drafters for new targets. With a small calibration set, DraftPort learns an affine map from the new target's hidden states to those the drafter was trained on. It also supports targets with a different tokenizer by pairing the tokens that end at the same character. This simple method is enough to transfer a drafter across model families. A DFlash drafter trained for Qwen3-4B accelerates Ministral-3-14B by 2.3-2.6x on average without further training. Training a drafter from scratch requires about 87x the compute of our adaptation to reach the same speedup. On targets that already have their own DFlash drafters, the reused drafters nearly match the speedups of these dedicated drafters.",
-      "reason": "近 30 天；关键词：cs.CL, llm, speculative。Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific beca...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CL",
+        "kv-cache",
+        "latency",
         "llm",
-        "speculative"
+        "ranking"
       ],
-      "signal": 88,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-23T13:30:18Z",
-      "url": "https://arxiv.org/abs/2612.39087",
-      "pdfUrl": "https://arxiv.org/pdf/2612.39087v1"
+      "publishedAt": "2026-12-25T06:17:58Z",
+      "url": "https://arxiv.org/abs/2612.41824",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41824v1"
     },
     {
-      "id": "arxiv-2612.40750",
-      "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+      "id": "arxiv-2612.41823",
+      "title": "Will It Flip? Single-Run Detection of Answer Flips in Greedy LLM Inference",
       "authors": [
-        "Zihao He",
-        "Songhua Liu"
+        "Qitao Tan",
+        "KL Navaneet",
+        "Joymallya Chakraborty",
+        "Kushal Kumar",
+        "Nicolas Dormont",
+        "Abhishek Dan",
+        "Vidit Bansal"
       ],
-      "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\\times$ on NPU (and across all 3D routes on A800) with native compositing.",
-      "reason": "近 30 天；关键词：cs.CV, alignment, lora。Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in sin...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CV",
-        "alignment",
-        "lora"
-      ],
-      "signal": 87,
-      "source": "arXiv",
-      "publishedAt": "2026-12-24T10:51:34Z",
-      "url": "https://arxiv.org/abs/2612.40750",
-      "pdfUrl": "https://arxiv.org/pdf/2612.40750v1"
-    },
-    {
-      "id": "arxiv-2612.41054",
-      "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
-      "authors": [
-        "Deyu Kong",
-        "Ping Yu"
-      ],
-      "summary": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recurrent architectures. We present \\textbf{DualGate}, an adaptive early-stopping framework that separates redundancy detection from correctness prediction through selective key-value (KV) cache probing. The first gate monitors representation drift, relative KV norm, and page-level cache similarity for sustained signs of redundancy; only then does the second gate activate a learned, read-only probe that queries the KV cache of full-attention layers to predict whether stopping would yield a correct answer. DualGate ends reasoning only when both gates agree, avoiding trial decoding and state rollback. In offline replay on Qwen3.5-9B (using checkpoints subsampled by completed trace length), the three-probe ensemble saves 72.1\\%, 43.1\\%, and 13.8\\% of total tokens on GSM8K, MATH-500, and AIME, with paired 95\\% accuracy-delta lower bounds exceeding $-1$ percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, DualGate yields a $1.59\\times$ speedup.",
-      "reason": "近 30 天；关键词：cs.CL, kv-cache。Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctn...",
+      "summary": "Repeated greedy inference with a large language model need not return the same answer. Dynamic batching changes the order of non-associative floating-point reductions, and when the leading token candidates are nearly tied, the resulting perturbation can send a generation down a different path to a different final answer. This answer flipping is well documented but nearly invisible in aggregate accuracy, and the standard remedy, batch-invariant inference, must be applied to every query and slows all of them down. We introduce single-run flip detection, the task of identifying from one inference run the answers that would change if the query were run again. We measure each question's flip probability, the chance that two independent executions disagree. Likely causes of flipping, such as question ambiguity, question difficulty and low model confidence, each explain it only partly. We therefore compare single-run predictors that draw on the prompt, the reasoning trace and the model's hidden states. A simple probe on the final hidden state predicts flip probability best on average across four models and six benchmarks with discrete final answers, suggesting that a single run carries useful signal about which answers will change. Detection makes inference cheaper and more accurate, and evaluation more reliable. Among the 10% of questions the probe scores highest, flips are 3.5 times as frequent as in the full benchmark. On MMLU, re-running only the highest-scored questions with batch-invariant kernels halves the mean flip probability at 17% added latency, and giving them a 20% self-consistency budget recovers 47% of the oracle accuracy gain.",
+      "reason": "近 30 天；关键词：cs.CL, batching, inference。Repeated greedy inference with a large language model need not return the same answer. Dynamic batching changes the order of non-a...",
       "area": "LLM 推理优化",
       "tags": [
         "cs.CL",
-        "kv-cache"
+        "batching",
+        "inference",
+        "latency",
+        "llm",
+        "slo"
       ],
-      "signal": 83,
+      "signal": 99,
       "source": "arXiv",
-      "publishedAt": "2026-12-24T14:30:06Z",
-      "url": "https://arxiv.org/abs/2612.41054",
-      "pdfUrl": "https://arxiv.org/pdf/2612.41054v1"
-    },
-    {
-      "id": "arxiv-2612.39352",
-      "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
-      "authors": [
-        "Aravind S",
-        "Harsh Kasyap"
-      ],
-      "summary": "Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent's actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determines its catch rate in four of our five seeds, and code-mixing has no consistent effect, so a multilingual defense rests on its normalizer. Of three mitigations (also checking the original, serving the checked text, or a translation engine that ignores instructions), checking both texts recovers most lost detections, not all. We release the corpus, harness, and procedure.",
-      "reason": "近 30 天；关键词：cs.CR, serving。Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instru...",
-      "area": "LLM 推理优化",
-      "tags": [
-        "cs.CR",
-        "serving"
-      ],
-      "signal": 82,
-      "source": "arXiv",
-      "publishedAt": "2026-12-23T15:31:48Z",
-      "url": "https://arxiv.org/abs/2612.39352",
-      "pdfUrl": "https://arxiv.org/pdf/2612.39352v1"
+      "publishedAt": "2026-12-25T06:16:37Z",
+      "url": "https://arxiv.org/abs/2612.41823",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41823v1"
     }
   ]
 }
