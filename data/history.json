@@ -1,7 +1,281 @@
 {
-  "generatedAt": "2026-12-29T12:03:27.279908+08:00",
+  "generatedAt": "2026-12-30T10:19:00.713625+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2026-12-30",
+      "generatedAt": "2026-12-30T10:19:00.713625+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.45601",
+          "title": "Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources",
+          "authors": [
+            "Helya Hosseini",
+            "Sanjali Yadav",
+            "Bahar Asgari"
+          ],
+          "summary": "Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging. Mixture-of-Experts (MoE) execution strategies distribute computation and memory differently across GPUs and CPUs, enabling flexible resource allocation and GPU sharing while expanding the deployment design space. Cetus characterizes execution strategies across ten MoE models and one dense model. Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. Across 580 deployment scenarios, Cetus compares conventional placement approaches and LLM-based agents under five levels of system knowledge, ranging from hardware and model specifications to comprehensive empirical measurements. GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios. With hardware and model specifications alone, agents identify deployments within 5\\% of the reference power optimum in 50--63\\% of the 494 power-minimizing scenarios, compared with 39\\% for both the best heuristic and exact search under estimated costs. Selectively profiling four configurations increases the near-optimal rate to 70\\% at a median cost of 1.7 GPU-hours, matching or exceeding the performance of all agents without candidate-specific measurements.",
+          "reason": "近 30 天；关键词：cs.AI, efficient, energy。Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utili...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AI",
+            "efficient",
+            "energy",
+            "latency",
+            "llm",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-28T22:04:19Z",
+          "url": "https://arxiv.org/abs/2612.45601",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45601v1"
+        },
+        {
+          "id": "arxiv-2612.45583",
+          "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+          "authors": [
+            "Cunyang Wei",
+            "Prajwal Singhania",
+            "Abhinav Bhatele",
+            "Yafan Huang"
+          ],
+          "summary": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheSplice, an efficient self-speculative inference system that tackles these challenges. We introduce an efficient KV representation that keeps a low-bit KV cache in GPU memory for drafting and offloads the residual bits to host memory. To preserve the accuracy with little data movement, we propose mixed-precision verification, which splices the residual bits back for only the important entries and uses the low-bit KV cache for the rest of the context. We further develop efficient attention kernels that compute directly on the low-bit KV cache, and adapt the configuration to the model, hardware, and workload. We evaluate CacheSplice on A100 systems, where it reduces the KV cache in GPU memory by up to 5.5x and improves the decoding throughput by up to 3.3x over vLLM, while matching the accuracy of full-precision inference.",
+          "reason": "近 30 天；关键词：cs.DC, efficient, inference。Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, an...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "efficient",
+            "inference",
+            "kv-cache",
+            "llm",
+            "speculative",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-28T21:32:48Z",
+          "url": "https://arxiv.org/abs/2612.45583",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45583v1"
+        },
+        {
+          "id": "arxiv-2612.45573",
+          "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+          "authors": [
+            "Hyunjin Yi",
+            "Oteo Mamo",
+            "Olga Kogiou",
+            "Guang Wang",
+            "Weikuan Yu"
+          ],
+          "summary": "KV-cache memory is a major bottleneck for long-context LLM inference. Most existing KV-cache compression methods assign a fixed cache budget to all requests, resulting in either overallocation, which wastes KV cache, or underallocation, which can cause degradation in the task performance score, a.k.a. the task score. We present BRACE-KV, a framework that selects a cache budget for each request while controlling the probability of KV-cache underallocation. Because the task score does not always increase with a higher cache budget, BRACE-KV defines the stable budget requirement as the smallest cache budget from which all higher tested budgets remain within a predefined performance tolerance of the FullKV score (the task score obtained using the complete KV cache without compression). We prove that KV-cache underallocation is characterized by a single critical score per request, enabling calibration of the decision threshold on held-out data with a high-probability guarantee over the calibration sample that the future underallocation risk does not exceed a user-specified target. Across four 8B model-backend settings on LongBench, BRACE-KV with critical-score calibration uses the lowest mean selected budget of any calibrated policy, 38.86% of FullKV under the prescribed underallocation risk limit. A calibrated fixed policy subject to the same limit uses 2.32x as much budget. A dataset-identity routing diagnostic further indicates that the critical-score policy recovers 91.8% of the fixed-to-routing budget gap without using dataset identity at inference.",
+          "reason": "近 30 天；关键词：cs.CL, dataset, inference。KV-cache memory is a major bottleneck for long-context LLM inference. Most existing KV-cache compression methods assign a fixed ca...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "dataset",
+            "inference",
+            "kv-cache",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-28T21:18:03Z",
+          "url": "https://arxiv.org/abs/2612.45573",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45573v1"
+        },
+        {
+          "id": "arxiv-2612.45300",
+          "title": "FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines",
+          "authors": [
+            "Yifei Wu",
+            "Luping Wang",
+            "Jiyu Luo",
+            "Weigao Chen",
+            "Haoran Geng",
+            "Wenchao Wu",
+            "Rui Zhang",
+            "Yonghe Zhang"
+          ],
+          "summary": "Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weights and recapture CUDA graphs. Without a queueing model, coding agents waste GPU trials, while serial host work leaves GPUs underutilized; live patching risks stale graph replay, and replacing the engine breaks upstream compatibility. We present FastRSI, a removable closed-loop optimization system for unmodified production inference engines behind a five-method adapter without forks. First, its runtime replaces an engine generation (scheduler, memory pools, and captured graphs) rather than the worker process: native constructors over resident workers, communicators, and weights (R2) rebuild generations in 4.4-8.8 s on SGLang stress suites and 13.6-30.2 s on a 511 GB MoE, while incompatible edits use worker-group replacement (R3) with pre-CUDA staging and weight-vault reuse. Second, RevaFX, FastRSI's internal performance model, replays the engine's unmodified Python scheduler on a virtual clock, pairing FX capacity checks with candidate ranking without throughput vetoes. Third, fresh upstream processes certify promoted artifacts with zero FastRSI dependencies (R4). Evaluated with DeepSeek-V4.1-Flash on SGLang and SGLang-Diffusion across RTX PRO 5000, H20, and H800 clusters (plus SGLang/vLLM R2/R3 suites), FastRSI reaches 2.26x the trial rate of serial cold restarts in an 8-candidate replay and lifts certified online throughput by 11.7%-42.9% over cold-restart search across five standard-checkpoint ablations (+6.6% online and +47.7% obs/h on a 4 h, 511 GB MoE run). Promoted artifacts deliver 1.59-3.89x online LLM speedups (up to 5.30x Batch-128) and 1.46x faster Wan2.2 generation with exact RGB frames, beating external baselines by +20.8%-119.4% online in three matched groups and matching within +0.7% (-37.2% TPOT) in the fourth.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, inference。Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers relo...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "inference",
+            "llm",
+            "production",
+            "ranking",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-28T18:20:44Z",
+          "url": "https://arxiv.org/abs/2612.45300",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45300v1"
+        },
+        {
+          "id": "arxiv-2612.45276",
+          "title": "Extracting a Bit More from Microscaling Formats",
+          "authors": [
+            "Ian Colbert",
+            "Ryan Swann",
+            "Vage Egiazarian",
+            "Erik Schultheis",
+            "Alireza Khodamoradi",
+            "Nicholas J. Fraser",
+            "Dan Alistarh"
+          ],
+          "summary": "LLM serving can benefit from low-precision data formats that reduce memory requirements and accelerate computation, but reducing precision can degrade model quality. To maintain model quality while capturing these benefits, we introduce MXpand(4,6), a weight format that expands the choice of codewords while preserving compact storage and native low-precision execution. The design capitalizes on two opportunities: the AMD Instinct$^{\\mathrm{TM}}$ MI355X GPU offers the same peak throughput for MXFP4 and MXFP6 arithmetic, and LLM weight groups use only part of the E8M0 scale range. MXpand uses an available scale bit to select between 4-bit codebooks drawn from the FP6 lattice, preserving the 4.25 bits-per-value (BPV) of MXFP4. The 4-bit indices are unpacked into FP6 operands and executed using native MXFP6 arithmetic. We construct codebooks through lattice-constrained search and evaluate groupwise codebook and scale selection with offline quantization methods, including GPTQ. We explore two unpacking strategies: tile-local expansion unpacks weight tiles as they are consumed, and decode-once expansion unpacks 4-bit codewords into MXFP6 operands once for reuse across the matrix multiplication. In serving experiments on MI355X GPUs, MXpand enables single-GPU execution of Llama 3.1 405B and delivers 1.74x the output throughput per GPU of an existing optimized two-GPU FP8 reference at concurrency one. Microbenchmarks that include weight decoding achieve 1.05-1.41x speedup over MXFP8 in prefill and 1.29-1.96x in decode across the evaluated Llama 3.1 405B projection shapes. Finally, across six Llama3 and Qwen3 models quantized with GPTQ, MXpand raises mean BF16 accuracy recovery from 97.6% to 98.2% relative to MXFP4 weights at the same weight footprint and FP6 activation precision. These results establish a practical trade-off between model quality, model residency, and serving efficiency.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, llm。LLM serving can benefit from low-precision data formats that reduce memory requirements and accelerate computation, but reducing p...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.LG",
+            "llm",
+            "prefill",
+            "quantization",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-28T18:04:44Z",
+          "url": "https://arxiv.org/abs/2612.45276",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45276v1"
+        },
+        {
+          "id": "arxiv-2612.45263",
+          "title": "SinhalaLM: A Compute-Efficient Language Model Trained from Scratch for Sinhala",
+          "authors": [
+            "Chamara Vishwajith",
+            "Kalupahana Liyanage Kushan Sudheera",
+            "Dineth Jayakody"
+          ],
+          "summary": "Mainstream multilingual Large Language Models (LLMs) still offer limited support for low-resource languages such as Sinhala. We present SinhalaLM, a 32.85M-parameter decoder-only language model trained from scratch on a Sinhala corpus using a compute-aware sizing heuristic. We compare it, under a matched protocol, with SinLlama, a continually pretrained Llama-3-8B adaptation for Sinhala, on the three text-classification benchmarks of the original SinLlama study (sentiment, news category, writing style) and on a Sinhala question-answering (QA) task for which we additionally fine-tune SinLlama. Zero-shot results for Gemma-2-2B-Instruct and GPT-4o-mini situate SinhalaLM relative to widely used off-the-shelf models. Under our protocol, fine-tuned SinhalaLM outperforms the evaluated baselines on all three classification benchmarks; compared with fine-tuned SinLlama, its unweighted mean accuracy and macro-F1 across tasks are higher by 24.27 and 30.19 percentage points, with leads outside the 95% confidence intervals on every task. On QA, SinhalaLM achieves higher mean semantic similarity and ROUGE-L than all baselines while responding about 17 times faster than fine-tuned SinLlama on our hardware. Because the systems differ in size, adaptation method and training data, the results compare practical deployment options rather than isolating any single design choice. These results demonstrate the feasibility of compact, from-scratch Sinhala models.",
+          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.CL, efficient。Mainstream multilingual Large Language Models (LLMs) still offer limited support for low-resource languages such as Sinhala. We pr...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "cs.CL",
+            "efficient",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "Meta/arXiv",
+          "publishedAt": "2026-12-28T17:58:45Z",
+          "url": "https://arxiv.org/abs/2612.45263",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45263v1"
+        },
+        {
+          "id": "arxiv-2612.45137",
+          "title": "Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving",
+          "authors": [
+            "Reza Sajjadinasab",
+            "Xiteng Yao",
+            "Martin Herbordt"
+          ],
+          "summary": "Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms. A client handles each user request by sending several calls to an LLM. Together, these calls form a multi-agent task. A planner call divides the work among parallel worker calls, and a final call combines their outputs. The serving engine, vLLM, stores each call's attention keys and values in GPU memory. These form the key-value (KV) cache. When the KV cache runs out, vLLM preempts a running call and frees its KV cache. vLLM must later recompute the discarded cache, which delays final calls. To address this, prior work modifies the serving engine to reorder calls by priority, but this does not reduce the memory that tasks in flight need. Other work bounds how many agents run at once (admission). However, we found no study comparing per-call priority and admission on multi-agent tasks, whose final call must wait for all worker calls. Our key insight is that where a task waits matters under KV-cache pressure. A task in flight holds KV cache and needs even more for its final call, while one waiting at the client holds none. In this paper, we compare four knobs on unmodified vLLM, including both remedies. We also introduce Cardea, which caps the number of tasks in flight based on the KV cache size and each task's KV footprint, the cache space the task needs. Under bursty arrivals with 2 GiB of KV cache, we compare Cardea with first-come, first-served (FCFS) scheduling. Cardea raises the share of tasks meeting all latency targets by an average of 20.5 percentage points across eight workload seeds. Cardea cuts vLLM's preemptions by 97%, so a task in flight spends up to 39% less time inside vLLM. We will release the code for Cardea and our load generator.",
+          "reason": "近 30 天；关键词：cs.DC, kv-cache, latency。Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms. A c...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "kv-cache",
+            "latency",
+            "llm",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-28T16:50:47Z",
+          "url": "https://arxiv.org/abs/2612.45137",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45137v1"
+        },
+        {
+          "id": "arxiv-2612.45125",
+          "title": "SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning",
+          "authors": [
+            "Shuxiao Xie",
+            "Shuyang Xie",
+            "Dezhi Ran",
+            "Wei Yang",
+            "Tao Xie"
+          ],
+          "summary": "Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse. Under concurrent long reasoning, batching amortizes decoding but not repeated prefill, which often dominates GPU time. Position-independent caching (PIC) reuses each document's key--value (KV) cache anywhere, recomputing selected tokens to repair cross-document attention. Yet tested PIC servers target short-output latency and can stall concurrent decoding for over a second. We present SpliceServe, a PIC serving system that turns saved prefill into higher throughput while keeping decoding responsive. Rather than splitting repairs into token chunks that re-read weights, it slices them into layer groups interleaved with decode steps. Single-GPU replicas share host-memory KV caches so each document is precomputed once per node. From one model--GPU timing profile, its controller weighs repair cost against prefill savings to choose PIC or prefix caching and adapts recomputation to live load. With precomputed caches across five reasoning models (8B--235B) on NVIDIA H20 GPUs, SpliceServe delivers 1.60--3.00$\\times$ the throughput of SGLang's host-memory prefix cache on dense models and 1.19--1.43$\\times$ on mixture-of-experts models. Across 17 model--workload settings, the 90th percentile of each request's longest decode pause remains 0.109--0.223 s, while an existing training-free rule keeps answer quality comparable to full prefill. On three-paper QA, shrinking SGLang's warm-cache prefill chunks toward comparable pauses widens the five-model throughput lead from 1.29--2.58$\\times$ to 1.33--2.83$\\times$.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, batching。Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse. Unde...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "batching",
+            "kv-cache",
+            "latency",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-28T16:39:53Z",
+          "url": "https://arxiv.org/abs/2612.45125",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45125v1"
+        },
+        {
+          "id": "arxiv-2612.45079",
+          "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+          "authors": [
+            "Xiaolin Lin",
+            "Jingcun Wang",
+            "Kai-Chiang Wu",
+            "Bing Li",
+            "Grace Li Zhang"
+          ],
+          "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.",
+          "reason": "近 30 天；公司信号：Microsoft；关键词：microsoft, cs.CL, kv-cache。In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inpu...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "microsoft",
+            "cs.CL",
+            "kv-cache",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "Microsoft/arXiv",
+          "publishedAt": "2026-12-28T16:05:45Z",
+          "url": "https://arxiv.org/abs/2612.45079",
+          "pdfUrl": "https://arxiv.org/pdf/2612.45079v1"
+        },
+        {
+          "id": "arxiv-2612.44947",
+          "title": "TreeStack: Bounded-State Tree Verification for Language Models with Recurrent Layers",
+          "authors": [
+            "Ziyu Fei",
+            "Zhan Su",
+            "Houhong Liang",
+            "Mingxiao Ma",
+            "Huayi Jin",
+            "Zhaokai Luo"
+          ],
+          "summary": "Tree-structured speculative decoding can improve token acceptance over linear chains by verifying branching continuations in one pass; however, in language models with recurrent layers, in-place state updates overwrite parent states needed by sibling branches, forcing snapshot-based verifiers to clone large per-node states across layers and starve KV and prefix caches. We present TreeStack, an exact recurrent tree verifier that eliminates per-node state snapshots and supports deterministic cross-request budgeting. For single-pass verification under the single-working-state model, scheduling maximum-demand branches last (Ershov-Last) achieves the tight logarithmic minimum of live auxiliary state slots; TreeStack shares this stack across all recurrent layers and pairs it with snapshot-free short convolution and fused cross-layer state commit. Under a shared batch budget, Target-Only verification makes expected token gains additive across nodes, and LexTopK selects ancestor-closed subtrees deterministically in one GPU block without host synchronization. Implemented in SGLang across four hybrid models spanning Gated DeltaNet, Kimi Delta Attention, and Mamba-2 on code, math, and long-context tasks, TreeStack cuts per-request recurrent verification memory by $28\\times$-$70\\times$, expands KV and prefix-cache capacity, consistently outperforms width-matched per-node snapshot verification across single-turn (up to $2.44\\times$) and multi-turn serving (up to $2.92\\times$ throughput), lifts sustained equal-budget throughput by up to $13.0\\%$ over uniform allocation via LexTopK, and accelerates single-request autoregressive decoding up to $6.30\\times$.",
+          "reason": "近 30 天；关键词：cs.LG, serving, slo。Tree-structured speculative decoding can improve token acceptance over linear chains by verifying branching continuations in one p...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "serving",
+            "slo",
+            "speculative",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-28T14:46:54Z",
+          "url": "https://arxiv.org/abs/2612.44947",
+          "pdfUrl": "https://arxiv.org/pdf/2612.44947v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "generatedAt": "2026-12-29T12:03:27.279908+08:00",
@@ -22694,271 +22968,6 @@
           "publishedAt": "2026-09-04T05:38:31Z",
           "url": "https://arxiv.org/abs/2609.04755",
           "pdfUrl": "https://arxiv.org/pdf/2609.04755v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-09-08",
-      "generatedAt": "2026-09-08T07:50:32.358839+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2609.05274",
-          "title": "How to Speculate about Uncertainty in Agentic Coding? A Draft-Model Gate Method",
-          "authors": [
-            "Konstantin Grotov",
-            "Valentin Malykh"
-          ],
-          "summary": "LLM agents deployed for software engineering fail expensively: they act confidently wrong, and bad actions are recognized only after costly execution and retry. We present Speculative Uncertainty (SU), a method that recovers a predictive failure signal for a black-box agent from its output tokens alone, with no access to logits, weights, activations, or repeated sampling. Inverting speculative decoding, a small open-weight draft model scores the agent's already-generated trajectory in a single forward pass. From these speculative cross-likelihoods we extract phase-aware features by separating the reasoning and action spans, and calibrate them against a verifiable objective. SU produces a failure-likelihood score that any downstream policy, such as routing, human intervention, or extra test-time compute, can consume directly. To show the signal is actionable, we instantiate one such policy, a pre-execution veto gate, on software engineering agents Qwen3-Coder-480B and closed-source Claude 3.5 Sonnet, cutting execution error rate by 6-8 percentage points and token cost by 14-19% in deployment, transferring to out-of-distribution benchmarks without retraining, and generalizing across agent models.",
-          "reason": "近 30 天；公司信号：Anthropic；关键词：anthropic, cs.LG, deployed。LLM agents deployed for software engineering fail expensively: they act confidently wrong, and bad actions are recognized only aft...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "anthropic",
-            "cs.LG",
-            "deployed",
-            "llm",
-            "speculative"
-          ],
-          "signal": 99,
-          "source": "Anthropic/arXiv",
-          "publishedAt": "2026-09-04T15:30:22Z",
-          "url": "https://arxiv.org/abs/2609.05274",
-          "pdfUrl": "https://arxiv.org/pdf/2609.05274v1"
-        },
-        {
-          "id": "arxiv-2609.05235",
-          "title": "PRICE: A Systematic Study of LLM Adaptation Choices for Bitcoin Price Forecasting",
-          "authors": [
-            "Maryam Fakhari",
-            "Mehran Safayani"
-          ],
-          "summary": "Cryptocurrency markets exhibit extreme volatility and non-stationary dynamics that challenge conventional forecasting methods. Although Large Language Models (LLMs) have shown promise for time series forecasting, the combined effects of adaptation choices remain largely unexplored in financial settings. This study introduces PRICE, a structured approach for adapting LLMs to short-term Bitcoin price forecasting. Built on a 4-bit quantized LLaMA-3 8B model, PRICE investigates how fine-tuning, numerical representation, prompting, inference, and decoding jointly influence forecasting performance. PRICE integrates Parameter-efficient fine-tuning with Low-Rank Adaptation (LoRA), Recursive multi-step inference, Integer-rounded numerical representation, Context-Task-Format (CTF) prompting, and Exact zero-temperature decoding. Ablation studies show that each component contributes to forecasting accuracy and reliability. LoRA enables efficient training on limited hardware, recursive inference improves accuracy, integer-rounded values reduce errors, CTF prompting outperforms Chain-of-Thought, Implicit Chain-of-Thought (iCoT), and few-shot prompting, and zero-temperature decoding improves stability during recursive forecasting. Comparative evaluation against eight transformer-based and time-series foundation models shows that PRICE achieves the lowest forecasting errors on both validation and test sets while maintaining robust performance across evaluation periods. Despite being based on a model primarily pretrained on text rather than time-series data, PRICE achieves competitive or superior performance relative to specialized foundation models. These findings demonstrate that adaptation choices critically determine the accuracy and robustness of LLMs for numerical time-series forecasting.",
-          "reason": "近 30 天；公司信号：Meta；关键词：meta, cs.LG, efficient。Cryptocurrency markets exhibit extreme volatility and non-stationary dynamics that challenge conventional forecasting methods. Alt...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "meta",
-            "cs.LG",
-            "efficient",
-            "inference",
-            "llm",
-            "lora"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-09-04T15:01:38Z",
-          "url": "https://arxiv.org/abs/2609.05235",
-          "pdfUrl": "https://arxiv.org/pdf/2609.05235v1"
-        },
-        {
-          "id": "arxiv-2609.05063",
-          "title": "Beyond Co-purchase Relation: Evolution of Complementary Recommendations at Allegro",
-          "authors": [
-            "Aleksandra Osowska-Kurczab",
-            "Klaudia Nazarko",
-            "Eliška Kosturová",
-            "Lidia Wojciechowska",
-            "Michał Bień"
-          ],
-          "summary": "When a customer adds a professional camera to their cart, should the system suggest a matching lens, a generic tripod, or another camera body? Complementary Product Recommendation is vital for comprehensive basket building, yet standard models often fail to distinguish between items that are merely bought together and those that truly work together. In this paper, we present AlleCompanion: a production-scale retrieval framework deployed at Allegro.com that transforms noisy behavioural signals into precise semantic compatibility. We mitigate the intrinsic noise in large-scale co-purchase traffic by combining data-level filtering heuristics with a category-constrained Two Tower architecture. Within this framework, the Category Adapter guides the model in the embedding space, constraining candidates within logically complementary boundaries. Since modelling authentic user behaviour at scale is inherently difficult, we introduce ComCat, a multi-source Complementary Categories Mapping. ComCat acts as a translational layer that distils meaningful patterns from noisy traffic into a maintainable and controllable solution, integrating expert rules, human-in-the-loop feedback, LLM-based reasoning, and statistical mining. Our experimental results demonstrate that combining explicit category-level constraints with neural architectures effectively filters out co-purchase noise to surface recommendations that satisfy real-world user needs. Serving over 20 million active users monthly, the framework delivers significant uplifts in attributed GMV for organic discovery and drives substantial revenue growth in sponsored placements.",
-          "reason": "近 30 天；关键词：cs.IR, deployed, llm。When a customer adds a professional camera to their cart, should the system suggest a matching lens, a generic tripod, or another...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "deployed",
-            "llm",
-            "production",
-            "recommendation",
-            "retrieval",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T12:25:56Z",
-          "url": "https://arxiv.org/abs/2609.05063",
-          "pdfUrl": "https://arxiv.org/pdf/2609.05063v1"
-        },
-        {
-          "id": "arxiv-2609.04971",
-          "title": "BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference",
-          "authors": [
-            "Janghyeon Kim",
-            "Minsoo Kim",
-            "Kyuhong Shim",
-            "Jungwook Choi"
-          ],
-          "summary": "Large Reasoning Models (LRMs) achieve superior problem-solving through extended Chain-of-Thought (CoT) generation, but the resulting key-value (KV) cache grows linearly with sequence length and creates severe memory bottlenecks, often exceeding GPU capacity for long reasoning traces. Existing KV cache compression methods rely on recent queries to estimate future token importance, implicitly assuming these serve as reliable proxies for future attention patterns. We demonstrate that this assumption fails in long-horizon reasoning: certain decoding steps generate Thought Revisiting Tokens (TRT) that re-attend to distant previous context, such as task-solving plans formulated early in the trace. Through systematic analysis, we discover that queries corresponding to the TRT cluster into a small number of similarity groups in the embedding space. Based on this insight, we propose BeaconKV, a training-free KV cache compression method that maintains beacon queries, compact representatives for each global query cluster, to anticipate which KV pairs will be revisited without storing the entire query history. Across four open-source LRMs and diverse reasoning benchmarks, BeaconKV generally outperforms existing compression methods, achieving up to $5.8\\times$ memory reduction while nearly preserving full cache accuracy and improving throughput by over $4.3\\times$.",
-          "reason": "近 30 天；关键词：cs.LG, efficient, inference。Large Reasoning Models (LRMs) achieve superior problem-solving through extended Chain-of-Thought (CoT) generation, but the resulti...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "efficient",
-            "inference",
-            "kv-cache",
-            "serving",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T10:23:16Z",
-          "url": "https://arxiv.org/abs/2609.04971",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04971v1"
-        },
-        {
-          "id": "arxiv-2609.04895",
-          "title": "Cache-Aware Joint Router Adaptation for Memory-Efficient MoE Inference",
-          "authors": [
-            "Zhenhe Wu",
-            "Yaping Jin",
-            "Qinghua Xing",
-            "Hang Zhou",
-            "Wei He",
-            "Xianjie Wu",
-            "Xianfu Cheng",
-            "Jian Yang",
-            "Hanting Chen"
-          ],
-          "summary": "Mixture-of-Experts (MoE) models activate only a small subset of experts per token, but the full expert set often exceeds GPU memory, causing repeated weight transfers during decoding. We formulate expert-cache management as a model-side algorithmic problem and propose a cache-aware post-training framework that jointly adapts the MoE backbone and lightweight auxiliary cache routers while preserving the native Top-K expert-selection rule at inference. Its update-only mode, Temporal Router, predicts same-layer reuse and retains experts for future tokens without proactive loading. The full Spatio-Temporal Router adds a Spatio Router that uses the causal predecessor's hidden state to refine the temporal cache before target-layer access. We evaluate both modes on Qwen3 and GPT-OSS across GSM8K, MATH, and CommonsenseQA. Temporal Router consistently improves cache hit rate and reduces expert-weight traffic over matched LM-only baselines. On Qwen3, Spatio-Temporal Router achieves the best load-adjusted efficiency across three tasks, improving adjusted hit rate by 1.15--18.03 points and reducing traffic by 4.6--53.3% relative to the strongest evaluated prefetching baseline; results on GPT-OSS are competitive but task-dependent. An auxiliary-only ablation preserves baseline accuracy but yields modest cache gains, whereas joint post-training produces larger improvements. Sensitivity analyses show that cache capacity controls transfer demand, while the refinement budget governs the trade-off between pre-access coverage and proactive traffic.",
-          "reason": "近 30 天；关键词：cs.CL, efficient, inference。Mixture-of-Experts (MoE) models activate only a small subset of experts per token, but the full expert set often exceeds GPU memor...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "efficient",
-            "inference",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T08:52:36Z",
-          "url": "https://arxiv.org/abs/2609.04895",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04895v1"
-        },
-        {
-          "id": "arxiv-2609.04774",
-          "title": "Adaptive Context Parallelism for Production LLM Serving",
-          "authors": [
-            "Jiarui Guo",
-            "Rongle Wang",
-            "Peijun Huang",
-            "Zongwei Lv",
-            "Ziqing Wang",
-            "Kan Liu",
-            "Tao Lan",
-            "Lin Qu",
-            "Xiaolin Wang",
-            "Tong Yang"
-          ],
-          "summary": "As LLM context windows expand and input sequences grow longer, serving systems face increasing computational and memory demands. Context parallelism (CP), which partitions the input sequence across multiple ranks to parallelize the computation, has therefore become increasingly important for efficient LLM serving. However, existing CP-enabled systems either rely on static CP configurations or adjust the CP degree only for active requests or batches. In this paper, we present Vertumnus, an adaptive CP serving system designed for heterogeneous and evolving workloads. At the request level, Vertumnus routes requests among workers with different CP degrees using a placement cost that combines predicted queuing delay, cache-aware prefill time, and GPU-time cost. At the cluster level, Vertumnus adapts the worker composition through seconds-scale split and merge operations as workload demand changes. Vertumnus further introduces a global prefix-cache management policy that coordinates cache placement and replication among workers with the same or different CP degrees, preserving cache locality as request assignments and worker composition change. Experiments on a 64-GPU cluster with public and production workloads show that, under the highest evaluated loads, Vertumnus reduces mean TTFT by up to 28.1% and improves token-weighted SLO attainment by up to 13.3 percentage points over the strongest baseline.",
-          "reason": "近 30 天；关键词：cs.OS, efficient, llm。As LLM context windows expand and input sequences grow longer, serving systems face increasing computational and memory demands. C...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.OS",
-            "efficient",
-            "llm",
-            "prefill",
-            "production",
-            "serving",
-            "slo"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T06:10:15Z",
-          "url": "https://arxiv.org/abs/2609.04774",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04774v1"
-        },
-        {
-          "id": "arxiv-2609.04748",
-          "title": "Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving",
-          "authors": [
-            "Aditi Patodiya"
-          ],
-          "summary": "Prefix caching, in which a serving engine reuses the key and value tensors of a shared prompt prefix across requests, is enabled by default in the major open-source stacks and treated as a transparent optimization. We measure what it costs in reproducibility, and find that the cost rises sharply with weight quantization. Holding the model, decoding parameters, seed, and request order fixed, and issuing every request serially at batch size one, we ran an eighty-episode multi-turn agentic tool-use workload with caching enabled and disabled across two engines and four weight formats. Enabling the cache changed the agent's trajectory on 36.2 percent of episodes at 16-bit precision and on 75.0 percent at four-bit, a gradient that survives re-measurement under a controlled cache configuration. With caching disabled, repeated execution was bit-identical in every configuration, 0 of 800 episodes, which bounds other sources of nondeterminism at 0.5 percent. Repeated cache-enabled runs did diverge, and three experiments locate the cause: a single server-level prompt-cache setting moves run-to-run divergence by 37.5 percentage points, execution order acts only while that setting is active, and restoring cache state makes the cached and recompute paths each reproduce on 40 of 40 items while still differing from each other on 14. Cached serving is deterministic given cache state, and irreproducible in practice because that state is absent from the request and never reset by default. A single-turn bridge shows the divergence reaching task outcomes without shifting aggregate accuracy. We release the harness, logs, and analysis pipeline.",
-          "reason": "近 30 天；关键词：cs.SE, llm, quantization。Prefix caching, in which a serving engine reuses the key and value tensors of a shared prompt prefix across requests, is enabled b...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.SE",
-            "llm",
-            "quantization",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T05:27:34Z",
-          "url": "https://arxiv.org/abs/2609.04748",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04748v1"
-        },
-        {
-          "id": "arxiv-2609.04705",
-          "title": "Sustainable Edge Vision via Empirically Calibrated DVFS: Eliminating Thermal Throttling on Passively Cooled Hardware",
-          "authors": [
-            "Aayush Marasini",
-            "Zhaoxian Zhou"
-          ],
-          "summary": "Passive cooling eliminates the energy overhead and mechanical failure modes of fans, making it attractive for edge deployment, yet sustained Deep Neural Network (DNN) inference on passively cooled edge Systems-on-Chip (SoCs) is bottlenecked by thermal throttling. To address this, we propose an empirically calibrated, state-aware Dynamic Voltage and Frequency Scaling (DVFS) scheduler. Unlike heuristic-driven controllers, our methodology utilizes time-domain guards and absolute temperature bounds, with derivative triggers acting as safeguards against sharp thermal spikes. Evaluated on a passively cooled Raspberry Pi 5 running YOLOv8n, our scheduler eliminates all observed thermal throttling events during sustained 30-minute workloads. It outperforms a temperature-only reactive baseline by achieving a 6.8% higher frame rate (Cohen's d = 8.73) while consuming 1.9% less energy per frame. Furthermore, our optimized passive scheduling surpasses an actively cooled reference system in energy efficiency (Joules/frame), though active cooling remains superior for raw throughput. Through isolated ablations, we show that the dwell guard is necessary for run-to-run reproducibility. Finally, exploratory boundary probes indicate that the passive operating envelope closes at ambient temperatures ($\\ge 27^\\circ$C) where nonlinear leakage defeats DVFS-based control. These results indicate that, within the mapped envelope, correct scheduling can make mechanical cooling unnecessary for sustained edge inference on this platform.",
-          "reason": "近 30 天；关键词：cs.AR, energy, inference。Passive cooling eliminates the energy overhead and mechanical failure modes of fans, making it attractive for edge deployment, yet...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.AR",
-            "energy",
-            "inference",
-            "lora",
-            "throughput"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T04:24:05Z",
-          "url": "https://arxiv.org/abs/2609.04705",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04705v1"
-        },
-        {
-          "id": "arxiv-2609.04645",
-          "title": "Latent-Aligned Reasoning for Multimodal Recommendation",
-          "authors": [
-            "Jiarui Jin",
-            "Anyang Ji"
-          ],
-          "summary": "Multimodal Vision-Language Models (VLMs) have demonstrated remarkable capabilities in cross-modal understanding, yet a fundamental challenge persists when applying them to recommendation: as representations propagate through multi-step reasoning, both visual and textual signals progressively attenuate - a phenomenon we term cross-modal dilution. To address this, we propose LARK (Latent-Aligned Reasoning frameworK), a two-stage latent reasoning framework with complementary alignment mechanisms within a single VLM. In the first stage, learnable latent tokens are interleaved with multi-step chain-of-thought (CoT) reasoning and explicitly aligned with a frozen vision encoder, serving as visual checkpoints that preserve perceptual details throughout the reasoning chain. In the second stage, the latent representations are projected via a bridge MLP and trained with item-to-item contrastive learning; to prevent the reasoning semantics from fading, intermediate features are aligned with the CoT hidden states from the first stage, anchoring the final embeddings to the model's own reasoning output. Experiments on three public benchmarks and one industrial dataset show that LARK achieves state-of-the-art performance across multiple recommendation architectures, with controlled ablations confirming the distinct contribution of each component.",
-          "reason": "近 30 天；关键词：cs.IR, alignment, dataset。Multimodal Vision-Language Models (VLMs) have demonstrated remarkable capabilities in cross-modal understanding, yet a fundamental...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.IR",
-            "alignment",
-            "dataset",
-            "industrial",
-            "multimodal",
-            "recommendation",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T02:24:48Z",
-          "url": "https://arxiv.org/abs/2609.04645",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04645v1"
-        },
-        {
-          "id": "arxiv-2609.04526",
-          "title": "Scale-QLoRA: Code-Invariant Adapter Merging for Native 4-bit Microscaling LLMs",
-          "authors": [
-            "Tung-Ling Li",
-            "Jiale Huang",
-            "Lee-Chi Wang",
-            "Janaki Ram Gotei"
-          ],
-          "summary": "Merging a LoRA adapter into its base model is standard deployment practice: it removes the runtime adapter's per-forward overhead and leaves a single standalone checkpoint any serving stack can load. On a native 4-bit microscaling checkpoint (NVFP4, MXFP4) that step stops being free. The merged weights must be written back through a quantizer, which re-derives the checkpoint's discrete E2M1 code plane (roughly 90% of the artifact's bytes), so the deployed artifact becomes coupled to one quantization convention, and every later code-touching event in its lifecycle can move it. Done naively the step is worse than fragile: it deletes the adaptation, by up to 39 pp, because against an already-on-grid base the reconstruction optimum is that base. Scale-QLoRA instead adapts only the native per-block scale field, trains those scales on the deployment grid, and freezes every E2M1 code. Within a fixed native format, scale grid, block layout and code plane, merging is then a bit-exact identity and the merged artifact is code-invariant. Across four models and four tasks, Scale-QLoRA and merge-aware QAT-LoRA are both accuracy-lossless, so we claim no accuracy ordering between them; they differ structurally, in that QAT-LoRA re-derives the code plane through a quantizer while Scale-QLoRA preserves it exactly. That difference is what the lifecycle prices: nearest-rounding implementations disagree by about a point on the measured task, and more extreme rule mismatches can drive the weight-space artifact to ~0%, which we report as a sensitivity bound rather than a deployment frequency. Preserving the code plane also drops the weight-space straight-through estimator from training (3.9x per step on the dense 8B model) and enables exact rollback, code-plane deduplication, and a ~125x faster scale-only task swap.",
-          "reason": "近 30 天；关键词：cs.CL, deployed, llm。Merging a LoRA adapter into its base model is standard deployment practice: it removes the runtime adapter's per-forward overhead...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "deployed",
-            "llm",
-            "lora",
-            "quantization",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-03T22:29:37Z",
-          "url": "https://arxiv.org/abs/2609.04526",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04526v1"
         }
       ]
     }
