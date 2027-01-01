@@ -1,7 +1,283 @@
 {
-  "generatedAt": "2026-12-30T10:19:00.713625+08:00",
+  "generatedAt": "2027-01-01T10:18:20.020259+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2027-01-01",
+      "generatedAt": "2027-01-01T10:18:20.020259+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.49335",
+          "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+          "authors": [
+            "Agastya Seth",
+            "Yash Tomar",
+            "Sehej Jain"
+          ],
+          "summary": "Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. It also passed a student that solved only 21% of three request types it never saw in training, so gates for specialized agents must be stratified by request type.",
+          "reason": "近 30 天；公司信号：Apple；关键词：apple, cs.AI, latency。Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reas...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "apple",
+            "cs.AI",
+            "latency",
+            "llm",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "Apple/arXiv",
+          "publishedAt": "2026-12-30T20:43:02Z",
+          "url": "https://arxiv.org/abs/2612.49335",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49335v1"
+        },
+        {
+          "id": "arxiv-2612.49230",
+          "title": "TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings",
+          "authors": [
+            "Muhammad Mohsin Khadim",
+            "Salman Liaquat",
+            "Abeer Nasir Chaudhry"
+          ],
+          "summary": "Reducing the number of input tokens a large language model must process is necessary to control inference cost and latency. Leading selective compressors such as LLMLingua-2 rely on a supervised token classifier that costs hundreds of milliseconds and several gigabytes of resident memory at every compression call. We propose TokenDSP, a training-free alternative that treats the contextual-embedding trajectory of a small frozen encoder as a multi-channel discrete-time signal, and scores each word by a discrete-transform property of that signal. A short-time Fourier transform variant recovers locally important words. Linear predictive coding innovation and Gaussian-process conditional variance are evaluated as training-free alternatives. A small rule-based overlay protects digits, negations, and proper nouns. We evaluate end to end with gpt-4o-mini on 500 examples each from SQuAD, GSM8K, and HotpotQA, comparing all methods on a common kept-token axis rather than on each method's native ratio parameter. At matched 60 percent retention, TokenDSP is statistically indistinguishable from the supervised baseline on all three tasks, scoring 93.2 against 93.6 on SQuAD, 82.8 against 83.6 on GSM8K, and 64.0 against 65.2 on HotpotQA. It compresses roughly 15 times faster from an 87 MB encoder rather than a 2.1 GB classifier. At the tighter 40 percent budget it is 9.6 points more accurate on GSM8K and less accurate on the two factual tasks. Ablations across scorers, overlay states, and datasets, and a measurement of word-class selectivity, locate the source of this accuracy. At moderate retention, TokenDSP therefore matches supervised accuracy at a fraction of its compute cost.",
+          "reason": "近 30 天；关键词：cs.CL, dataset, inference。Reducing the number of input tokens a large language model must process is necessary to control inference cost and latency. Leadin...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "dataset",
+            "inference",
+            "latency",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-30T19:13:00Z",
+          "url": "https://arxiv.org/abs/2612.49230",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49230v1"
+        },
+        {
+          "id": "arxiv-2612.49216",
+          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+          "authors": [
+            "Shih-Hsuan Chiu",
+            "Ming-Syan Chen"
+          ],
+          "summary": "Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.5x compared with query-isolated loading. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference.",
+          "reason": "近 30 天；关键词：cs.AI, efficient, inference。Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on e...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AI",
+            "efficient",
+            "inference",
+            "latency",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-30T19:05:49Z",
+          "url": "https://arxiv.org/abs/2612.49216",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49216v1"
+        },
+        {
+          "id": "arxiv-2612.49014",
+          "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
+          "authors": [
+            "Juan Aparicio",
+            "Xavier Barber",
+            "Juanjo Milla"
+          ],
+          "summary": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component bases per layer and codes each token in the one that represents it with the least error. Keys are coded in coordinates compatible with the rotary position embedding (RoPE) and weighted by how much the queries use each direction. FaP then gives each coefficient between 0 and 8 bits, choosing the split that minimises the measured distortion within the bit budget (a Lagrangian rule), and charges every piece of metadata to that budget. We compare it with five published methods under the same prefill, calibration data and bit accounting. The recipe was frozen on four development models and run unchanged on five instruction-tuned models not used in development, one from a new family. At 3 bits, FaP keeps 73-83% of LongBench answers identical to the uncompressed model, against 58-76% for AATC, the strongest published transform coder. The gap is significant on every model after Holm correction, and also at 2.7 bits and under chunked prefill. FaP wins all 20 comparisons with four 3-3.5-bit baselines (KVTC, WUSH-KV, KIVI-style, Hadamard-int3). In official LongBench score we detect no difference from the uncompressed model, nor from FP8, which takes 2.7 times more memory, and FaP stays within 0.6 points of the original on RULER from 4k to 32k tokens. Real byte buffers decode bit-identically at 3.0 bits per element, with a resident cache of 0.19 of fp16. Ablations locate where 3-bit caches fail: metadata cost, attention sinks away from position 0, unseen vocabulary in the first layer, and value sinks.",
+          "reason": "近 30 天；关键词：stat.ML, efficient, inference。The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers....",
+          "area": "LLM 推理优化",
+          "tags": [
+            "stat.ML",
+            "efficient",
+            "inference",
+            "kv-cache",
+            "prefill"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-30T18:08:29Z",
+          "url": "https://arxiv.org/abs/2612.49014",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49014v1"
+        },
+        {
+          "id": "arxiv-2612.49167",
+          "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+          "authors": [
+            "Adarsh Dubey"
+          ],
+          "summary": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, SGLang, Hugging Face Transformers, FlashInfer, FlashAttention, TensorRT-LLM and llama.cpp) we identify 636 verified defects; an author-labelled sample puts the precision of this set at 98%, and our estimates suggest it is a lower bound. Only 9% of the defects live in attention kernels. Most are in key-value cache management (45%) and in the glue code that connects backends to the rest of the engine (27%). About two in five (39%) are silent, meaning the engine keeps running and produces plausible but wrong output, and silence is far from evenly spread. Window convention errors are silent 77% of the time and attention-sink errors 74%, compared with 20% for cache-management defects, which usually crash. A source-level audit of five stacks shows why the convention class exists at all: the same configuration value means W keys in one library and W-1 keys in another, so each engine converts it by hand. We use a differential test to confirm one such defect in SGLang, where the Triton backend attends one key fewer during decoding than during prefill. Two earlier fixes for it had been abandoned, because its effect falls below numerical noise for the large windows of today's popular models; we find evidence that it is measurable for gpt-oss and contribute a verified fix upstream.",
+          "reason": "近 30 天；公司信号：Meta, NVIDIA；关键词：meta, nvidia, cs.SE。Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "meta",
+            "nvidia",
+            "cs.SE",
+            "inference",
+            "llm",
+            "prefill",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "Meta/NVIDIA/arXiv",
+          "publishedAt": "2026-12-30T17:43:57Z",
+          "url": "https://arxiv.org/abs/2612.49167",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49167v1"
+        },
+        {
+          "id": "arxiv-2612.48955",
+          "title": "ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation",
+          "authors": [
+            "Minghe Li",
+            "Yang Sui",
+            "Xiao Jin",
+            "Yu Cheng",
+            "Bo Yuan"
+          ],
+          "summary": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context. This design, however, introduces two complementary inference bottlenecks: attention computation becomes concentrated at late, high-resolution scales, while reusable history creates a persistent KV cache. A natural solution is to sparsify attention and compress historical KV, but the two are typically optimized with different proxy objectives. We observe that once omitted attention is replaced by a cheap pooled correction, the relevant quantity is no longer raw attention importance or standalone tensor reconstruction error, but the output residual left unexplained by the approximate attention operator. Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation. We instantiate this principle with Output-Sensitive Routing (OSR), which allocates token-level attention using a proxy for post-correction residual risk, and Residual-Interaction Quantization (RIQ), which preserves pooled statistics and fits low-bit history representations to residual K-V interactions. On InfinityStar, OSR achieves up to $1.86\\times$ end-to-end acceleration at native 720p/5s, while an orthogonal FFN FP8 optimization increases the complete-system speedup to $2.01\\times$. At 480p/10s, OSR+RIQ achieves up to $1.50\\times$ speedup and $5.74\\times$ retained-history KV compression. Across both settings and tasks, these configurations largely preserve generation quality, with at most $0.31\\%$ relative degradation in VBench and VBench-I2V scores.",
+          "reason": "近 30 天；关键词：cs.CV, efficient, inference。Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across c...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CV",
+            "efficient",
+            "inference",
+            "kv-cache",
+            "quantization"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-30T17:42:32Z",
+          "url": "https://arxiv.org/abs/2612.48955",
+          "pdfUrl": "https://arxiv.org/pdf/2612.48955v1"
+        },
+        {
+          "id": "arxiv-2612.48839",
+          "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+          "authors": [
+            "Shankai Chen",
+            "Jun Ouyang",
+            "Zixiao Jin",
+            "Xin Dong",
+            "Siyu Zhu",
+            "Haisheng Fu",
+            "Jiachun Liao",
+            "Yang He",
+            "Jie Liang"
+          ],
+          "summary": "Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long reasoning chains, where load alone moves a 4B model's AIME score in vLLM between 38 and 47 of 60, but it costs speed: there vLLM's and SGLang's reproducible modes hold only if concurrency is capped to avoid preemption, and are then 8-10x slower than vLLM's fastest mode. Compressed KV caches, speculative decoding and dynamic scheduling would win the speed back, but together make outputs depend on the schedule: even with batch-invariant numerics, all 45 AIME chains that evict diverge when the tokens per step change. With reproducibility as the design constraint, InvariKV co-designs a 4-bit evicting cache, a multi-position kernel and scheduling for schedule invariance: the cache state depends only on committed tokens. We prove this makes speculation exact and give five sufficient rules, all needed in ablation; the three for the cache cost 3% of throughput. At a preset slot count, outputs are bit-identical across loads, step sizes and preemption in every test, on six models and up to 64k tokens. At 4B, InvariKV is 1.59-1.68x faster than our engine with an FP8 cache, which is also reproducible. On long chains under memory pressure, it even beats vLLM's fastest, non-reproducible mode by 1.08-1.32x. Seed-averaged accuracy stays within 1.1 points of a full cache.",
+          "reason": "近 30 天；关键词：cs.LG, inference, kv-cache。Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long rea...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "inference",
+            "kv-cache",
+            "llm",
+            "serving",
+            "slo",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-30T16:48:42Z",
+          "url": "https://arxiv.org/abs/2612.48839",
+          "pdfUrl": "https://arxiv.org/pdf/2612.48839v1"
+        },
+        {
+          "id": "arxiv-2612.48404",
+          "title": "From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency",
+          "authors": [
+            "Zida Liang",
+            "Shuhang Chen",
+            "Wencai Ye",
+            "Chaoyi Wang",
+            "Wenbin Luo",
+            "Wenjin Wu",
+            "Peng Jiang"
+          ],
+          "summary": "Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identifiers (SIDs) directly from user context. However, adapting them to production systems presents three challenges: acquiring domain knowledge and recommendation capabilities while preserving general-purpose abilities, effectively leveraging long textual user profiles under limited input budgets, and supporting high-throughput candidate generation. To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval. First, WideTuning expands pretrained feed-forward networks with trainable channels to provide additional adaptation capacity. Combined with multi-task continued pretraining and retrieval supervised fine-tuning, it supports SID grounding, domain knowledge acquisition, and personalized retrieval while aiming to limit degradation of pretrained capabilities. Second, we compress long global user profiles into a small set of soft tokens and introduce InterGate, a lightweight interaction-driven gating mechanism that dynamically weights each soft token through intermediate-layer residual fusion. Third, GRBeam enables efficient wide-beam SID generation for hybrid-attention LLMs by exploiting stateless suffix replay to reduce decoding-state memory overhead. An online A/B test on Kuaishou shows that KAD increases revenue by 2.23% in e-commerce advertising scenarios. KAD is now deployed across these scenarios on the Kuaishou App, serving over 400 million users daily. Project page: https://github.com/Greek-Guardian/KADllm.",
+          "reason": "近 30 天；公司信号：Kuaishou；推荐/排序/广告方向；关键词：kuaishou, cs.IR, advertising。Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identif...",
+          "area": "推荐算法",
+          "tags": [
+            "kuaishou",
+            "cs.IR",
+            "advertising",
+            "deployed",
+            "efficient",
+            "industrial",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "Kuaishou/arXiv",
+          "publishedAt": "2026-12-30T13:07:31Z",
+          "url": "https://arxiv.org/abs/2612.48404",
+          "pdfUrl": "https://arxiv.org/pdf/2612.48404v1"
+        },
+        {
+          "id": "arxiv-2612.48366",
+          "title": "CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation",
+          "authors": [
+            "Pinbo Wang",
+            "Zhijie Lai",
+            "Yimei Zhang",
+            "Ruiji Xu",
+            "Linan Zhu",
+            "Zhi Liu",
+            "Guojiang Shen",
+            "Xiangjie Kong",
+            "Xiao Han"
+          ],
+          "summary": "Long interaction histories are cheap to store and expensive to read. A user's record may hold thousands of entries, most of which bear on none of the next clicks, and every identifier in it is tied to the catalog that issued it. We study next-item prediction under a limited readout budget. The reader must read cheaply, keeping only B earlier entries in memory, and the rule it learns for reading them must carry over to a new catalog, where only the offline keys are rebuilt. No current recommender meets both demands, so gains from longer histories stay unattributable and retrieval does not survive a catalog change. We propose Content-Anchored Selective Memory Retrieval (CMR), a method for sequential recommendation that organizes the readout over a fixed budget as a controlled comparison and anchors the most selective readout on content keys that are frozen and built offline from interaction data. The controlled comparison makes the gain attributable to reading or to selection, the frozen keys make a catalog change cost only their rebuilding, and the content anchoring keeps the readout stable where learned identifier keys degenerate. On the Amazon Books and Yelp18 check-in datasets, CMR outperforms all baselines, and the code is available at https://github.com/wpb2007/CMR.",
+          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, dataset。Long interaction histories are cheap to store and expensive to read. A user's record may hold thousands of entries, most of which...",
+          "area": "推荐算法",
+          "tags": [
+            "amazon",
+            "cs.IR",
+            "dataset",
+            "recommendation",
+            "recommender",
+            "retrieval"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-12-30T12:35:27Z",
+          "url": "https://arxiv.org/abs/2612.48366",
+          "pdfUrl": "https://arxiv.org/pdf/2612.48366v1"
+        },
+        {
+          "id": "arxiv-2612.48268",
+          "title": "Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation",
+          "authors": [
+            "Siran Chen",
+            "Songming Zhang",
+            "Yunqi Mi",
+            "Yuxiao Luo",
+            "Beibei Kong",
+            "Lei Cheng",
+            "Chengxiang Zhuo",
+            "Zang Li"
+          ],
+          "summary": "The dominant generative recommenders rely on serial decoding. They either emit discrete semantic identifiers (SIDs) autoregressively or recover them via multi-step denoising. Discrete diffusion improves generation consistency under bidirectional context. Yet inference remains sequential, requiring repeated backbone evaluations and incurring growing computational costs as the number of denoising steps or beam width increases. To address this, we propose SwiftDiff, a one-pass diffusion framework that shifts the modeling of cross-position dependence from serial denoising depth to parallel width. At its core, Joint User-Conditioned Mixture Prediction (JUMP) models the joint SID distribution through a user-conditioned mixture of parallel branches sharing a single backbone evaluation. FlashJUMP enables efficient full-catalog scoring through fused GPU operators, while History-Aware Tilting (HAT) further refines the distribution toward preferences learned from historical behavior. On six Amazon benchmarks, SwiftDiff achieves superior accuracy at orders-of-magnitude lower latency. Moreover, JUMP generalizes well as a plug-and-play decoder, accelerating three diffusion backbones by 23-140$\\times$ without accuracy loss.",
+          "reason": "近 30 天；公司信号：Amazon；推荐/排序/广告方向；关键词：amazon, cs.IR, efficient。The dominant generative recommenders rely on serial decoding. They either emit discrete semantic identifiers (SIDs) autoregressive...",
+          "area": "推荐算法",
+          "tags": [
+            "amazon",
+            "cs.IR",
+            "efficient",
+            "generative-recommendation",
+            "inference",
+            "latency",
+            "recommendation"
+          ],
+          "signal": 99,
+          "source": "Amazon/arXiv",
+          "publishedAt": "2026-12-30T11:28:02Z",
+          "url": "https://arxiv.org/abs/2612.48268",
+          "pdfUrl": "https://arxiv.org/pdf/2612.48268v1"
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "generatedAt": "2026-12-30T10:19:00.713625+08:00",
@@ -22791,183 +23067,6 @@
           "publishedAt": "2026-09-07T18:47:57Z",
           "url": "https://arxiv.org/abs/2609.07883",
           "pdfUrl": "https://arxiv.org/pdf/2609.07883v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "generatedAt": "2026-09-09T07:44:32.844724+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2609.04434",
-          "title": "What Attention Recalls and Recurrence Controls in Hybrid Language Models",
-          "authors": [
-            "Kirill Afendulev",
-            "Alexey Dontsov",
-            "Elena Tutubalina",
-            "Anton Korznikov"
-          ],
-          "summary": "Hybrid language models combine attention with a fixed-size recurrent state, but the role of each channel remains unclear. We introduce two cache-level interventions. Split-prefill keeps only the KV cache or only the recurrent state from a prefilled context, then generates an answer. State-swap pairs the KV cache from one context with the recurrent state from another in a single forward pass. On Qwen3.5 and Falcon-H1, the two channels split sharply by function. Exact retrieval survives only through attention (64-98% of full accuracy) and collapses to zero through recurrence. Output language and persona reverse the pattern: both survive recurrence (70-80% and 3-5x) while KV-only drops to ~1% language accuracy. State-swap confirms this causally: the answer takes its value from the KV side and its language from the recurrent side. Recurrent-only generation also accepts words that were never in the context but share meaning or parts with seen items. Attention provides a lookup over what was said; the recurrent state shapes how the model says it next.",
-          "reason": "近 30 天；关键词：cs.CL, kv-cache, prefill。Hybrid language models combine attention with a fixed-size recurrent state, but the role of each channel remains unclear. We intro...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "kv-cache",
-            "prefill",
-            "retrieval"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-03T19:56:26Z",
-          "url": "https://arxiv.org/abs/2609.04434",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04434v1"
-        },
-        {
-          "id": "arxiv-2609.04344",
-          "title": "SharedSAE: One Feature Dictionary Across Language Models",
-          "authors": [
-            "Daniil Ognev",
-            "Célian Vasson",
-            "Lijie Hu",
-            "Kentaro Inui",
-            "Benjamin Heinzerling"
-          ],
-          "summary": "Sparse autoencoders (SAEs) are widely used to interpret language model activations, but SAE training and latent labelling are typically repeated for every model. Here, we show that a single shared SAE can replace a collection of dedicated per-model SAEs. Our method, SharedSAE, combines a shared dictionary with model-specific encoder-decoder pairs. Unlike the closest prior method, which discards activation magnitudes and requires all models at inference, SharedSAE instead normalizes only selection scores, preserving magnitudes, and uses model dropout for single-model inference. We train SharedSAE on four 1B-scale base language models spanning distinct families and tokenizers. Despite sharing its latents across models, SharedSAE retains 96.6% of dedicated SAEs' mean explained variance; its latent activations exhibit cross-model correlations 1.8 times as high as separate SAEs aligned post-hoc, and its latent descriptions transfer across models. After the dictionary is frozen, new models can be efficiently adapted to it, achieving near-dedicated-SAE reconstruction quality while reusing the shared latent descriptions.",
-          "reason": "近 30 天；关键词：cs.LG, efficient, inference。Sparse autoencoders (SAEs) are widely used to interpret language model activations, but SAE training and latent labelling are typi...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "efficient",
-            "inference",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-03T18:09:41Z",
-          "url": "https://arxiv.org/abs/2609.04344",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04344v1"
-        },
-        {
-          "id": "arxiv-2609.04852",
-          "title": "KVMem: Virtualizing Million-Token Agent Workspaces on a Consumer GPU",
-          "authors": [
-            "Di Chai",
-            "Leye Wang",
-            "Zeshen Su",
-            "Zhiguo Xia",
-            "Zhihang Yu"
-          ],
-          "summary": "Modern LLM agents operate in persistent workspaces whose accumulated history can exceed both GPU KV capacity and the model's native context window. Existing systems typically compact older context into summaries or retrieve it later as text, either losing fine-grained execution evidence or repeatedly prefilling content that the model has already processed. We present KVMem, a KV-context virtualization system that preserves overflowed workspace history as paged KV state across GPU memory, host memory, and NVMe. KVMem uses lightweight, model-native attention-space indexes to select relevant historical blocks and materializes a query-dependent execution view bounded by the model's native context window. Extensive evaluations on long-context agent benchmarks spanning histories up to one million tokens, including LongMemEval, MemoryAgentBench, and AgentLongBench, show that KVMem generally achieves higher task utility and greater inference efficiency than compaction-based approaches, the de facto standard for handling context overflow. In the DeepSWE long-context test with Qwen3.8-27B, KVMem improves task success from 43.8% with compaction-only context management to 48.4%. In our local-deployment evaluation, KVMem runs Qwen3.6/3.8-27B NVFP4 with MTP on an off-the-shelf laptop equipped with a 24\\,GB RTX 5090 Laptop GPU, virtualizing agent workspaces of up to 1M tokens-four times the model's native 256K-token context window. In a single-session setting, KVMem generates $\\sim$50 tokens/s, providing interactive responsiveness for local agent execution. More broadly, by decoupling addressable workspace size from the LLM's native context window, KVMem provides a practical path toward long-running agents whose workspaces can grow beyond that window.",
-          "reason": "近 30 天；关键词：cs.LG, inference, llm。Modern LLM agents operate in persistent workspaces whose accumulated history can exceed both GPU KV capacity and the model's nativ...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "inference",
-            "llm",
-            "prefill"
-          ],
-          "signal": 96,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T08:09:59Z",
-          "url": "https://arxiv.org/abs/2609.04852",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04852v1"
-        },
-        {
-          "id": "arxiv-2609.04582",
-          "title": "When Do Internal Probes Beat Reading the Answer? Miscalibrated Readouts and Behavior-Concealed Knowledge in Language Models",
-          "authors": [
-            "Gnaneswar Villuri",
-            "Hashmath Shaik",
-            "Alex Doboli"
-          ],
-          "summary": "A 0.6B language model, asked to verify 1,200 logical conclusions (half valid, half corrupted by a single semantic edit), answers YES every time. Judged by behavior it discriminates nothing; linear probes on its hidden states read the correct verdict at 0.96 AUC, transferring to unseen logical structures and separating foils built from exactly the words of the true conclusion (0.90). We ask where the verdict is lost, and find the dominant failure is a single scalar. The verdict survives to the model's own output logits (margin AUC 0.89) along a well-aligned readout direction; a saturated decision threshold, offset by +4.6 sigma, erases it. The diagnosis generalizes: across 90 semantic-label configurations of a five-model, three-family factorial, behavioral accuracy collapses onto a single function of threshold offset (Spearman -0.93) while margin ranking moves far less. Across a 13x scale range, internal knowledge saturates while free-form behavior is non-monotone: an 8B model underperforms its 4B sibling through an answer-channel failure rather than the threshold; forced-choice accuracy is monotone. The diagnosis is actionable: a one-parameter correction, never fit on evaluated structures, repairs behavior from 50% to 81% (0.6B); calibrated margin decoding recovers 94% at 8B; few-shot prompting works the same way, recentering the threshold (+4.6 sigma to 0.0 sigma) while preserving ranking. Comparing probe to margin separates three regimes: concealed, miscalibrated, and undetected. On a maze task built so foils carry no surface cues, the audit correctly reports the third. In the standard generation setting, answer-surface features and heuristic labels reproduce published probing results without any internal access.",
-          "reason": "近 30 天；关键词：cs.CL, ranking, serving。A 0.6B language model, asked to verify 1,200 logical conclusions (half valid, half corrupted by a single semantic edit), answers Y...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "ranking",
-            "serving"
-          ],
-          "signal": 93,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T00:26:45Z",
-          "url": "https://arxiv.org/abs/2609.04582",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04582v1"
-        },
-        {
-          "id": "arxiv-2401.09670",
-          "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
-          "authors": [
-            "Yinmin Zhong",
-            "Shengyu Liu",
-            "Junda Chen",
-            "Jiaming Hu",
-            "Yibo Zhu",
-            "Xuanzhe Liu",
-            "Xin Jin",
-            "Hao Zhang"
-          ],
-          "summary": "Separates prefill and decode onto different GPU groups and optimizes placement under latency SLOs, improving goodput for LLM serving workloads with different prompt and output lengths.",
-          "reason": "LLM 推理经典轮换：prefill/decode disaggregation 是 2024 以后推理系统很重要的工程方向。",
-          "area": "LLM 推理优化",
-          "tags": [
-            "classic",
-            "prefill-decode",
-            "serving",
-            "goodput",
-            "latency-slo"
-          ],
-          "signal": 92,
-          "source": "arXiv/OSDI",
-          "publishedAt": "2024-01-17T18:59:53Z",
-          "url": "https://arxiv.org/abs/2401.09670",
-          "pdfUrl": "https://arxiv.org/pdf/2401.09670"
-        },
-        {
-          "id": "arxiv-2609.04453",
-          "title": "When Load-Balancing Goes Too Far: Expert Pruning in Over-Dispersed Mixture-of-Experts Models",
-          "authors": [
-            "Berkcan Kapusuzoglu",
-            "Connor Pryor",
-            "Sangwoo Cho",
-            "Supriyo Chakraborty",
-            "Shi-Xiong Zhang",
-            "Sambit Sahu",
-            "Milind Naphade"
-          ],
-          "summary": "Expert pruning reduces the memory and serving cost of Mixture-of-Experts (MoE) models by removing low-importance experts identified by the router, assuming router probabilities provide a reliable importance signal. We observe that this assumption breaks down under over-dispersed routing, a regime associated with aggressive load-balancing during training, in which tokens are distributed nearly uniformly across experts and importance signals collapse. In this regime, perplexity does not predict downstream task accuracy: on gpt-oss-20B, the lowest-perplexity pruning configuration yields the worst mathematical reasoning, while the highest-perplexity configuration preserves it. This does not occur under standard routing (e.g., Mixtral-8x7B-Instruct), where perplexity and accuracy degrade together. Pruning under over-dispersed routing also exposes a capability trade-off in which no single scoring metric dominates: activation-aware scoring preserves mathematical reasoning but severely degrades knowledge-intensive science (an 18-point gap on GPQA), whereas frequency-based scoring exhibits the reverse. We propose Minimax Expert Score Allocation (MESA), a domain-aware method that iteratively boosts importance scores for experts serving whichever domain is currently worst-affected, minimizing worst-case domain degradation rather than average accuracy. At 25% expert pruning MESA achieves the smallest worst-case degradation across domains, outperforming activation-aware baselines on 7 of 11 benchmarks at a correspondingly reduced memory footprint, and it generalizes to gpt-oss-120B, Gemma-4-26B-A4B, and OLMoE-1B-7B. Our results indicate that over-dispersed routing is a qualitatively distinct pruning regime in which standard assumptions fail, and that recognizing it is a prerequisite for principled expert pruning of load-balanced MoE models.",
-          "reason": "近 30 天；关键词：cs.LG, serving。Expert pruning reduces the memory and serving cost of Mixture-of-Experts (MoE) models by removing low-importance experts identifie...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "serving"
-          ],
-          "signal": 82,
-          "source": "arXiv",
-          "publishedAt": "2026-09-03T20:21:20Z",
-          "url": "https://arxiv.org/abs/2609.04453",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04453v1"
-        },
-        {
-          "id": "arxiv-2609.04755",
-          "title": "Vectorizing Classical Tamil: Representation Learning for Verse-Commentary Pairs",
-          "authors": [
-            "Amrit Gopinath",
-            "Sangeetha Sivanesan"
-          ],
-          "summary": "We construct a corpus of 1,262 verse-commentary (urai) pairs from five Classical Tamil source sections, ranging from technical grammatical prose to modern paraphrase, and ask what information representation learning can recover. We train recurrent and Transformer encoders, a Siamese-style pair-matching network, an mBART-style encoder-decoder, and a decoder-only language model. Each analysis is interpreted against an appropriate control on the same data. TF-IDF provides a strong no-training lexical retrieval baseline, alongside representation analyses and generation controls for the learned models. A fixed string containing the 25 most frequent commentary words scores higher on generation overlap than the decoder-only model. Canonical correlation reaches 1.000 on Gaussian noise at these sample sizes, token-F1 spans only about 0.02-0.20 on this corpus, and the encoder-decoder continues to lower training loss for sixteen epochs after validation loss has begun to rise. One narrow result remains: the decoder-only model prefers authentic word order in 107 of 112 minimal-pair comparisons (95.5%), but does not reproduce held-out commentary content. We release the extraction and evaluation protocol; redistribution of the source commentaries remains subject to permission.",
-          "reason": "近 30 天；关键词：cs.CL, retrieval。We construct a corpus of 1,262 verse-commentary (urai) pairs from five Classical Tamil source sections, ranging from technical gra...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "retrieval"
-          ],
-          "signal": 77,
-          "source": "arXiv",
-          "publishedAt": "2026-09-04T05:38:31Z",
-          "url": "https://arxiv.org/abs/2609.04755",
-          "pdfUrl": "https://arxiv.org/pdf/2609.04755v1"
         }
       ]
     }
