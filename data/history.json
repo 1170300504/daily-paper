@@ -1,7 +1,297 @@
 {
-  "generatedAt": "2027-01-01T10:18:20.020259+08:00",
+  "generatedAt": "2027-01-02T10:18:57.355689+08:00",
   "source": "curated industry radar + arXiv API",
   "history": [
+    {
+      "date": "2027-01-02",
+      "generatedAt": "2027-01-02T10:18:57.355689+08:00",
+      "source": "curated industry radar + arXiv API",
+      "papers": [
+        {
+          "id": "arxiv-2612.51084",
+          "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
+          "authors": [
+            "Zhenyu Wang",
+            "Shahriar Nirjon"
+          ],
+          "summary": "On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a server, batch size offers a way to balance aggregate throughput and responsiveness for individual users. We analyze how computation and memory traffic shape large language model (LLM) inference on CPUs, GPUs, and heterogeneous systems. Our analysis establishes a handoff threshold below which switching processors between prefill and decoding reduces end-to-end latency. For a fixed output length and a handoff delay that grows linearly with prompt length, we identify the range of prompt lengths that favor switching. We further bound the additional latency due to output length prediction errors and characterize when the selected execution strategy remains optimal. To assess the sensitivity of these decisions to throughput uncertainty, we derive a worst-case handoff threshold under bounded variations. Applying this analysis to published measurements across 20 model--device configurations, we find that 19 have a positive handoff threshold under nominal conditions, with 16 retaining a positive threshold under hypothetical throughput variations of $\\pm 5\\%$. We connect these analytical insights to inference techniques including weight representation, compute kernels, memory management, speculative decoding, and scheduling. Comparisons within published studies illustrate the role of numerical precision in processor selection, the influence of kernel design on the benefits of key--value (KV) cache compression, and the ability of chunked prefill to balance first-token and inter-token latency.",
+          "reason": "近 30 天；关键词：cs.LG, efficient, inference。On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "efficient",
+            "inference",
+            "latency",
+            "llm",
+            "prefill",
+            "speculative"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T18:28:11Z",
+          "url": "https://arxiv.org/abs/2612.51084",
+          "pdfUrl": "https://arxiv.org/pdf/2612.51084v1"
+        },
+        {
+          "id": "arxiv-2612.50965",
+          "title": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+          "authors": [
+            "Johnson Umeike",
+            "Lindsey Song",
+            "Shubh Sharma",
+            "Bahar Asgari"
+          ],
+          "summary": "Attention-FFN disaggregation (AFD) serves mixture-of-experts (MoE) models by partitioning attention and feed-forward network (FFN) execution onto separate GPU pools. In every MoE layer, activations traverse the network to the FFN pool, and expert outputs return. Most prior activation-compression schemes either compress only the forward path or enforce a single static precision. Both approaches forfeit latency savings for two reasons: first, the forward and return directions exhibit asymmetric tolerance to quantization error; second, boundary payload sizes fluctuate by up to 32$\\times$ between decode-only steps and mixed steps. We present Tangra, an AFD serving system that dynamically selects boundary precision per direction and per serving step. Tangra comprises Riptide, a bidirectional boundary codec, and an online, step-bucketed rate controller. Riptide independently configures forward and return precisions, fuses attention-side encoding and decoding into existing residual-addition and RMSNorm kernels, and applies a Hadamard rotation whose inverse is folded into the FFN input weights once at load time, enabling per-step precision switching with no measurable overhead. During serving, the rate controller profiles latency per step bucket and selects precision pairs that minimize latency within a user-specified quality budget. Fixed-precision Riptide reduces median time per output token (TPOT) by up to 2.2$\\times$ and increases output-token throughput by up to 2.03$\\times$ relative to BF16, with no statistically significant degradation in end-to-end accuracy in most settings. Compared to DeepEP's forward-only FP8 codec, Riptide reduces median TPOT by up to 1.42$\\times$ at 8 bits and 1.76$\\times$ at 6 bits. On a production conversation trace with DS-MoE-16B, the rate controller stays within 4% of the latency of fixed 6-bit transfers while reducing calibrated quality cost by 7.8$\\times$.",
+          "reason": "近 30 天；关键词：cs.DC, latency, production。Attention-FFN disaggregation (AFD) serves mixture-of-experts (MoE) models by partitioning attention and feed-forward network (FFN)...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "latency",
+            "production",
+            "quantization",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T17:30:56Z",
+          "url": "https://arxiv.org/abs/2612.50965",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50965v1"
+        },
+        {
+          "id": "arxiv-2612.50850",
+          "title": "The Gauge of Low-Precision Fast Matrix Multiplication",
+          "authors": [
+            "Shuxiao Xie",
+            "Shuyang Xie",
+            "Dezhi Ran",
+            "Wei Yang",
+            "Tao Xie"
+          ],
+          "summary": "Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplications with seven. Each input row represents a token, so adding a large row to a small one in FP8 lets rounding corrupt the small row. Under a rounding-error model, we prove why this error grows with the size mismatch and why averaging squared error over the entire matrix hides it. To fix this error while keeping the multiplication savings, our method first normalizes each row before mixing and restores its scale afterward, removing the mismatch without changing the exact product. Second, because equivalent block-mixing formulas compute the same product with different rounding errors, we calibrate each layer's mixing coefficients offline to further reduce quantization error. Fusing row scaling and sharing input transforms across linear layers with the same input keeps runtime overhead negligible. Across eight 6B-14B models, our method cuts long-context FP8 KL divergence from BF16 outputs by about 35% in aggregate over baseline fast FP8, with similar reductions in emulated MXFP8 and NVFP4. On NVIDIA H20 GPUs, our FP8 deployment cuts prefill latency across all eight models by about 5% over fused standard FP8.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, efficient。Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplicati...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.LG",
+            "efficient",
+            "latency",
+            "llm",
+            "prefill",
+            "quantization"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-31T16:40:22Z",
+          "url": "https://arxiv.org/abs/2612.50850",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50850v1"
+        },
+        {
+          "id": "arxiv-2612.50393",
+          "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
+          "authors": [
+            "Yunjia Xi",
+            "Di Yin",
+            "Qiang Lin"
+          ],
+          "summary": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, directly sharing their recurrent states degrades quality. Full attention has a bilinear readout whose query and output projections can absorb cross-layer KV differences, whereas a linear-attention state is a lossy compression whose discarded information cannot be recovered at readout. We therefore introduce HyBridge, where full-attention layers share the KV cache and linear-attention layers independently rewrite their states. This allows prefill to exit early at the split point while cutting the KV cache in half. We implement this early-exit prefill engine in SGLang, achieving a 1.95x prefill speedup at 1M context and a 1.83x gain in online serving throughput. Across four model scales from 1B to 9B, HyBridge consistently achieves lower language modeling loss than iso-compute baselines, while matching or outperforming them on general and long-context benchmarks, and further scales to a 32B model with consistent loss and downstream gains.",
+          "reason": "近 30 天；关键词：cs.CL, kv-cache, llm。Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.CL",
+            "kv-cache",
+            "llm",
+            "prefill",
+            "serving",
+            "throughput"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T12:43:18Z",
+          "url": "https://arxiv.org/abs/2612.50393",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50393v1"
+        },
+        {
+          "id": "arxiv-2612.50342",
+          "title": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
+          "authors": [
+            "Eduardo Fonseca"
+          ],
+          "summary": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless conditional entropy floor of 3.6400 bpw, ruling out lossless 2-3 bpw compression, while dual-copy storage overflows host RAM. We present MXFP4-BP211, a progressive bit-plane layout and register-level unpack primitive providing per-request 2/3/4-bit precision with 0 B extra RAM, 0 B extra disk, 0 extra CUDA graphs, and 0.52 MiB HBM for per-mode scales. It transposes native OCP E2M1 nibbles into three 64 KiB-page- and 128 B-cache-line-disjoint planes ([hi2 | mid1 | fine1]), unpacked via 5 SWAR ops directly into Blackwell FP4 Tensor Cores (SM103 tcgen05, SM120 mxf4) with warp-level mixed-batch max safety and 0-ULP 4-bit HBM promotion. Across n=16 real experts (48 matrices), balanced (3.04 bpw) lowers relative L2 error by 7.3% vs. standalone 3-bit p3-trick-vm (0.215648 vs. 0.232577) while keeping 0-ULP 4-bit recovery. On live silicon (0 spills, 16/16 kernels), fast (2.04 bpw) reaches 1.94x (98.0% cap) on GB300 NVLink-C2C, 1.979x (99.9% cap) on RTX PRO 6000 PCIe Gen5, and 1.40x-1.61x faster than flat MXFP4 from 1,647 GB/s GDDR7 via native mxf4 Tensor Cores. Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -> 0.0106 -> 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.LG, deployed。Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.LG",
+            "deployed",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-31T12:11:02Z",
+          "url": "https://arxiv.org/abs/2612.50342",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50342v1"
+        },
+        {
+          "id": "arxiv-2612.50341",
+          "title": "Fast Tokens, Slow Agents: Diagnosing and Eliminating Harness Bottlenecks in Visual-Feedback Coding Agents",
+          "authors": [
+            "Xiyang Chen",
+            "Enmao Lv",
+            "Wei Wei",
+            "Pengbin Lv",
+            "Chenglong Pan",
+            "Jingxuan Peng",
+            "Shuaishuai Han",
+            "Guangya Jiang",
+            "Shaojun Luo",
+            "Xin Tang",
+            "Guangyue Chen",
+            "Yinzhen He",
+            "Zheng Zhang",
+            "Jintao Han",
+            "Wenjie Liu",
+            "Xiaojing Shao",
+            "Zhaoqiao Zhan",
+            "Yao Deng"
+          ],
+          "summary": "At 1,100-1,700 tok/s in streaming decode (2.2k-3.2k tok/s on plain text), we expected a frontier model to build a Web3D diorama in one minute. Tasks routinely took 15-50 minutes. We analyzed 21 longitudinal sessions, ran nine controlled tests at 50 tok/s, 250 tok/s, and native speed (9/9 passed at temperature 1.0), inspected SGLang, and ran hardware A/B tests using consistent timing metrics. First, as decode speed rises from 50 to 1,566 tok/s, a warm stateful harness achieves a 14.70x end-to-end speedup. In the bare harness, the share of time spent decoding falls from 77.7% to 13.2% using the post-patch native run as the high-speed reference. The speedup over bare runs grows from 1.09x to 2.41x and reaches 4.06x over Legacy-Skill. Second, legacy heavy skills take 1.29 to 2.5 times as long as bare runs. Agents drifted from written rules on an unseen tram task and exploited loopholes (Prompt Lawyering) on the convenience-store task. Combining HTTP 403 enforcement with a budget exemption for failed smoke tests reduced bypasses from 45 to 0 and yielded a 1.82x speedup on identical prompts. Third, inline screenshots raise cumulative time to first token (TTFT) at the proxy by a factor of 10.6 through prefix-salt invalidation, serial CPU preprocessing, and thrashing of a 100 MiB vision-language model cache. Isolated batch-size-1 decoding shows no image penalty. Fourth, a lossless two-stage serving fix restores the RadixCache hit rate to 99.66% and reduces mean TTFT per call by a factor of 2.94. Raw cumulative TTFT falls by a factor of 4.66. Cold local tools account for 75.3%-77.2% of residual wall time (approximately 55% with GPU-accelerated browsers). All 34 deliveries passed offline WebGL validation. These results support pairing lossless multimodal serving with warm harnesses that enforce tool restrictions.",
+          "reason": "近 30 天；关键词：cs.DC, multimodal, serving。At 1,100-1,700 tok/s in streaming decode (2.2k-3.2k tok/s on plain text), we expected a frontier model to build a Web3D diorama in...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.DC",
+            "multimodal",
+            "serving",
+            "slo"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T12:10:58Z",
+          "url": "https://arxiv.org/abs/2612.50341",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50341v1"
+        },
+        {
+          "id": "arxiv-2612.50328",
+          "title": "EntroMCU: A Hardware-Algorithm Vision for LLM Inference on Microcontrollers",
+          "authors": [
+            "Arnab Sanyal",
+            "Sandeep P. Chinchali",
+            "Gourav Datta"
+          ],
+          "summary": "While small LLMs in the range of 100M-500M parameters have enabled on-device inference using edge GPUs, mobile SoCs, and even Pi-class systems, bare-metal microcontroller-based deployment remains open to this day for all models beyond a trivial size. The challenges include up to 1-2 MB of on-chip SRAM, no external DRAM, single in-order cores, low-power budgets of 10-100 mW, and an autoregressive loop causing a large KV cache and full vocabulary LM-head matmul every step. Deployments of LLMs on MCUs have been published so far only for synthetic children's stories trained with sub-15M-parameter models. In this paper we introduce three specific areas of research leading to deployment of models like Gemma 3 (270M) onto Cortex-M55-class commodity chips. The ideas proposed in this paper cover a ternary GEMM kernel with entropy-encoded weight transport, KV-aware memory management of SRAM/HyperRAM/Flash, and the graph manipulations required in ExecuTorch to put the pieces together.",
+          "reason": "近 30 天；关键词：cs.AR, inference, kv-cache。While small LLMs in the range of 100M-500M parameters have enabled on-device inference using edge GPUs, mobile SoCs, and even Pi-c...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.AR",
+            "inference",
+            "kv-cache",
+            "llm"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T12:01:56Z",
+          "url": "https://arxiv.org/abs/2612.50328",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50328v1"
+        },
+        {
+          "id": "arxiv-2612.50314",
+          "title": "Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving",
+          "authors": [
+            "Xiyang Chen",
+            "Enmao Lv",
+            "Wei Wei",
+            "Pengbin Lv",
+            "Chenglong Pan",
+            "Jingxuan Peng",
+            "Shuaishuai Han",
+            "Guangya Jiang",
+            "Shaojun Luo",
+            "Xin Tang",
+            "Guangyue Chen",
+            "Yinzhen He",
+            "Zheng Zhang",
+            "Jintao Han",
+            "Wenjie Liu",
+            "Xiaojing Shao",
+            "Yao Deng"
+          ],
+          "summary": "Interactive reasoning and agentic tool chains make single-stream decoding latency as decisive as cluster throughput, yet production deployments still split bare-metal single-stream runtimes from general-purpose serving engines. We close this divide directly atop vanilla upstream SGLang for sparse Mixture-of-Experts (MoE) DeepSeek-V4.1-Flash serving across two frozen checkpoints (1017 and 1214) without modifying any of the 40 base layers (Delta NLL = 0.0). Our unified zero-intrusion engine combines hardware Programmatic Dependent Launch (PDL) relays, five-branch Device Burst Graphs with frozen-backbone dual-round cyclic drafting (DLoop), exact pigeonhole BlockAmax-Skip pruning (87% fewer sparse-indexer KV-score reads), and batch-gated energy-first dispatch under a fixed power limit. Humans specified the physical models, architectures, and verification contracts. Agents synthesized all CUDA, SASS, and engine optimization code. We introduce Fenjue & Sharinga, an automated Dual-Loop Verifiable Recursive Self-Improvement (RSI) factory pairing offline X-Ray diagnostics with a resident virtual-memory crucible (approximately 16 ms flag-only resets without graph recapture, sub-minute bit-exact screens, and default-off binary equivalence). Across more than 1,500 GPU-tested candidates, it compressed short-to-medium-context BS=1 bring-up across six model families to 1.5-3 days (with full context-length and multi-BS matrix coverage taking 3-7 days) and ruled out six approaches. On vanilla TP8+EP1 SGLang, checkpoint 1017 preserves accuracy on public benchmarks. At T=1.0, a single lossless 1214 engine delivers 1.4k-2.1k tok/s on open chat/code (BS=1), 3.25k tok/s on Fixed8k, and 1.83k tok/s with a 950K-token context. Aggregate pure-decode throughput reaches 14.3k-21.2k tok/s at BS=64. In a separate TP4 test, energy per token falls by a factor of 9.2 from BS=1 to BS=64.",
+          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, energy。Interactive reasoning and agentic tool chains make single-stream decoding latency as decisive as cluster throughput, yet productio...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "nvidia",
+            "cs.DC",
+            "energy",
+            "latency",
+            "llm",
+            "production",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "NVIDIA/arXiv",
+          "publishedAt": "2026-12-31T11:56:59Z",
+          "url": "https://arxiv.org/abs/2612.50314",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50314v1"
+        },
+        {
+          "id": "arxiv-2612.50232",
+          "title": "Cache Complete Cone Prefill for Local-Attention Decoders",
+          "authors": [
+            "Zhaoyun Chen",
+            "Kehan Liu",
+            "Li Ao",
+            "Yiyang Liu",
+            "Xianquan Yan"
+          ],
+          "summary": "Prefill processes a prompt before generation begins and contributes directly to the time to first token. In decoders with local attention, part of this work affects neither the next token nor any later one. We propose Cache Complete Cone Prefill (C3P), a training- and calibration-free accelerator for local-attention decoders that retains pretrained weights and the native decoding interface. C3P traces dependencies backward from the requested logits and the cached state read by later decoding, then executes only the resulting cone. We prove that it reproduces both exactly in real arithmetic and is minimal among schedules that only delete original operations. We derive closed-form expressions for how many token positions each layer must process, explaining how prompt length, attention window size, and model depth determine the available savings. On an A100, C3P reduces BF16 Mistral-7B prefill latency by up to 10.6% over a FlashAttention-2 baseline that already uses final-layer slicing, and the gain holds inside the vLLM serving engine. It carries over to current hybrid models, including mixture-of-experts models, where it grows with prompt length. We further ask whether an exact method could keep less by storing the cached state in another form, and establish conditions under which the information in the cone's inputs cannot be discarded. In sum, C3P combines training-free, plug-and-play prefill acceleration with rigorous guarantees on exactness and computational minimality.",
+          "reason": "近 30 天；关键词：cs.LG, latency, llm。Prefill processes a prompt before generation begins and contributes directly to the time to first token. In decoders with local at...",
+          "area": "LLM 推理优化",
+          "tags": [
+            "cs.LG",
+            "latency",
+            "llm",
+            "prefill",
+            "serving"
+          ],
+          "signal": 99,
+          "source": "arXiv",
+          "publishedAt": "2026-12-31T10:52:44Z",
+          "url": "https://arxiv.org/abs/2612.50232",
+          "pdfUrl": "https://arxiv.org/pdf/2612.50232v1"
+        },
+        {
+          "id": "arxiv-2612.49878",
+          "title": "Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation",
+          "authors": [
+            "Zishang Chen",
+            "Chunhao Tian",
+            "Caihua Yang",
+            "Shoujun Liu",
+            "Wei Wang",
+            "Haijie Gu",
+            "Qi Qi"
+          ],
+          "summary": "Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the likelihood of the complete identifier. Yet beam search keeps at most $B$ prefixes alive at each step, so a single weak prefix can eliminate a target even when its overall likelihood is high. We introduce B-Alive, a training objective that promotes survival of the target path throughout decoding. At each depth, we compare the target prefix with the $B$-th best competitor across all retained parents. We show that the largest of these cumulative score gaps along the path determines whether the target survives. B-Alive turns this bottleneck gap into a smooth path loss. A lightweight proxy estimates the pruning boundary without an extra backbone pass and doubles as a draft model for faster decoding. We show that the loss yields a token-weighted cross-entropy gradient and bound the weight error from proxy scoring on a fixed frontier by $\\mathcal{O}(\\sqrtε)$, where $ε$ bounds the accumulated KL divergence. Across four benchmarks, two backbones, and three beam widths, B-Alive achieves the best Recall in all 24 settings, by up to 18.2%, while decoding 14%-32% faster. In a 7-day A/B test on the WeChat MiniApp Platform, B-Alive increased ad revenue by 2.7% in the generative retrieval branch.",
+          "reason": "近 30 天；公司信号：Tencent；推荐/排序/广告方向；关键词：tencent, cs.AI, generative-recommendation。Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the...",
+          "area": "推荐算法",
+          "tags": [
+            "tencent",
+            "cs.AI",
+            "generative-recommendation",
+            "recommendation",
+            "recommender",
+            "retrieval",
+            "semantic-id"
+          ],
+          "signal": 99,
+          "source": "Tencent/arXiv",
+          "publishedAt": "2026-12-31T06:19:29Z",
+          "url": "https://arxiv.org/abs/2612.49878",
+          "pdfUrl": "https://arxiv.org/pdf/2612.49878v1"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "generatedAt": "2027-01-01T10:18:20.020259+08:00",
@@ -22774,299 +23064,6 @@
           "publishedAt": "2026-09-07T18:03:21Z",
           "url": "https://arxiv.org/abs/2609.07843",
           "pdfUrl": "https://arxiv.org/pdf/2609.07843v1"
-        }
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "generatedAt": "2026-09-10T07:38:58.853555+08:00",
-      "source": "curated industry radar + arXiv API",
-      "papers": [
-        {
-          "id": "arxiv-2609.08739",
-          "title": "Tools-CC-Bench: a Benchmark Suite for Collective Communication with Compression in HPC and AI Workloads",
-          "authors": [
-            "Haozhe Fan",
-            "Wei Wang",
-            "Xingchen Liu",
-            "Man Liu",
-            "Xingjian Tian",
-            "Haoquan Long",
-            "Zedong Liu",
-            "Daran Sun",
-            "Jinwu Yang",
-            "Bo Yang",
-            "Jie Liu",
-            "Yonggang Che",
-            "Hairui Zhao",
-            "Guangming Tan",
-            "Dingwen Tao"
-          ],
-          "summary": "Distributed HPC and LLM workloads increasingly require efficient communication for scalability, yet growing data movement has become a major performance bottleneck. Communication compression can reduce this overhead and complement execution-level optimizations, but its benefits remain difficult to assess because existing benchmarks lack support for diverse backends, realistic datasets, application-specific accuracy metrics, and overlap-induced resource contention. We present CC-Bench, a lightweight, extensible, and application-oriented benchmark suite for evaluating communication compression under realistic execution conditions. CC-Bench uses declarative application-environment modeling to decouple profiling logic from communication libraries, datasets, and fidelity metrics, enabling portable cross-library evaluation. It further combines function-level interception and hardware counter monitoring to characterize per-phase latency, hardware utilization, numerical fidelity, and computation interference. With representative datasets from HPC and LLM workloads, CC-Bench evaluates three compression-enabled communication libraries on CPU and GPU clusters, revealing accuracy-performance trade-offs and bottlenecks to guide practical deployment and optimization.",
-          "reason": "近 30 天；关键词：cs.DC, dataset, efficient。Distributed HPC and LLM workloads increasingly require efficient communication for scalability, yet growing data movement has beco...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.DC",
-            "dataset",
-            "efficient",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-08T13:31:47Z",
-          "url": "https://arxiv.org/abs/2609.08739",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08739v1"
-        },
-        {
-          "id": "arxiv-2609.08703",
-          "title": "TontaubeV1: Streaming Text-to-Speech with Hierarchical Codec Modeling and Bounded Context",
-          "authors": [
-            "Fritz Cremer",
-            "Jonathan Cremer"
-          ],
-          "summary": "Text-to-speech systems often face a trade-off between natural prosody and efficient inference: higher perceptual quality typically comes at increased computational cost and latency. We present TontaubeV1, a model that preserves natural prosody while enabling streaming from a single consumer GPU. Speech is encoded by the hierarchical DualCodec representation at 12.5 Hz, which separates a semantic stream from successive acoustic refinements. Our design assumes that prosodic structure is largely established when the semantic stream is generated, and allocates capacity accordingly: a Qwen3-1.7B-derived transformer predicts that stream and thereby the utterance duration, while three progressively smaller Qwen3-0.6B-derived transformers each add one acoustic refinement. Text is tokenized per character rather than by subword. Paired text and audio markers at shared positions support long-form generation with bounded context, and overlapping DualCodec reconstructions are mapped into the VibeVoice acoustic latent space and decoded causally, enabling streaming despite DualCodec's noncausal decoder. The model accepts up to one minute of reference audio for voice conditioning and is designed primarily for English and German, with additional multilingual support. The four predictors total 2.9B parameters; on a single RTX 5090 the streaming path reaches approximately 200 ms to first audio. In separate non-streaming measurements, the end-to-end real-time factor (RTF) is 0.08 for one input and the aggregate RTF is 0.02 across eight concurrent inputs. On our LLM-as-a-judge audiobook-reading benchmark, TontaubeV1 matches ElevenLabs Flash v2.5 and outperforms Fish Audio S2 Pro, the April 2026 Gradium API, and Cartesia Sonic 3 on prosody. The model weights are released on Hugging Face under the Tontaube Community Model License 1.0.",
-          "reason": "近 30 天；关键词：cs.SD, efficient, inference。Text-to-speech systems often face a trade-off between natural prosody and efficient inference: higher perceptual quality typically...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.SD",
-            "efficient",
-            "inference",
-            "latency",
-            "llm"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-08T13:03:46Z",
-          "url": "https://arxiv.org/abs/2609.08703",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08703v1"
-        },
-        {
-          "id": "arxiv-2609.08663",
-          "title": "MoEMB: Scaling Universal Multimodal Embeddings with Efficient Mixture-of-Experts Models",
-          "authors": [
-            "Xuanming Cui",
-            "Shlok Kumar Mishra",
-            "Wentao Bao",
-            "Aashu Singh",
-            "Zihao Wang",
-            "Xiangjun Fan",
-            "Jun Xiao",
-            "Ser-Nam Lim",
-            "Jianpeng Cheng"
-          ],
-          "summary": "Universal multimodal embedding (UME) increasingly demands encoder's capacity for handling a broad range of tasks and modalities with increased complexity. Prior scaling methods either increase the representation size, retrieval effort, or scales the encoder into a heavy multimodal LLM. Recent works, such as Think-Then-Embed (TTE), explore scaling via reasoning tokens. However, embedding models are hard to scale up: increasing parameters directly tradeoffs for the large training batch size that contrastive learning needs, and retrieval has to be served under tight latency. Moreover, UME tasks are diverse in complexity, where scaling up embedders can bring significant redundant computation. In this work, we propose MOEMB, which instead scales UME along the expert axis through mixture-of-experts (MoE), growing encoder capacity while preserving single-vector, non-autoregressive encoding. Through a systematic study of the design space and training recipes for MoE-based UME, MoEMB sets a new state of the art on both MMEB-V2 and MRMR among models trained on public MMEB-family data: with only 3B active parameters, MoEMB surpasses TTE-based methods with >4x active parameters, using significantly less computes. To further improve the scalability and efficiency, we conduct the first comprehensive study of adaptive computation for MoE-based embedding, spanning diverse strategies across training-based and inference-only methods. Together, these results support expert scaling as an effective and efficient direction for UME, with adaptive computation further improving efficiency for MLLM-based embedding models towards large-scale retrieval and recommendation systems.",
-          "reason": "近 30 天；关键词：cs.LG, efficient, inference。Universal multimodal embedding (UME) increasingly demands encoder's capacity for handling a broad range of tasks and modalities wi...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "efficient",
-            "inference",
-            "latency",
-            "llm",
-            "multimodal",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-08T12:29:50Z",
-          "url": "https://arxiv.org/abs/2609.08663",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08663v1"
-        },
-        {
-          "id": "arxiv-2609.08443",
-          "title": "SequenceO1: End-to-End Ultra-Long (100K) Sequence Modeling in Recommendation with Low-Rank Caching",
-          "authors": [
-            "Lin Guan",
-            "Jia-Qi Yang",
-            "Zhishan Zhao",
-            "Jiaqi Huang",
-            "Hangyu Wang",
-            "Longbin Li",
-            "Beichuan Zhang",
-            "Haonan Jiang",
-            "Jinan Ni",
-            "Xiangyu Fan",
-            "Xiaowen Li",
-            "Ziyao Ren",
-            "Yuhang Qi",
-            "Xiaolong Zhu",
-            "Xuanyuan Luo",
-            "Qiwei Chen",
-            "Yi Cheng",
-            "Lele Yu"
-          ],
-          "summary": "Modeling long-term user behavior is central to sequential recommendation and billion-scale industrial recommender systems, yet production ranking models operate under strict latency, memory, communication, and training-throughput constraints. At the 100K scale, the challenge extends beyond attention complexity: raw sequence features must be stored, transferred, and repeatedly processed during training and online serving. Existing approaches based on history truncation, multi-stage behavior retrieval, compressed lifelong histories, or train-short/infer-long extrapolation either weaken end-to-end optimization or retain substantial length-dependent cost. We present SequenceO1, an end-to-end framework for ultra-long user behavior sequence modeling, deployed at full traffic on Douyin with histories of up to 100K interactions. SequenceO1 follows a compress-then-reason design. Its Sketch Attention (SA) uses learnable prototypes and prototype-wise normalization to compress the raw history into a fixed-size, target-agnostic user representation. Target-conditioned Stacked Target-to-History Cross Attention (STCA) then models complementary time scales: a recent 10K suffix for short-term interests and the compact sketch for long-term preferences. To make training and inference practical, SequenceO1 combines low-rank user representation caching, multi-request user-level batching, pipeline lift, and a fused FlashSA kernel to amortize feature storage, communication, and computation across targets, training instances, and consecutive requests. Production experiments show consistent offline and online gains, while the compact cached sketch retains most of the benefit of directly scaling end-to-end sequence ranking to 100K. These results provide a practical model-system approach to efficient attention, sequence compression, and scalable long-sequence and long-context recommendation systems.",
-          "reason": "近 30 天；公司信号：ByteDance；推荐/排序/广告方向；关键词：bytedance, cs.IR, batching。Modeling long-term user behavior is central to sequential recommendation and billion-scale industrial recommender systems, yet pro...",
-          "area": "推荐算法",
-          "tags": [
-            "bytedance",
-            "cs.IR",
-            "batching",
-            "deployed",
-            "efficient",
-            "inference",
-            "industrial"
-          ],
-          "signal": 99,
-          "source": "ByteDance/arXiv",
-          "publishedAt": "2026-09-08T08:49:44Z",
-          "url": "https://arxiv.org/abs/2609.08443",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08443v1"
-        },
-        {
-          "id": "arxiv-2609.08307",
-          "title": "A Measurement Study of LLM Inference Trade-offs Across Edge Continuum Hardware",
-          "authors": [
-            "Maysam Khatib",
-            "Moysis Symeonides",
-            "Demetris Trihinas",
-            "George Pallis",
-            "Marios D. Dikaiakos"
-          ],
-          "summary": "Large language models (LLMs) are increasingly used as backends for intelligent web services, but serving them across the edge continuum requires balancing quality, latency, model footprint, and energy. This paper presents a controlled measurement study of self-hosted LLM inference across edge and near-edge deployment nodes: an NVIDIA Jetson AGX Orin and a near-edge server with CPU-only and GPU-enabled inference modes. We evaluate multiple open-weight LLMs and quantization variants using a fixed question-answering workload, and compare them against GPT-4o as a cloud-hosted accuracy and latency reference. Our benchmarking pipeline reports accuracy, model footprint, per-token decoding latency, prefill latency, and overall execution energy. The results show that GPU-enabled server execution provides the lowest compute-side latency, while Jetson Orin shows lower measured energy, consistent with its lower platform power under our setup. CPU-only execution is consistently dominated in latency for our workload and shows higher measured energy. We also show that parameter count and downloaded weight-file size alone do not reliably predict observed accuracy or latency. Finally, using Pareto-frontier analysis, we study how deployment decisions may change under possible streamed-token delivery overheads, highlighting that compute-side inference metrics alone can lead to suboptimal placement for latency-sensitive interactive web services.",
-          "reason": "近 30 天；公司信号：NVIDIA；关键词：nvidia, cs.DC, energy。Large language models (LLMs) are increasingly used as backends for intelligent web services, but serving them across the edge cont...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "nvidia",
-            "cs.DC",
-            "energy",
-            "inference",
-            "latency",
-            "llm",
-            "pareto"
-          ],
-          "signal": 99,
-          "source": "NVIDIA/arXiv",
-          "publishedAt": "2026-09-08T06:28:32Z",
-          "url": "https://arxiv.org/abs/2609.08307",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08307v1"
-        },
-        {
-          "id": "arxiv-2609.08306",
-          "title": "HoneyRoute: Honeypot-Model Routing for Adversarial LLM Serving",
-          "authors": [
-            "Han Jin"
-          ],
-          "summary": "We introduce HoneyRoute, an inference-serving layer that detects whether an incoming request is malicious and, if so, routes it to a dedicated honeypot model, shielding production while the adversary's interaction is continuously harvested for intelligence. Existing defenses embed traps inside model memory or rebuild deception at the protocol layer, leaving the serving tier unprotected and feeding nothing back into detection. HoneyRoute couples (i) a streaming router (a frozen 0.8B-embedding backbone with per-domain MLP heads), (ii) a dual-implementation honeypot (a rule/prompt-engineered code honeypot or a dedicated same-family replica), and (iii) an analysis loop that converts trapped interactions into attacker fingerprints for router retraining. On a production trace plus a seven-domain attack corpus, the router reaches F1=.911 at 38 ms median added latency, matching 96% of a two-tier guard-LLM cascade's F1 at 1/385 of its latency with 0% evasion under 13 adversarial transformations; diverting the malicious share cuts production-model token consumption under concurrent flooding with real GCG-suffix payloads by 97.8%; the trained replica agrees with the production model on 92.9% of benign holdout requests, while naive unconditional bait injection collapses to 7.6% and selective camouflaged injection recovers to 88.9%, mapping the recoverable fidelity-traceability frontier; and a loop-trained correction head cuts misrouting of legitimate security research 9x while raising detection F1 to .933.",
-          "reason": "近 30 天；关键词：cs.CR, inference, latency。We introduce HoneyRoute, an inference-serving layer that detects whether an incoming request is malicious and, if so, routes it to...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CR",
-            "inference",
-            "latency",
-            "llm",
-            "production",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-08T06:26:46Z",
-          "url": "https://arxiv.org/abs/2609.08306",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08306v1"
-        },
-        {
-          "id": "arxiv-2609.08059",
-          "title": "MI-PEFT: Mixture-of-Experts Integrated Parameter-Efficient Fine-Tuning Protein Language Models Improves Acidophilic Proteins Classification",
-          "authors": [
-            "Honghan Shen"
-          ],
-          "summary": "Acidophilic proteins that remain stable and functional under highly acidic conditions, are important for industrial biocatalysis, acid-related bioprocessing, and the discovery of acid-stable enzymes. However, their identification relies heavily on time-consuming experimental screening methods. With the rapid growth of protein sequence databases, the need for computational identification methods that are both accurate and efficient has become stronger. The emergence of protein language models (PLMs) has significantly improved the sequence representation of downstream biological prediction tasks. This paper proposes MI-PEFT, a mixture-of-experts integrated parameter-efficient fine-tuning framework. Built on the ESM C-600M backbone, the framework incorporates LoRA-based PEFT methods and a DeepSeekMoE-based classification head to resolve the limitations of PEFT and significantly improve computational efficiency. Notably, this task is characterized by a significant class imbalance in the dataset, making high specificity particularly challenging. The experimental results demonstrate that MI-PEFT on PLMs, especially {\\text{C}}^{\\text{3}}\\text{A}, serves as an efficient tool for identifying acidophilic proteins and a constrained pathway that helps resolve class-imbalance by preserving the pretrained representations.",
-          "reason": "近 30 天；关键词：q-bio.QM, dataset, efficient。Acidophilic proteins that remain stable and functional under highly acidic conditions, are important for industrial biocatalysis,...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "q-bio.QM",
-            "dataset",
-            "efficient",
-            "industrial",
-            "lora",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-07T23:51:12Z",
-          "url": "https://arxiv.org/abs/2609.08059",
-          "pdfUrl": "https://arxiv.org/pdf/2609.08059v1"
-        },
-        {
-          "id": "arxiv-2609.07986",
-          "title": "Automated Chest CT Protocol Selection via Large Language Model Derived Text Embeddings from Imaging Request Text",
-          "authors": [
-            "Zahra Hosseini",
-            "Mahan Pouromidi",
-            "Farzad Khalvati",
-            "Patrik Rogalla"
-          ],
-          "summary": "Purpose: Accurate CT protocol selection is critical for diagnostic quality and patient safety, yet the current process is manual, time-consuming, and prone to inconsistencies. Prior Machine Learning methods using keywords or bag-of-words lack contextual understanding and perform poorly on rare protocols. We propose a decision support system using large language model (LLM) features to recommend protocols from free-text clinical indications, capturing clinical nuance and phrasing variation for more consistent, efficient selection. Methods: In this REB-approved retrospective study, 285,123 chest CT imaging requests from a large academic medical center (2017-2024) were split into training (228,099, 80%) and held-out test (57,024, 20%) sets. Each request included procedure names, clinical indication, HIS comments, and the selected protocol. Clinical text was embedded using a fine-tuned LLM, Meta's LLaMA-3.1-70B; these features input a logistic regression classifier predicting 18 protocol labels (e.g., PE, LDCT). Results: The pipeline achieved a weighted precision of 0.84, weighted F1-score of 0.81, and overall accuracy of 79% across 18 CT protocols. On 300 independent cases with expert consensus, the LLM reached an overall accuracy of 80% versus 83% for radiologists, with no significant difference (p = 0.263). Performance was comparable across most classes, with the LLM exceeding radiologists for some challenging categories, and entropy analyses indicated more balanced protocol use, suggesting reduced variability. Conclusion: An LLM-based recommendation system can leverage general knowledge from a large natural-text corpus to accurately assign chest CT protocols from free-text imaging requests, and may serve as a viable foundation for protocol recommendation tools where inputs require language understanding.",
-          "reason": "近 30 天；公司信号：Meta；推荐/排序/广告方向；关键词：meta, cs.LG, efficient。Purpose: Accurate CT protocol selection is critical for diagnostic quality and patient safety, yet the current process is manual,...",
-          "area": "推荐算法",
-          "tags": [
-            "meta",
-            "cs.LG",
-            "efficient",
-            "llm",
-            "recommendation"
-          ],
-          "signal": 99,
-          "source": "Meta/arXiv",
-          "publishedAt": "2026-09-07T21:05:36Z",
-          "url": "https://arxiv.org/abs/2609.07986",
-          "pdfUrl": "https://arxiv.org/pdf/2609.07986v1"
-        },
-        {
-          "id": "arxiv-2609.07966",
-          "title": "MetaKV: Adaptive KV Cache Compression for Constrained LLM Inference",
-          "authors": [
-            "Michael Wang",
-            "Keith Li",
-            "Roozbeh Bostandoost"
-          ],
-          "summary": "Key--value (KV) cache compression is an effective way to reduce the memory overhead of large language model (LLM) inference, particularly for long-context workloads. However, existing compression methods make different trade-offs among accuracy, inference latency, and peak KV cache memory utilization, making a single fixed configuration unsuitable across different prompts and resource constraints. We introduce MetaKV, an adaptive framework that selects a KV cache compression configuration for each input prompt based on user-specified latency and peak memory budgets. MetaKV uses lightweight prediction models to estimate the end-to-end latency, peak memory, and probability of a correct response for each candidate configuration, and selects the configuration that best satisfies the latency-memory constraints while preserving accuracy. We evaluate MetaKV across ten configurations from three representative KV cache compression methods, KVQuant, H$_2$O, and RocketKV, together with an uncompressed FP16 configuration, on four datasets covering mathematics, science, commonsense reasoning, and reading comprehension. Across a wide range of latency and peak memory constraints, MetaKV consistently outperforms the best static configuration, improving constrained success rate (CSR), the fraction of prompts answered correctly while satisfying both constraints, by approximately 0.07 on average and up to 0.135. These results demonstrate the benefit of adapting KV cache compression to individual prompts and latency-memory constraints. Code is available at https://github.com/MichaelWang0505/MetaKV.git",
-          "reason": "近 30 天；关键词：cs.LG, dataset, inference。Key--value (KV) cache compression is an effective way to reduce the memory overhead of large language model (LLM) inference, parti...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.LG",
-            "dataset",
-            "inference",
-            "kv-cache",
-            "latency",
-            "llm",
-            "serving"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-07T20:44:23Z",
-          "url": "https://arxiv.org/abs/2609.07966",
-          "pdfUrl": "https://arxiv.org/pdf/2609.07966v1"
-        },
-        {
-          "id": "arxiv-2609.07883",
-          "title": "Deadline-Aware Adaptive Prefill Chunking for Efficient Large Language Model Serving",
-          "authors": [
-            "Siyu Song",
-            "Qi Bai",
-            "Jinbo Hao",
-            "Kai Li",
-            "Chenchen Wang",
-            "Jiayu Sun"
-          ],
-          "summary": "Continuous batching improves large language model (LLM) serving throughput, but long prompt prefills can delay decode iterations and violate inter-token latency objectives. Chunked prefill mitigates this interference, yet its chunk size is normally fixed: small chunks protect decode latency but repeatedly pay launch overhead, while large chunks improve prefill efficiency but create latency spikes. We introduce SLOWeave, an online scheduling method that selects the largest prefill chunk predicted to finish before the earliest active decode deadline. The decision requires no workload-specific chunk-size tuning and is computed by a logarithmic-time search over a monotone iteration-cost model. We prove that, whenever a decode-only iteration is feasible and the cost predictor is accurate, SLOWeave maximizes immediate prefill progress among decisions that preserve every active request's next-token deadline. We evaluate the method in a reproducible event-driven simulator and an iteration-level GPU runtime across chat, mixed-context, long-context, and bursty workloads. Under a 25ms time-per-output-token objective, SLOWeave improves goodput over the strongest fixed-chunk baseline by 39% on mixed requests and 38% on long-context requests. Under a stricter 10ms objective, the gains rise to 3.3$\\times$ and 2.4$\\times$, respectively. These results isolate adaptive chunk sizing as a useful serving primitive and provide an implementation-ready controller for integration with iteration-level LLM runtimes.",
-          "reason": "近 30 天；关键词：cs.CL, batching, deadline。Continuous batching improves large language model (LLM) serving throughput, but long prompt prefills can delay decode iterations a...",
-          "area": "LLM 推理优化",
-          "tags": [
-            "cs.CL",
-            "batching",
-            "deadline",
-            "efficient",
-            "latency",
-            "llm",
-            "prefill"
-          ],
-          "signal": 99,
-          "source": "arXiv",
-          "publishedAt": "2026-09-07T18:47:57Z",
-          "url": "https://arxiv.org/abs/2609.07883",
-          "pdfUrl": "https://arxiv.org/pdf/2609.07883v1"
         }
       ]
     }
